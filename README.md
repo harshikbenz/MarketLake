@@ -8,12 +8,17 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 
 | Phase | Scope | Gates | State |
 |---|---|---|---|
-| 0 | Contracts, exact reference example, environment, CI | P0-C, P0-R, EDU | In progress |
+| 0 | Contracts, exact reference example, environment, CI | P0-C, P0-R, EDU | **Done** |
 | 1 | Seeded input, ingestion, Bronze and Silver | LH-A1–A3 | Pending |
 | 2 | Gold, time travel, backfill and local recovery | LH-A4–A6 local | Pending |
 | 3 | Databricks jobs, Snowflake publication and recovery | LH-A6 cloud, LH-A7 | Pending |
 | 4 | Reproduction, public archive checks and performance | LH-A8, REAL | Pending |
 | 5 | Cloud evidence, portfolio and final audit | LH-A9, EDU | Pending |
+
+[Phase 0 verification](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072)
+passed on Python 3.11 and 3.12. The Java 17 integration job confirmed all three
+volume and notional pairs using Spark 3.5.5, Delta 3.3.1, PyArrow 19.0.1 and DuckDB 1.3.2.
+See the [development guide](AGENTS.md) for future phases.
 
 ## Five-minute demo
 

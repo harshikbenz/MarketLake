@@ -29,6 +29,7 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | [Package](../../src/marketlake/__init__.py) and [demo](../../src/marketlake/demo.py) | Package marker and checkout entry point. Demo imports reference, reference imports contracts. Keep the dependency direction one way. |
 | [Makefile](../../Makefile), [tool configuration](../../pyproject.toml), [lock](../../requirements.lock) | Commands, Python constraints, lint/type settings and pinned environment. Update when verifying new runtimes. |
 | [Workflow](../../.github/workflows/ci.yml), [links](../../scripts/check_docs.py), runtime probe | Run the same targets in CI. Change for new jobs, expected documents or compatibility tests. |
+| [Development guide](../../AGENTS.md) | Working agreements for future phases. Update only when the development method changes. |
 | [Ignore rules](../../.gitignore) | Exclude local data, environment and build products. Check staged files before pushing. |
 
 ## Learning coverage

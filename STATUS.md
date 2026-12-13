@@ -1,6 +1,9 @@
 # Engineering handoff
 
-Phase 0 is under verification. The reference covers validated v1 events,
+Phase 0 passed all three foundation gates. Phase 1 is next.
+[Implementation 4c34982](https://github.com/harshikbenz/MarketLake/commit/4c3498250bc32de5b8f123ef635761b5ad0a1035)
+passed [all three CI jobs](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072).
+The report records the integration environment and observed outputs. The reference covers validated v1 events,
 receipt-time winners, one-minute totals and three golden cutoffs. The first
 [lesson and exercises](docs/learning/README.md) are ready. [Gates](docs/acceptance.md)
 separate foundation evidence from the release checklist.
