@@ -1,0 +1,48 @@
+# Reproduction and verification
+
+Run commands at the repository root on macOS or Linux with Make. For the offline
+path run `make test demo` on Python 3.11 or 3.12. To select another interpreter use
+`make PYTHON=python3.11 test demo`. No JVM is involved in those commands.
+
+## Integration environment
+
+Use a 64-bit Java 17 JDK on PATH with JAVA_HOME set and CPython 3.11 for parity
+with the Linux integration job. The initial setup needs Python and Maven network
+access. Keep the virtual environment active. JAVA_HOME must refer to the JDK root.
+
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+java -version
+python -m pip install -r requirements.lock
+python -m pip check
+make check
+make runtime
+```
+
+The [probe](../scripts/runtime_probe.py) validates the three JSON Schema documents,
+checks the event lines, writes a typed subset into a temporary Delta table, pins
+version zero and selects visible revisions by descending rank. It exports aggregate
+Parquet, inspects scale through Arrow and checks exact volume and notional in DuckDB.
+Use a normal interpreter with assertions enabled. This small compatibility check
+assumes unique revisions. It cannot certify production merging or crash recovery.
+The first Spark session resolves JVM artifacts. A Maven timeout is an environment
+failure. Never replace a failed engine test with a Python pass.
+
+[Runtimes](https://docs.delta.io/releases/) · [Delta setup](https://docs.delta.io/quick-start/)
+· [decimal rounding](https://docs.python.org/3/library/decimal.html)
+· [JSON Schema](https://json-schema.org/draft/2020-12)
+
+## Evaluation plan for later phases
+
+Freeze code, input manifests, seeds, hardware and versions. Start with 10 instruments,
+two UTC days and 100,000 events. The five-minute and 4 GB targets are hypotheses.
+Extend to five million over 20 instruments and 30 days if resources permit.
+For each size, compare full refresh with incremental repair of the same end snapshot.
+Hold partitions, compute and source changes fixed. Compare date layouts separately.
+Require exact equality before interpreting speed. Keep cold and warm results separate,
+repeat runs, record raw samples and median/range. Retain elapsed time, throughput,
+peak process-tree memory, storage, file counts, scan and shuffle bytes, plans and
+query latency. Include failed trials. Report cloud idle, transfer and compute usage
+separately. Public history can test parsing and bar reconstruction. Generated
+corrections test failure policy under known inputs. Neither demonstrates trading value.

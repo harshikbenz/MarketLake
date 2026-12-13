@@ -1,0 +1,58 @@
+# Architecture and design decisions
+
+## Target data path
+
+```mermaid
+flowchart TD
+    F[Immutable manifest and files] --> B[Bronze physical rows]
+    B --> Q[Quarantine and batch accounting]
+    B --> S[Silver revision history]
+    S --> V[Visible events at cutoff]
+    D[Instrument history] --> V
+    V --> G[Gold bars and quality]
+    G --> P[Immutable Parquet publication]
+    P --> L[DuckDB verification]
+    P --> C[Snowflake candidate]
+    C --> R[Exact reconciliation]
+    R --> A[Active publication pointer]
+```
+
+**Phase 0** has a pure Python contract checker and a one-minute oracle. A separate
+runtime probe writes and reads temporary Delta data. The diagram describes V1's destination.
+The oracle stays independent of Spark so a shared window bug cannot certify itself.
+
+## Execution and failure boundaries
+
+1. A local CLI or thin Databricks job selects configuration and manifest. Validate
+   paths, versions, hashes, counts and namespace. The source adapter owns units.
+   Spark owns the transforms in both environments. Start unpartitioned and measure
+   date partitioning before adoption. Partitioning by symbol can create many tiny files.
+2. A single writer advances DISCOVERED → BRONZE_DONE → SILVER_DONE → GOLD_DONE →
+   EXPORTED → PUBLISHED. Record run, start/end, attempts, input hashes, table versions,
+   lineage and affected-day reasons. On failure append FAILED. Verify committed outputs
+   before skipping stages. Each Delta table commits independently.
+3. Resolve revisions, rebuild touched days and check counts and invariants. Store a
+   manifest with immutable table versions, parent, batch IDs, checksums, bounds, code
+   and config digests. Retain revision archives and exports beyond Delta history.
+4. Export only curated tables. Verify bytes before transfer from a permitted workspace
+   location to a named Snowflake internal stage. Load with explicit Parquet format
+   into a versioned candidate. Reject duplicate business keys. Compare sorted typed
+   values against the export. Canonical rows use UTF-8 JSON arrays in schema order,
+   null, integer nanoseconds and fixed-scale price strings, one LF per row. For large
+   data compare partition counts and SHA-256 first, then inspect row differences.
+5. Initialize one control row. After validation, update it in a short transaction
+   conditional on the expected parent. Require exactly one changed row. On lost
+   acknowledgement read back the active ID and hashes. Readers pin a publication
+   across queries. Rollback points to a previously validated ID with an audit entry.
+
+A single active pointer makes publication cheap and preserves old queries at the
+cost of extra storage. It provides no transaction spanning two systems. Multi-writer
+deployment would require coordination beyond the chosen single writer.
+
+## Boundaries
+
+Python contracts own validation. Future ingest, transform, orchestration, export and
+adapter modules will respectively own acquisition, domain computations, retries,
+canonical encoding and platform I/O. Carry stable keys across boundaries. Pass
+credentials through client authentication only. Record run IDs and counts without
+secrets. Keep the reference fixtures small and generated archives out of Git.

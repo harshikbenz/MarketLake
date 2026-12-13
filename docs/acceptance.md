@@ -1,0 +1,25 @@
+# Acceptance ledger
+
+The original nine release checks retain their scope. Small reference tests count only
+toward the foundation. Pending rows describe required future evidence.
+
+| Gate | Phase | Exact pass condition | Verification and evidence | State |
+|---|---|---|---|---|
+| P0-C | 0 | Three exact totals in all 24 input orders, tripled, and all boundary tests pass | [Unit suite](../tests/test_contracts.py) and make demo | Passed locally |
+| P0-R | 0 | Pinned environment installs, static checks pass, Delta version 0 reads four revisions and all three Parquet aggregates match in DuckDB | [Workflow](../.github/workflows/ci.yml) and make runtime | Verification pending |
+| LH-A1 | 1 | Every physical row traceable, exclusive counts balance, invalid/conflict reasons retained | Audit file-row joins against malformed, crossed, conflicting and repeated input | Pending |
+| LH-A2 | 1–2 | Three submissions leave identical Silver and Gold keys and values, no serving duplicates | Compare canonical sorted rows and key counts after each run | Pending |
+| LH-A3 | 1–2 | Golden VWAPs match, older revisions lose, moving or retracting the last trade removes the old bar | Replay [fixture](../fixtures/events.jsonl) plus bucket moves in Delta | Pending |
+| LH-A4 | 2 | Later corrections leave earlier receipt queries and exports unchanged | Pin publication and compare before/after bytes and resolved keys | Pending |
+| LH-A5 | 2 | Fresh rebuild equals incremental snapshot for sorted and shuffled input, including queued old corrections | Full outer key and value diff after backfill must be empty | Pending |
+| LH-A6 | 2–3 | Recover after Bronze, Silver, partial export, warehouse load and pointer switch with zero exposed partial candidates or duplicate rows | Inject each crash, inspect pointer and replay. Last two require Snowflake | Pending |
+| LH-A7 | 3 | Actual Databricks export and Snowflake candidate agree exactly | Retain run and query IDs with zero differing canonical rows | Pending |
+| LH-A8 | 4 | Fresh offline run reproduces approved local outputs and local gates, retaining hashes, time and memory | Clean namespace, cached dependencies, independent daily panel check and report | Pending |
+| REAL | 4 | Verify archive checksums, document units and reconcile matching, missing and differing minutes against official candles | Retain archive IDs and comparison report, investigate every discrepancy class | Pending |
+| LH-A9 | 5 | Real cloud rerun, correction, recovery and cleanup verified | Retain job and query IDs, actual usage and scoped cleanup receipt | Pending |
+| EDU | Every phase | Lesson covers theory, changed files, choices, traced example, tests, exercises, solutions, interview and checklist. Review against actual output and verify links | [Coverage](learning/README.md), make test and manual phase review | Phase 0 review in progress |
+
+Cloud launch requires explicit account, namespace, destination, input cap, timeout and
+spending limit. No local database can establish LH-A7 or LH-A9. A local release
+requires all local checks and educational coverage. Full release also requires
+the actual cloud tests and final engineering and educational audit.

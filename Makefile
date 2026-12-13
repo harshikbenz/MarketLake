@@ -1,0 +1,20 @@
+PYTHON ?= python3
+export PYTHONPATH := src
+export PYSPARK_PYTHON := $(shell $(PYTHON) -c "import sys; print(sys.executable)")
+export SPARK_LOCAL_IP := 127.0.0.1
+
+.PHONY: demo test check runtime
+demo:
+	$(PYTHON) -m marketlake.demo
+
+test:
+	$(PYTHON) -m unittest discover -s tests -v
+	$(PYTHON) scripts/check_docs.py
+
+check: test demo
+	$(PYTHON) -m ruff check src tests scripts
+	$(PYTHON) -m mypy
+	$(PYTHON) -m pytest -q
+
+runtime:
+	$(PYTHON) scripts/runtime_probe.py
