@@ -79,3 +79,17 @@ to the comma-separated absolute paths of delta-spark_2.12-3.3.1.jar and
 delta-storage-3.3.1.jar. This option loads those jars on the local driver
 classpath. Without it Spark resolves the packaged Maven dependencies. Use Java
 17 and ensure the Python environment on PATH matches the Make targets.
+
+## Reproducible Spark startup
+
+The first Phase 2 workflow failed before the JVM started because the default
+Ivy resolver did not find Delta Spark 3.3.1. CI now uses the same two JVM
+artifacts as the verified local run. The [download script](../scripts/delta_jars.sh)
+checks pinned SHA-256 values before returning their paths. From the root use
+
+```sh
+jars="$(bash scripts/delta_jars.sh)" && MARKETLAKE_DELTA_JARS="$jars" make runtime integration gold-test
+```
+
+The first invocation requires Maven access. A cached file that fails verification
+must be replaced with a verified copy. Never skip the digest check.

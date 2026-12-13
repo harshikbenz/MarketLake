@@ -30,4 +30,8 @@ jobs:
           java-version: "17"
       - run: python -m pip install -r requirements.lock && python -m pip check
       - run: make check
+      - name: Verify pinned Delta JVM dependencies
+        run: |
+          jars="$(bash scripts/delta_jars.sh)"
+          echo "MARKETLAKE_DELTA_JARS=$jars" >> "$GITHUB_ENV"
       - run: make runtime integration gold-test
