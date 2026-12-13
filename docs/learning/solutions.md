@@ -38,3 +38,19 @@
    with explicit crash injection and an operational ledger.
 
 [Return to Phase 1](phase_1.md)
+
+## Phase 2 solutions
+
+1. Add 495 to 4,120 and 5 to 40. The new ratio is 4,615 / 45 =
+   102.55555556. Both the low and the close are 99. The open remains 100.
+2. The stable revision key finds both I1 and I2. Removing the entire UTC day
+   first discards the old I1 row. Reaggregating the newest events adds I2.
+   Other instruments on that day are recomputed as well.
+3. The sequences [A, A, B] and [A, B] have equal sets. EXCEPT ALL from the first
+   to the second yields one A. Reverse comparison is required for missing rows.
+4. DISCOVERED, BRONZE_DONE, SILVER_DONE and GOLD_DONE precede FAILED. The previous
+   publication stays active. Retry the identical manifest. The next phase also
+   needs recovery after a warehouse load and after losing the acknowledgement
+   of a successful pointer switch.
+
+[Return to the Gold lesson](phase_2.md)

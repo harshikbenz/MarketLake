@@ -9,16 +9,16 @@ toward the foundation. Pending rows describe required future evidence.
 | P0-R | 0 | Pinned environment installs, static checks pass, Delta version 0 reads four revisions and all three Parquet aggregates match in DuckDB | [Engine job](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072/job/151183340374) and make runtime | Passed in CI |
 | LH-A1 | 1 | Every physical row traceable, exclusive counts balance, invalid/conflict reasons retained | [Physical audit](../tests/delta_ingestion.py) checks raw bytes, line numbers and reasons | Passed locally |
 | P1-R | 1 | Three deliveries leave all four ingestion tables identical. Disputes block current reads, corrections and withdrawals yield expected winners | [Replay audit](results/phase-1-replay.json) and [tests](../tests/delta_ingestion.py) | Passed locally |
-| LH-A2 | 1–2 | Three submissions leave identical Silver and Gold keys and values, no serving duplicates | Compare canonical sorted rows and key counts after each run | Silver passed, Gold and serving pending |
-| LH-A3 | 1–2 | Golden VWAPs match, older revisions lose, moving or retracting the last trade removes the old bar | Replay [fixture](../fixtures/events.jsonl) plus bucket moves in Delta | Event history passed, Gold pending |
-| LH-A4 | 2 | Later corrections leave earlier receipt queries and exports unchanged | Pin publication and compare before/after bytes and resolved keys | Pending |
-| LH-A5 | 2 | Fresh rebuild equals incremental snapshot for sorted and shuffled input, including queued old corrections | Full outer key and value diff after backfill must be empty | Pending |
-| LH-A6 | 2–3 | Recover after Bronze, Silver, partial export, warehouse load and pointer switch with zero exposed partial candidates or duplicate rows | Inject each crash, inspect pointer and replay. Last two require Snowflake | Pending |
+| LH-A2 | 1–2 | Three submissions leave identical Silver and Gold keys and values, no serving duplicates | Compare canonical sorted rows and key counts after each run | Passed locally, cloud serving separate |
+| LH-A3 | 1–2 | Golden VWAPs match, older revisions lose, moving or retracting the last trade removes the old bar | Replay [fixture](../fixtures/events.jsonl) plus bucket moves in Delta | Passed locally |
+| LH-A4 | 2 | Later corrections leave earlier receipt queries and exports unchanged | [Pinned exports](../tests/publications.py) and [receipt tests](../tests/gold_engine.py) | Passed locally |
+| LH-A5 | 2 | Fresh rebuild equals incremental snapshot for sorted and shuffled input, including queued old corrections | [Bidirectional multiset comparison](../tests/publications.py) after replay | Passed locally |
+| LH-A6 | 2–3 | Recover after Bronze, Silver, partial export, warehouse load and pointer switch with zero exposed partial candidates or duplicate rows | Inject each crash, inspect pointer and replay. Last two require Snowflake | Three local checks passed, two cloud checks pending |
 | LH-A7 | 3 | Actual Databricks export and Snowflake candidate agree exactly | Retain run and query IDs with zero differing canonical rows | Pending |
 | LH-A8 | 4 | Fresh offline run reproduces approved local outputs and local gates, retaining hashes, time and memory | Clean namespace, cached dependencies, independent daily panel check and report | Pending |
 | REAL | 4 | Verify archive checksums, document units and reconcile matching, missing and differing minutes against official candles | Retain archive IDs and comparison report, investigate every discrepancy class | Pending |
 | LH-A9 | 5 | Real cloud rerun, correction, recovery and cleanup verified | Retain job and query IDs, actual usage and scoped cleanup receipt | Pending |
-| EDU | Every phase | Lesson covers theory, changed files, choices, traced example, tests, exercises, solutions, interview and checklist. Review against actual output and verify links | [Coverage](learning/README.md), make test and manual phase review | Phases 0 and 1 passed, later phases pending |
+| EDU | Every phase | Lesson covers theory, changed files, choices, traced example, tests, exercises, solutions, interview and checklist. Review against actual output and verify links | [Coverage](learning/README.md), make test and manual phase review | Phases 0–2 passed, later phases pending |
 
 Cloud launch requires explicit account, namespace, destination, input cap, timeout and
 spending limit. No local database can establish LH-A7 or LH-A9. A local release

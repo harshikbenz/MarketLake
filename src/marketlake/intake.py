@@ -4,7 +4,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from json import JSONDecodeError
 
-from .contracts import MINUTE_NS, Event, integer, price, validate
+from .contracts import MINUTE_NS, Event, integer, normalize_wire, price
 from .manifests import Batch, canonical, decode, digest
 
 IDENTITY = ("source", "venue", "event_id")
@@ -38,8 +38,7 @@ class Record:
 
 def parse_record(record: Record) -> None:
     try:
-        event = decode(record.raw)
-        validate(event)
+        event = normalize_wire(decode(record.raw))
     except UnicodeDecodeError:
         record.reason = "INVALID_UTF8"
     except (JSONDecodeError, RecursionError):

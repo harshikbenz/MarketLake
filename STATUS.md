@@ -1,19 +1,22 @@
 # Engineering handoff
 
-**Phase 1 verified locally. Phase 2 is next.** Start with exact minute and daily
-trade bars, quotes and active coverage over resolved revisions. Test moving and
-retracting a last trade, then replay the Gold snapshots. LH-A2 and LH-A3 still
-require these downstream checks. Follow the [acceptance ledger](docs/acceptance.md).
-Check the [latest CI run](https://github.com/harshikbenz/MarketLake/actions)
-on main before resuming.
+**Phase 2 verified locally. Phase 3 is next.** Start by checking the [latest
+workflow](https://github.com/harshikbenz/MarketLake/actions) against main.
+Read the [acceptance ledger](docs/acceptance.md), [Phase 2 results](docs/phase-2.md)
+and [publication contract](docs/gold.md). Keep the single-writer local namespace
+separate from the upcoming Databricks job. First build a bounded job entry point,
+dry-run config and transfer bridge. Then verify Snowflake candidates and switch the
+pointer conditionally. Real cloud tests require account, namespace, storage,
+runtime limits and an explicit spending cap. No cloud work is verified yet.
 
-[Phase 0](docs/phase-0.md) defined the event contract and reference.
-[Phase 1](docs/phase-1.md) added verified JSONL ingestion and four Delta tables.
-The local runtime now works with Java 17, installed jars and the pinned environment
-in [testing](docs/testing.md). Eighteen offline tests, five Delta tests and the
-100,000-record replay passed. The [learning index](docs/learning/README.md)
-covers both phases. Keep the single-writer limit. No publication, production
-benchmark, public archive integration or cloud run has been verified.
+[Phase 0](docs/phase-0.md) defined event contracts. [Phase 1](docs/phase-1.md)
+added verified ingestion. Phase 2 added exact Gold views, a frozen synthetic
+instrument catalog, two-clock queries, queue holds, local publication, backfill
+parity and recovery tests. Twenty offline tests, eleven Spark/Delta tests,
+the prior runtime probe and the full-size local raw comparison passed.
+The [learning index](docs/learning/README.md) covers all three phases.
+A local release still needs LH-A8 and public-data verification in Phase 4.
+No performance, real-feed or cloud claims yet.
 
 ## Continuation protocol
 

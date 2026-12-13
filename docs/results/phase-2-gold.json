@@ -1,0 +1,52 @@
+{
+  "manifest": {
+    "available_at_ns": 1797189698385359000,
+    "batch_ids": [
+      "1b87f047666a1383de714e683e15d62e1131dbd9777ffcc519dcad2844cafc79"
+    ],
+    "code_hash": "b2954d74bfefa94d741cfdbedbc04efcec0849263455cf2c71d213d7c5b3096f",
+    "config_hash": "3d59ee460182983e3ad987789d05fca3572a8d14596a0637225d9ba39a9a8193",
+    "exports": {
+      "daily": {
+        "max_ts_ns": 1735776000000000000,
+        "min_ts_ns": 1735689600000000000,
+        "rows": 20,
+        "sha256": "f184ad476f5bf4d41daf98089cc827f076ea7b7f8cad48c23b8182c9a4db2d1c"
+      },
+      "minutes": {
+        "max_ts_ns": 1735862340000000000,
+        "min_ts_ns": 1735689600000000000,
+        "rows": 28800,
+        "sha256": "ee374872cf641452fe2772b11fba4af7fefccb4ead0edfc21c98d00cb2ef842c"
+      },
+      "quotes": {
+        "max_ts_ns": 1735862340000000000,
+        "min_ts_ns": 1735689600000000000,
+        "rows": 28800,
+        "sha256": "961b90c5ec4525334e1d924e9c644aaaed7e1cbb74f20327ba4db8ac477eef26"
+      }
+    },
+    "parent_id": null,
+    "publication_id": "9d175cc106df4679939d7c597a4adca8",
+    "table_versions": {
+      "bronze": 0,
+      "daily": 0,
+      "dq_batch": 0,
+      "instrument_dim": 0,
+      "minutes": 0,
+      "quarantine": 0,
+      "quotes": 0,
+      "silver": 0
+    },
+    "validation": "PASSED"
+  },
+  "independent_check": {
+    "trades": 50000,
+    "quotes": 50000,
+    "verified_rows": {
+      "minutes": 28800,
+      "daily": 20,
+      "quotes": 28800
+    }
+  }
+}

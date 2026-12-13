@@ -61,3 +61,12 @@ adapter modules will respectively own acquisition, domain computations, retries,
 canonical encoding and platform I/O. Carry stable keys across boundaries. Pass
 credentials through client authentication only. Record run IDs and counts without
 secrets. Keep the reference fixtures small and generated archives out of Git.
+
+## Phase 2 implementation
+
+The [managed local publisher](../src/marketlake/pipeline.py) now implements
+the path through immutable Gold and the local verification mirror. A bounded
+POSIX writer owns one research root. The control record binds accepted IDs
+to manifest hashes. Use [read_snapshot](../src/marketlake/snapshots.py)
+before accessing exports. The [runbook](gold.md) details ledger events,
+scope, policy and recovery. The Snowflake half of the diagram remains planned.

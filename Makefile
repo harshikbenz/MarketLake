@@ -35,3 +35,17 @@ integration:
 .PHONY: audit-replay
 audit-replay:
 	$(PYTHON) scripts/replay_audit.py
+
+.PHONY: gold-test publish snapshot health
+gold-test:
+	$(PYTHON) tests/gold_engine.py
+	$(PYTHON) tests/publications.py
+
+publish:
+	$(PYTHON) -m marketlake.cli publish
+
+snapshot:
+	$(PYTHON) -m marketlake.cli snapshot --publication current
+
+health:
+	$(PYTHON) -m marketlake.cli health

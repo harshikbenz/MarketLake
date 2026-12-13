@@ -1,0 +1,11 @@
+{"instrument_id": "I1", "symbol": "SIM1", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": 1735776000000000000, "known_at_ns": 946684800000000000}
+{"instrument_id": "I1", "symbol": "SIM1B", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 1735776000000000000, "effective_to_ns": null, "known_at_ns": 1735776000000000000}
+{"instrument_id": "I2", "symbol": "SIM2", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I3", "symbol": "SIM3", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I4", "symbol": "SIM4", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I5", "symbol": "SIM5", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I6", "symbol": "SIM6", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I7", "symbol": "SIM7", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I8", "symbol": "SIM8", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I9", "symbol": "SIM9", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}
+{"instrument_id": "I10", "symbol": "SIM10", "currency": "USD", "tick_size": "0.01", "lot_size": "1", "effective_from_ns": 946684800000000000, "effective_to_ns": null, "known_at_ns": 946684800000000000}

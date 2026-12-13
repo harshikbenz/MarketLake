@@ -14,6 +14,8 @@
    [the integration suite](../../tests/delta_ingestion.py) and explain the
    [three-submission result](../results/phase-1-replay.json).
 
+6. Continue to [Gold and historical snapshots](phase_2.md). Predict the effect of moving a trade across midnight.
+
 ## Technical review path
 
 Start with [gates](../acceptance.md), skim [contracts](../../src/marketlake/contracts.py)
@@ -40,7 +42,7 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 |---|---|---|---|
 | 0 | Beginner to intermediate, Python basics | [Explain visible revisions and exact VWAP](phase_0.md) | Available |
 | 1 | Intermediate, Phase 0 | [Map file rows to logical history](phase_1.md) | Available |
-| 2 | Intermediate, Phase 1 | Repair partitions and reason about crashes | Pending |
+| 2 | Intermediate, Phase 1 | [Repair days and recover](phase_2.md) | Available |
 | 3 | Intermediate, Phase 2 and SQL | Explain publication and warehouse reconciliation | Pending |
 | 4 | Intermediate, local pipeline | Interpret measurements and external discrepancies | Pending |
 | 5 | Review, prior evidence | Defend trade-offs and recreate the demo | Pending |
@@ -59,3 +61,18 @@ explain a failing test and identify one claim that the tests cannot support.
 | [Engine](../../src/marketlake/engine.py), [lake](../../src/marketlake/lake.py) | Session configuration shared with the probe, Spark joins and windows, Delta storage, provisional current view and quality checks. |
 | [Integration tests](../../tests/delta_ingestion.py), [audit](../../scripts/replay_audit.py) | Distinguish edge-case correctness from the larger replay. Both call process_batch against temporary tables. |
 | [Report](../phase-1.md), [contract](../ingestion.md) | Record the acceptance evidence and behaviour of this increment. |
+
+## Phase 2 code map
+
+Start with the [guided lesson](phase_2.md), then the [runbook](../gold.md).
+For a quick review begin with the [phase report](../phase-2.md) and executable tests.
+
+| File | Read or change it for |
+|---|---|
+| [Contracts](../../src/marketlake/contracts.py), [compatibility tests](../../tests/test_temporal.py) | Version normalization before the Phase 1 fingerprint and quarantine decision |
+| [Dimensions](../../src/marketlake/dimensions.py) | Catalog interval validation and effective joins before aggregation |
+| [Gold](../../src/marketlake/gold.py) | Receipt cutoffs, changed identities and lazy Spark group computations |
+| [Snapshots](../../src/marketlake/snapshots.py) | Delta and Parquet outputs, DuckDB reconciliation and trusted reads |
+| [Pipeline](../../src/marketlake/pipeline.py) | CLI orchestration, callbacks to Phase 1, ledger, backfill and approval order |
+| [Financial](../../tests/gold_engine.py) and [recovery](../../tests/publications.py) tests | Numerical examples, lookup boundaries, holds, retries and archive integrity |
+| [Independent audit](../../scripts/audit_gold.py) | Exact aggregate checks for a pristine revision-zero publication |

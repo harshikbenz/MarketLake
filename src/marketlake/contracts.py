@@ -70,3 +70,27 @@ def validate(row: Event) -> None:
             price(value)
     if active == QUOTE and price(row["bid"]) > price(row["ask"]):
         raise ValueError("crossed quote")
+
+
+def normalize_wire(row: Event) -> Event:
+    """Normalize the one approved minor extension. Preserve annotations in raw Bronze bytes."""
+    result = row.copy()
+    if "schema_minor" in result:
+        integer(result.pop("schema_minor"), "schema_minor", 1, 1)
+        note = result.pop("provider_note", None)
+        if note is not None and not isinstance(note, str):
+            raise ValueError("provider_note must be nullable text")
+    validate(result)
+    return result
+
+
+def migrate_v2(row: Event) -> Event:
+    """Explicit offline migration for the v2 ID rename. Never auto-accept major changes."""
+    result = row.copy()
+    integer(result.get("schema_version"), "schema_version", 2, 2)
+    if "event_id" in result or "provider_event_id" not in result:
+        raise ValueError("ambiguous v2 identity")
+    result["event_id"] = result.pop("provider_event_id")
+    result["schema_version"] = 1
+    validate(result)
+    return result

@@ -1,7 +1,7 @@
 """Single-writer ingestion into project-local Delta tables."""
 
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 from delta.tables import DeltaTable
@@ -150,11 +150,20 @@ def current(spark: SparkSession, lake: Path) -> DataFrame:
     )
 
 
-def process_batch(spark: SparkSession, manifest: Path, lake: Path, limit_ppm: int = 1000) -> Event:
+def process_batch(
+    spark: SparkSession,
+    manifest: Path,
+    lake: Path,
+    limit_ppm: int = 1000,
+    *,
+    checkpoint: Callable[[str], None] | None = None,
+) -> Event:
     """Process one verified batch. Retry the same manifest before starting a new one."""
     integer(limit_ppm, "invalid_limit_ppm", 0, 1_000_000)
     batch = validate_manifest(manifest)
     bronze = _bronze(spark, batch, str(lake / "bronze"))
+    if checkpoint:
+        checkpoint("BRONZE_DONE")
     rows = bronze.where(f.col("batch_id") == batch.batch_id)
     rejected = rows.where("outcome IN ('invalid', 'conflict')")
     _merge(rejected, str(lake / "quarantine"), ("file_sha", "row_num"))
@@ -195,4 +204,6 @@ def process_batch(spark: SparkSession, manifest: Path, lake: Path, limit_ppm: in
     _merge(quality, str(lake / "dq_batch"), ("batch_id", "invalid_limit_ppm"))
     data["unresolved_keys"] = unresolved(bronze).count()
     data["blocked"] = invalid_rate_block or bool(data["unresolved_keys"])
+    if checkpoint:
+        checkpoint("SILVER_DONE")
     return dict(data)

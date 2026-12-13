@@ -47,3 +47,25 @@ line positions, preserve file-level verification and compare against this
 bounded reference. Measure shuffle, skew and peak memory before changing
 partition layout. Follow-up — why is increasing the batch cap insufficient?
 It increases peak driver memory and task serialization without distributing parsing.
+
+## Phase 2 · Explain a corrected research result
+
+**What determines an open when trades share a timestamp?** The ordered tuple
+of event nanoseconds, sequence, event ID and source. Follow-up — why avoid
+arrival order? It changes under replay, while those source attributes remain stable.
+
+**Does Delta time travel solve look-ahead bias?** A storage version fixes a set
+of writes. A collector cutoff selects receipts that were available to a market
+observer. For actual research publication, pin the approved snapshot. Follow-up
+— what happens after retention expires? Preserve immutable exports and source archives.
+
+**Why not recompute only the replacement minute?** A move can change two
+instruments and days. A retraction can leave no output row. Follow-up — where
+does this implementation still pay a full cost? It scans the history and copies
+unaffected rows into each complete export.
+
+**What have you demonstrated about crash recovery?** Three injected local
+exceptions leave no partial candidate visible. The retry reuses committed
+input keys and verifies the newly exported result. Follow-up — can an external
+warehouse join this local transaction? No. A staged candidate and a conditional
+warehouse pointer update are a separate verification problem.
