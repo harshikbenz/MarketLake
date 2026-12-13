@@ -7,12 +7,12 @@ from tempfile import TemporaryDirectory
 
 import duckdb
 import pyarrow.parquet as pq
-from delta import configure_spark_with_delta_pip
 from jsonschema import Draft202012Validator
-from pyspark.sql import SparkSession, Window
+from pyspark.sql import Window
 from pyspark.sql import functions as f
 
 from marketlake.demo import FIXTURES
+from marketlake.engine import local_session
 
 
 def main() -> None:
@@ -24,17 +24,7 @@ def main() -> None:
     rows = [json.loads(line) for line in (FIXTURES / "events.jsonl").read_text().splitlines()]
     for row in rows:
         validators["event_v1"].validate(row)
-    builder = (
-        SparkSession.builder.master("local[2]").appName("marketlake-contract")
-        .config("spark.sql.session.timeZone", "UTC")
-        .config("spark.sql.ansi.enabled", "true")
-        .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
-        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog")
-        .config("spark.databricks.delta.snapshotPartitions", "1")
-        .config("spark.sql.shuffle.partitions", "2")
-        .config("spark.ui.enabled", "false")
-    )
-    spark = configure_spark_with_delta_pip(builder).getOrCreate()
+    spark = local_session()
     try:
         print("Spark", spark.version, "Delta", version("delta-spark"),
               "DuckDB", duckdb.__version__, "PyArrow", version("pyarrow"))

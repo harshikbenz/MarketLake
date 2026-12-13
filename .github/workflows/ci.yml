@@ -1,4 +1,4 @@
-name: Phase 0 checks
+name: MarketLake checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -30,4 +30,4 @@ jobs:
           java-version: "17"
       - run: python -m pip install -r requirements.lock && python -m pip check
       - run: make check
-      - run: make runtime
+      - run: make runtime integration

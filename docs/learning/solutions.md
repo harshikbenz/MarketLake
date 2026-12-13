@@ -18,3 +18,23 @@
 4. A collector may have a message that the pipeline has yet to make available.
    Pin an actual publication and preserve both timestamps, transformation version
    and input history. A downloaded archive cannot prove historical arrival.
+
+## Phase 1 solutions
+
+1. An unchanged file with a different basename has a different manifest ID.
+   The file digest remains identical. The new batch owns zero physical rows
+   and reports the original line count as reused. The original Bronze path
+   remains intact. An exact manifest retry returns the original accounting.
+2. One invalid among 1,000 is exactly 1,000 parts per million and passes.
+   With 999 total, 1,000,000 exceeds 999 × 1,000. The strict upper limit is
+   crossed. This comparison uses integer arithmetic.
+3. All three become conflicts. Classifying the final 100 as an ordinary
+   duplicate would conceal the dispute. Collect variants before deciding.
+4. Deliver revision 2 first and revision 1 a week later with an earlier event
+   time. Check that both revisions exist, the delay flag is set and the
+   current winner remains revision 2. After an interrupted Bronze write,
+   resubmit the same manifest. The physical coverage check prevents a second
+   append and the downstream merges finish the job. Phase 2 must verify it
+   with explicit crash injection and an operational ledger.
+
+[Return to Phase 1](phase_1.md)

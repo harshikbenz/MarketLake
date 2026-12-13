@@ -46,3 +46,36 @@ peak process-tree memory, storage, file counts, scan and shuffle bytes, plans an
 query latency. Include failed trials. Report cloud idle, transfer and compute usage
 separately. Public history can test parsing and bar reconstruction. Generated
 corrections test failure policy under known inputs. Neither demonstrates trading value.
+
+## Phase 1 workflows
+
+```sh
+make generate inspect
+# After installing the integration environment described above
+make ingest
+make integration
+make audit-replay
+```
+
+The default [configuration](../configs/local.json) generates 100,000 deterministic
+records. generate creates work/input/manifest.json. inspect shows decisions for
+that input in isolation. ingest writes Bronze, Silver, quarantine and dq_batch
+under work/lake. An invalid manifest raises an exception before writes. Exit 2
+after a completed ingestion means a quality block. To ingest another verified
+batch into the same lake use the following form with its path.
+
+```sh
+PYTHONPATH=src python -m marketlake.cli run --backend local --manifest work/input/manifest.json
+```
+
+The [integration suite](../tests/delta_ingestion.py) uses temporary directories.
+The separate [replay audit](../scripts/replay_audit.py) submits the default
+fixture three times, compares all columns in both directions with version zero
+using EXCEPT ALL, then checks key and total counts. It is deliberately outside
+routine CI. Avoid running its full workload on a memory-constrained machine.
+
+On machines with preinstalled Delta JVM dependencies, set MARKETLAKE_DELTA_JARS
+to the comma-separated absolute paths of delta-spark_2.12-3.3.1.jar and
+delta-storage-3.3.1.jar. This option loads those jars on the local driver
+classpath. Without it Spark resolves the packaged Maven dependencies. Use Java
+17 and ensure the Python environment on PATH matches the Make targets.

@@ -10,7 +10,9 @@
 3. Run [the tests](../../tests/test_contracts.py). Attempt the exercises before opening
    [answers](solutions.md). Give the [interview walkthrough](../interview/README.md).
 4. Study [the design](../architecture.md) and [runtime experiment](../../scripts/runtime_probe.py).
-   Only then move from clean records to immutable files in Phase 1.
+5. Work through [Phase 1](phase_1.md). Trace the eight-row audit, reproduce it with
+   [the integration suite](../../tests/delta_ingestion.py) and explain the
+   [three-submission result](../results/phase-1-replay.json).
 
 ## Technical review path
 
@@ -37,7 +39,7 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | Phase | Difficulty and prerequisites | Learning objective | State |
 |---|---|---|---|
 | 0 | Beginner to intermediate, Python basics | [Explain visible revisions and exact VWAP](phase_0.md) | Available |
-| 1 | Intermediate, Phase 0 | Map file rows to logical history | Pending |
+| 1 | Intermediate, Phase 0 | [Map file rows to logical history](phase_1.md) | Available |
 | 2 | Intermediate, Phase 1 | Repair partitions and reason about crashes | Pending |
 | 3 | Intermediate, Phase 2 and SQL | Explain publication and warehouse reconciliation | Pending |
 | 4 | Intermediate, local pipeline | Interpret measurements and external discrepancies | Pending |
@@ -45,3 +47,15 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 
 Before advancing, check that you can run the example, reconstruct the winner map,
 explain a failing test and identify one claim that the tests cannot support.
+
+## Phase 1 code map
+
+| Read in order | Responsibility and dependencies |
+|---|---|
+| [Config](../../configs/local.json), [CLI](../../src/marketlake/cli.py) | Source size, seed, paths and quality policy. Dispatches file utilities before importing the optional engine. |
+| [Manifests](../../src/marketlake/manifests.py) | Contract integer checks, hashing, immutable writes, verified bytes. Edit with [file tests](../../tests/test_ingestion.py) for new formats. |
+| [Generator](../../src/marketlake/synthetic.py) | Builds a contract-compatible traffic sample using the manifest serializer. Extend for new synthetic cases. |
+| [Intake](../../src/marketlake/intake.py) | Applies v1 validation and economic equality, annotates outcomes. Update when revision semantics change. |
+| [Engine](../../src/marketlake/engine.py), [lake](../../src/marketlake/lake.py) | Session configuration shared with the probe, Spark joins and windows, Delta storage, provisional current view and quality checks. |
+| [Integration tests](../../tests/delta_ingestion.py), [audit](../../scripts/replay_audit.py) | Distinguish edge-case correctness from the larger replay. Both call process_batch against temporary tables. |
+| [Report](../phase-1.md), [contract](../ingestion.md) | Record the acceptance evidence and behaviour of this increment. |

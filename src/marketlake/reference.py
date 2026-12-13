@@ -57,7 +57,9 @@ def totals(events: Iterable[Event]) -> Event | None:
             group = key
             qty = integer(event["trade_qty"], "trade_qty", 1)
             volume += qty
-            notional += price(event["trade_price"]) * qty
+            # Silver exposes DECIMAL(18,8). The JSON wire contract still requires a string.
+            value = event["trade_price"]
+            notional += price(format(value, "f") if isinstance(value, Decimal) else value) * qty
             if volume > MAX_I64 or notional >= 10**30:
                 raise OverflowError("aggregate outside storage contract")
         if not volume:

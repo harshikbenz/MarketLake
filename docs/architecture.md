@@ -19,6 +19,11 @@ flowchart TD
 
 **Phase 0** has a pure Python contract checker and a one-minute oracle. A separate
 runtime probe writes and reads temporary Delta data. The diagram describes V1's destination.
+**Phase 1** persists Bronze, quarantine, Silver revision history and dq_batch
+as separate Delta tables. The [ingestion contract](ingestion.md) describes
+the single-writer assumption. current is a provisional view, and no data is
+published. The CLI owns configuration, intake owns row decisions, and the
+lake module owns Spark joins, merges and quality aggregation.
 The oracle stays independent of Spark so a shared window bug cannot certify itself.
 
 ## Execution and failure boundaries

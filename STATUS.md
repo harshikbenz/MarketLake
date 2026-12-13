@@ -1,19 +1,19 @@
 # Engineering handoff
 
-Phase 0 passed all three foundation gates. Phase 1 is next.
-[Implementation 4c34982](https://github.com/harshikbenz/MarketLake/commit/4c3498250bc32de5b8f123ef635761b5ad0a1035)
-passed [all three CI jobs](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072).
-The report records the integration environment and observed outputs. The reference covers validated v1 events,
-receipt-time winners, one-minute totals and three golden cutoffs. The first
-[lesson and exercises](docs/learning/README.md) are ready. [Gates](docs/acceptance.md)
-separate foundation evidence from the release checklist.
+**Phase 1 verified locally. Phase 2 is next.** Start with exact minute and daily
+trade bars, quotes and active coverage over resolved revisions. Test moving and
+retracting a last trade, then replay the Gold snapshots. LH-A2 and LH-A3 still
+require these downstream checks. Follow the [acceptance ledger](docs/acceptance.md).
+Check the [latest CI run](https://github.com/harshikbenz/MarketLake/actions)
+on main before resuming.
 
-Local CPython 3.12.6 can run the reference. The setup host has Java 8 and cannot
-resolve PyPI or Maven. Use the pinned [Linux CI environment](docs/testing.md)
-for Java 17 and engine verification. No cloud services have been exercised.
-Check [Actions](https://github.com/harshikbenz/MarketLake/actions) at main before
-advancing and correct any failures. The next implementation step after foundations
-is Phase 1 manifest verification and seeded files. No local or cloud release yet.
+[Phase 0](docs/phase-0.md) defined the event contract and reference.
+[Phase 1](docs/phase-1.md) added verified JSONL ingestion and four Delta tables.
+The local runtime now works with Java 17, installed jars and the pinned environment
+in [testing](docs/testing.md). Eighteen offline tests, five Delta tests and the
+100,000-record replay passed. The [learning index](docs/learning/README.md)
+covers both phases. Keep the single-writer limit. No publication, production
+benchmark, public archive integration or cloud run has been verified.
 
 ## Continuation protocol
 

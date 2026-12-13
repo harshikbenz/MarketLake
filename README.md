@@ -9,8 +9,8 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | Phase | Scope | Gates | State |
 |---|---|---|---|
 | 0 | Contracts, exact reference example, environment, CI | P0-C, P0-R, EDU | **Done** |
-| 1 | Seeded input, ingestion, Bronze and Silver | LH-A1–A3 | Pending |
-| 2 | Gold, time travel, backfill and local recovery | LH-A4–A6 local | Pending |
+| 1 | Seeded input, ingestion, Bronze and Silver | LH-A1, P1-R, EDU | **Done** |
+| 2 | Gold, time travel, backfill and local recovery | LH-A2–A6 local | Pending |
 | 3 | Databricks jobs, Snowflake publication and recovery | LH-A6 cloud, LH-A7 | Pending |
 | 4 | Reproduction, public archive checks and performance | LH-A8, REAL | Pending |
 | 5 | Cloud evidence, portfolio and final audit | LH-A9, EDU | Pending |
@@ -19,6 +19,17 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 passed on Python 3.11 and 3.12. The Java 17 integration job confirmed all three
 volume and notional pairs using Spark 3.5.5, Delta 3.3.1, PyArrow 19.0.1 and DuckDB 1.3.2.
 See the [development guide](AGENTS.md) for future phases.
+
+## Phase 1 · Reproducible ingestion
+
+[Read the guided lesson](docs/learning/phase_1.md) · [Verification report](docs/phase-1.md)
+
+Run `make generate inspect` to build and inspect a seeded 100,000-record file.
+After [setting up Spark](docs/testing.md), run `make ingest` to persist Bronze,
+quarantine, Silver and batch quality. Run `make integration` for the small Delta
+tests or `make audit-replay` for the isolated full-size fixture. Three submissions
+[left all four tables unchanged](docs/results/phase-1-replay.json) after the first.
+Only synthetic inputs have been verified. Gold and cloud publication are pending.
 
 ## Five-minute demo
 
@@ -37,8 +48,7 @@ of 100.66666667, 101.33333333 and 102.00000000. Then run the shuffle test and
 explain why arrival order cannot decide the winning price.
 
 The Python example covers one trade minute in memory. The separate [runtime check](docs/testing.md)
-exercises Spark, Delta, Parquet and DuckDB on that fixture. A complete ingestion pipeline,
-published research datasets and cloud deployments belong to later phases.
+exercises Spark, Delta, Parquet and DuckDB on that fixture. Phase 1 adds the verified local file path described above.
 
 ## Explore
 

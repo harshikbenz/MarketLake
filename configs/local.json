@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "rows": 100000,
+  "instruments": 10,
+  "days": 2,
+  "start_ns": 1735689600000000000,
+  "input": "work/input",
+  "lake": "work/lake",
+  "invalid_limit_ppm": 1000
+}

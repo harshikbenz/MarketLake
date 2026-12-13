@@ -18,3 +18,20 @@ check: test demo
 
 runtime:
 	$(PYTHON) scripts/runtime_probe.py
+
+.PHONY: generate inspect ingest integration
+generate:
+	$(PYTHON) -m marketlake.cli generate
+
+inspect:
+	$(PYTHON) -m marketlake.cli inspect
+
+ingest:
+	$(PYTHON) -m marketlake.cli run
+
+integration:
+	$(PYTHON) tests/delta_ingestion.py
+
+.PHONY: audit-replay
+audit-replay:
+	$(PYTHON) scripts/replay_audit.py

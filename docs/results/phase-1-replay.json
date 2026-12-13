@@ -1,0 +1,56 @@
+{
+  "receipt": {
+    "accepted": 100000,
+    "backfill": 0,
+    "batch_id": "1b87f047666a1383de714e683e15d62e1131dbd9777ffcc519dcad2844cafc79",
+    "blocked": false,
+    "conflict": 0,
+    "duplicate": 0,
+    "invalid": 0,
+    "invalid_in_manifest": 0,
+    "invalid_limit_ppm": 1000,
+    "invalid_rate_block": false,
+    "late": 0,
+    "on_time": 100000,
+    "physical": 100000,
+    "retractions": 0,
+    "reused_rows": 0,
+    "skew": 0,
+    "unresolved_keys": 0
+  },
+  "rows": {
+    "bronze": 100000,
+    "dq_batch": 1,
+    "quarantine": 0,
+    "silver": 100000
+  },
+  "submissions": 3,
+  "source": {
+    "files": [
+      {
+        "path": "events.jsonl",
+        "rows": 100000,
+        "sha256": "b0b7e8bf1882ddfccb2845043ba7f8fc30e278f0a9ffa7f0437d2609437cf6c1"
+      }
+    ],
+    "schema_version": 1
+  },
+  "config": {
+    "seed": 42,
+    "rows": 100000,
+    "instruments": 10,
+    "days": 2,
+    "start_ns": 1735689600000000000,
+    "input": "work/input",
+    "lake": "work/lake",
+    "invalid_limit_ppm": 1000
+  },
+  "environment": {
+    "python": "3.12.6",
+    "java": "17.0.9",
+    "spark": "3.5.5",
+    "delta": "3.3.1",
+    "executor": "local[2]"
+  },
+  "check": "EXCEPT ALL both directions against version 0, all four tables. Bronze and Silver distinct key counts equal 100000."
+}
