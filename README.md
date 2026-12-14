@@ -12,13 +12,29 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 1 | Seeded input, ingestion, Bronze and Silver | LH-A1, P1-R, EDU | **Done** |
 | 2 | Gold, time travel, backfill and local recovery | LH-A2–A6 local, EDU | **Done** |
 | 3 | Databricks jobs, Snowflake publication and recovery | P3-O, LH-A6 cloud, LH-A7 | **Offline verified, live pending** |
-| 4 | Reproduction, public archive checks and performance | LH-A8, REAL | Pending |
+| 4 | Reproduction, public archive checks and performance | LH-A8, REAL | **Done locally** |
 | 5 | Cloud evidence, portfolio and final audit | LH-A9, EDU | Pending |
 
 [Phase 0 verification](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072)
 passed on Python 3.11 and 3.12. The Java 17 integration job confirmed all three
 volume and notional pairs using Spark 3.5.5, Delta 3.3.1, PyArrow 19.0.1 and DuckDB 1.3.2.
 See the [development guide](AGENTS.md) for future phases.
+
+## Phase 4 · Research and evidence
+
+[Lesson](docs/learning/phase_4.md) · [Runbook](docs/research.md) · [Measurements](docs/performance.md) · [Report](docs/phase-4.md)
+
+Use `make research-test` for all five SQL examples. With cached JVM
+dependencies, `make reproduce` reruns the local checks and measurements in
+a fresh directory. Use `make public-fetch` for the separate public replay.
+
+- 100,000 synthetic events reached local approval in 27.26 seconds in the first run.
+- A corrected publication took 10.64 seconds incrementally versus 16.23 seconds
+  for a full rebuild, measured as medians over three trials per method.
+- [64,062 Binance ETHBTC trades](docs/results/phase-4-public.json) yielded 2,851
+  exact active one-minute bars. The other 29 minutes had no trades.
+
+These are bounded local observations. Cloud performance remains unmeasured.
 
 ## Phase 3 · Verify a warehouse candidate
 
@@ -38,7 +54,7 @@ With the [engine installed](docs/testing.md), run `make generate publish snapsho
 Three local Parquet exports preserve minute bars, daily bars and quote summaries.
 A separate Python calculation [matched 57,620 rows](docs/results/phase-2-gold.json)
 from 100,000 synthetic events. Run `make gold-test` for corrections, backfills and
-interrupted publication. Cloud integration and benchmarking remain open.
+interrupted publication. See Phase 4 for measured local timings.
 
 ## Phase 1 · Reproducible ingestion
 
@@ -49,7 +65,7 @@ After [setting up Spark](docs/testing.md), run `make ingest` to persist Bronze,
 quarantine, Silver and batch quality. Run `make integration` for the small Delta
 tests or `make audit-replay` for the isolated full-size fixture. Three submissions
 [left all four tables unchanged](docs/results/phase-1-replay.json) after the first.
-Only synthetic inputs have been verified. Cloud publication is pending.
+Phase 4 separately checks public spot archives. Cloud publication is pending.
 
 ## Five-minute demo
 

@@ -88,3 +88,27 @@ the active ID and manifest hash, then compare rows before deciding to retry.
 replacing a more recent approval. Follow-up — does that solve concurrent
 initialization? Two initializers could attempt to create the control row.
 We use one writer and fail if the control query returns anything except one row.
+
+## Phase 4 · Research SQL and measurement
+
+**How do you prevent a later correction leaking into an old panel?** Pin the
+approved publication, compare its availability to the decision time and
+require closed UTC days. Follow-up — do archive timestamps prove availability?
+They record market events. A live receipt clock requires independent evidence.
+
+**Why would Binance have a candle where MarketLake has no bar?** We found
+29 minutes with zero volume and trades, flat prices and a carried close.
+MarketLake groups observed trades. Follow-up — what if the candle showed
+one trade? Report a missing active bar and inspect the archive and UTC key.
+
+**What did the incremental measurement compare?** A single revision against
+an existing 99,999-event history versus a clean publication containing all
+100,000 records. We compared all 3 tables exactly. Follow-up — how would
+you challenge the result? Increase history length, vary how many days change,
+measure the total process tree, and separate warm and initial runs.
+
+**Why keep a single file after demonstrating pruning?** At 28,800 rows,
+the day-partitioned scan skipped a file but took longer in the first trial
+series. Follow-up — how confident is that conclusion? It describes a small
+local experiment. Repeat at the proposed deployment scale before choosing
+a production layout.

@@ -56,9 +56,9 @@ deployment would require coordination beyond the chosen single writer.
 
 ## Boundaries
 
-Python contracts own validation. Future ingest, transform, orchestration, export and
-adapter modules will respectively own acquisition, domain computations, retries,
-canonical encoding and platform I/O. Carry stable keys across boundaries. Pass
+Python contracts own validation. The ingestion, transformation, orchestration, export and
+adapter modules own acquisition, domain computations, retries, canonical
+encoding and platform I/O respectively. Carry stable keys across boundaries. Pass
 credentials through client authentication only. Record run IDs and counts without
 secrets. Keep the reference fixtures small and generated archives out of Git.
 
@@ -83,3 +83,13 @@ ID checks its hash and stored values. A different parent stops the load.
 The runbook covers [operational boundaries](cloud.md). Live SQL, provider
 permissions and recovery remain unverified. An operator rollback to an old
 approved ID is a design goal and has no automated command yet.
+
+## Phase 4 implementation
+
+The [SQL runner](../src/marketlake/research.py) binds one explicitly selected
+approved publication to local DuckDB views. The change query adds a second
+verified ID. The persisted daily panel includes both cutoff and availability.
+Public spot verification uses a separate temporary lake per day, with BTC
+prices and integer volume units. Only synthetic USD publications reach the
+research runner. [Performance experiments](performance.md) create separate
+single-writer roots and keep Spark event logs outside the managed snapshots.

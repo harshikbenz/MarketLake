@@ -37,3 +37,6 @@ jobs:
       - run: make runtime integration
       - run: make gold-test
       - run: make bridge-test
+      - run: make research-test
+      - name: Reproduce 100k synthetic rows and compare logical hashes
+        run: python scripts/reproduce.py work/ci-check --smoke-only

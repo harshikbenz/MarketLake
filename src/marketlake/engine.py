@@ -20,6 +20,12 @@ def local_session() -> SparkSession:
         .config("spark.sql.shuffle.partitions", "2")
         .config("spark.ui.enabled", "false")
     )
+    if log := os.environ.get("MARKETLAKE_EVENT_LOG"):
+        builder = (
+            builder.config("spark.eventLog.enabled", "true")
+            .config("spark.eventLog.dir", log)
+            .config("spark.eventLog.compress", "false")
+        )
     jars = os.environ.get("MARKETLAKE_DELTA_JARS")
     if jars:
         # Local mode shares the driver's classpath. Avoid copying preinstalled jars via RPC.

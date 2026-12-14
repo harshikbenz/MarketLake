@@ -16,6 +16,7 @@
 
 6. Continue to [Gold and historical snapshots](phase_2.md). Predict the effect of moving a trade across midnight.
 7. Work through [Phase 3](phase_3.md). Trace the stage, conditional SQL update and a retry after lost acknowledgement.
+8. Study [research SQL and reproducibility](phase_4.md). Reconstruct a corrected minute, then read the measured plans and check the archive comparison.
 
 ## Technical review path
 
@@ -45,7 +46,7 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | 1 | Intermediate, Phase 0 | [Map file rows to logical history](phase_1.md) | Available |
 | 2 | Intermediate, Phase 1 | [Repair days and recover](phase_2.md) | Available |
 | 3 | Intermediate, Phase 2 and SQL | [Publish and reconcile a candidate](phase_3.md) | Offline available, live pending |
-| 4 | Intermediate, local pipeline | Interpret measurements and external discrepancies | Pending |
+| 4 | Intermediate, local pipeline | [Interpret measurements and external discrepancies](phase_4.md) | Available |
 | 5 | Review, prior evidence | Defend trade-offs and recreate the demo | Pending |
 
 Before advancing, check that you can run the example, reconstruct the winner map,
@@ -87,3 +88,13 @@ For a quick review begin with the [phase report](../phase-2.md) and executable t
 | [Bridge](../../src/marketlake/bridge.py), [warehouse](../../src/marketlake/warehouse.py) | Define SQL columns, compare typed values, control transaction and retry |
 | [Setup](../../sql/snowflake/setup.sql), [load](../../sql/snowflake/copy.sql), [approval](../../sql/snowflake/publish.sql) | Provision project objects, read Parquet and conditionally switch the pointer |
 | [Offline tests](../../tests/test_bridge.py), [job test](../../tests/bridge_engine.py) | Compare simulated provider behaviour with the actual local Spark execution |
+
+## Phase 4 code map
+
+| Read in order | Purpose |
+|---|---|
+| [Research runner](../../src/marketlake/research.py), [SQL examples](../research.md), [fixture](../../tests/research_sql.py) | Verify one approved ID, bind query inputs, calculate the panel and compare its persisted values. |
+| [Adapter](../../src/marketlake/binance.py), [pins](../../configs/binance.json), [archive tests](../../tests/test_public.py) | Verify provenance and convert date-specific units. Update pins only after reviewing changed inputs. |
+| [Public check](../../scripts/public_check.py) | Exercise real trade history through the existing Spark pipeline in a temporary namespace. |
+| [Reproduction](../../scripts/reproduce.py), [measurements](../../scripts/measure.py), [layouts](../../scripts/layout.py) | Run the offline gates, inspect application metrics and compare end results before interpreting timing. |
+| [Measurements](../performance.md), [phase report](../phase-4.md) | Read limits and gate evidence before using numbers in a project description. |

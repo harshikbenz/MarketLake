@@ -11,7 +11,7 @@ for doc in documents:
         path = (doc.parent / link.split("#")[0]).resolve()
         if not path.is_relative_to(root) or not path.is_file():
             raise SystemExit(f"{doc.name} links to missing file {link}")
-for name in ("README", "phase_0", "phase_1", "phase_2", "phase_3", "solutions"):
+for name in ("README", "phase_0", "phase_1", "phase_2", "phase_3", "phase_4", "solutions"):
     if not (root / f"docs/learning/{name}.md").is_file():
         raise SystemExit(f"missing learning resource {name}")
 print(f"Checked local file links in {len(documents)} documents")

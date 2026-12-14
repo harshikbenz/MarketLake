@@ -57,3 +57,17 @@ cloud-plan:
 .PHONY: bridge-test
 bridge-test: cloud-plan
 	$(PYTHON) tests/bridge_engine.py
+
+.PHONY: research-test public-fetch public-check reproduce
+research-test:
+	$(PYTHON) tests/research_sql.py
+
+public-fetch:
+	$(PYTHON) scripts/public_check.py --fetch
+
+public-check:
+	$(PYTHON) scripts/public_check.py
+
+RUN_DIR ?= work/reproduction-$(shell date +%Y%m%d-%H%M%S)
+reproduce:
+	$(PYTHON) scripts/reproduce.py "$(RUN_DIR)"

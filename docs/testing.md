@@ -93,3 +93,12 @@ jars="$(bash scripts/delta_jars.sh)" && MARKETLAKE_DELTA_JARS="$jars" make runti
 
 The first invocation requires Maven access. A cached file that fails verification
 must be replaced with a verified copy. Never skip the digest check.
+
+## Phase 4 verification
+
+The [research runbook](research.md) explains the SQL parameters, independent
+archive download, offline rerun and output directories. Run `make research-test`
+for the four SQL tests. The existing offline suite now includes small archive
+tests without network access. The engine job also executes a 100,000-event
+reproduction against pinned logical hashes. Timings vary by host and never
+decide whether correctness passes. See the [measurement report](performance.md).

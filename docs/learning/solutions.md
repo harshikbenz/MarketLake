@@ -71,3 +71,24 @@
    independently between the two statements.
 
 [Return to the warehouse lesson](phase_3.md)
+
+## Phase 4 solutions
+
+1. The day is still open at midnight minus one nanosecond. At midnight both
+   day closure and publication availability have been satisfied. The earlier
+   day can enter the panel at equality.
+2. Overlap is {3, 8}. Only minute 2 has trades without quotes. The union
+   contains five minutes, leaving 1,435 silent minutes.
+3. The row is classified as changed. Both high values appear inside the
+   tuple compared by `IS DISTINCT FROM`. The abbreviated diff prints equal
+   VWAP and volume in this example. Query the two pinned minutes to inspect
+   the individual prices.
+4. The amount increases by 15 × (123.45 − 100.63) = 342.30. Divide
+   3,115.37 + 342.30 by 31 to obtain 111.53774194.
+5. File discovery and reading extra metadata can cost more than the saved
+   scan. Build two layouts from one 30-day source, hold compression, thread
+   count and SQL fixed, verify exact parity, then alternate repeated one-day
+   and whole-month queries. Record file sizes, plans and first and warm
+   latencies separately.
+
+[Return to the Phase 4 lesson](phase_4.md)

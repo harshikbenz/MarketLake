@@ -1,0 +1,150 @@
+{
+  "publication": "67ed065608384e04b6547720ef4e2773",
+  "query": "SELECT instrument_id, count(*) AS active, sum(volume) AS lots, sum(notional) AS amount\n       FROM bars WHERE day_bucket = ? GROUP BY instrument_id ORDER BY instrument_id",
+  "day": 20089,
+  "threads": 1,
+  "layouts": {
+    "single": {
+      "files": 1,
+      "bytes": 545740,
+      "warm_ms": [
+        1.588792,
+        1.456208,
+        1.535166,
+        1.591833,
+        1.476291,
+        1.495125,
+        1.440458,
+        1.455167,
+        1.407292,
+        1.339375,
+        1.475708
+      ],
+      "first_in_session_ms": 3.533334,
+      "plan": [
+        {
+          "name": "ORDER_BY",
+          "children": [
+            {
+              "name": "HASH_GROUP_BY",
+              "children": [
+                {
+                  "name": "PROJECTION",
+                  "children": [
+                    {
+                      "name": "PARQUET_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Function": "PARQUET_SCAN",
+                        "Projections": [
+                          "instrument_id",
+                          "volume",
+                          "notional"
+                        ],
+                        "Filters": "day_bucket=20089",
+                        "Estimated Cardinality": "5760"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Projections": [
+                      "instrument_id",
+                      "volume",
+                      "notional"
+                    ],
+                    "Estimated Cardinality": "5760"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Groups": "#0",
+                "Aggregates": [
+                  "count_star()",
+                  "sum(#1)",
+                  "sum(#2)"
+                ],
+                "Estimated Cardinality": "5220"
+              }
+            }
+          ],
+          "extra_info": {
+            "Order By": "memory.main.single.instrument_id ASC"
+          }
+        }
+      ],
+      "median_ms": 1.475708
+    },
+    "by_day": {
+      "files": 2,
+      "bytes": 554909,
+      "warm_ms": [
+        1.672875,
+        1.834041,
+        1.739292,
+        1.803875,
+        1.542791,
+        1.754292,
+        1.653208,
+        1.671084,
+        1.574791,
+        1.525083,
+        1.522708
+      ],
+      "first_in_session_ms": 2.476958,
+      "plan": [
+        {
+          "name": "ORDER_BY",
+          "children": [
+            {
+              "name": "HASH_GROUP_BY",
+              "children": [
+                {
+                  "name": "PROJECTION",
+                  "children": [
+                    {
+                      "name": "PARQUET_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Function": "PARQUET_SCAN",
+                        "Projections": [
+                          "instrument_id",
+                          "volume",
+                          "notional"
+                        ],
+                        "File Filters": "(day_bucket = 20089)",
+                        "Scanning Files": "1/2",
+                        "Estimated Cardinality": "14400"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Projections": [
+                      "instrument_id",
+                      "volume",
+                      "notional"
+                    ],
+                    "Estimated Cardinality": "14400"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Groups": "#0",
+                "Aggregates": [
+                  "count_star()",
+                  "sum(#1)",
+                  "sum(#2)"
+                ],
+                "Estimated Cardinality": "9102"
+              }
+            }
+          ],
+          "extra_info": {
+            "Order By": "memory.main.by_day.instrument_id ASC"
+          }
+        }
+      ],
+      "median_ms": 1.671084
+    }
+  },
+  "result_sha256": "6b60b08ec72c0ee68e69fed60dcc94f23d5eddf4ddf7ae6e6a90899f33b04fb0"
+}

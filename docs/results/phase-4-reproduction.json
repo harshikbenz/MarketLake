@@ -1,0 +1,626 @@
+{
+  "receipt": {
+    "steps": {
+      "check": {
+        "exit": 0,
+        "seconds": 1.022
+      },
+      "runtime": {
+        "exit": 0,
+        "seconds": 10.194
+      },
+      "integration": {
+        "exit": 0,
+        "seconds": 49.278
+      },
+      "gold-test": {
+        "exit": 0,
+        "seconds": 114.272
+      },
+      "bridge-test": {
+        "exit": 0,
+        "seconds": 22.616
+      },
+      "research-test": {
+        "exit": 0,
+        "seconds": 0.513
+      },
+      "measure": {
+        "exit": 0,
+        "seconds": 117.509
+      },
+      "layout": {
+        "exit": 0,
+        "seconds": 0.515
+      }
+    },
+    "verified": true,
+    "sampled_tree_rss_bytes": null,
+    "sample_period_s": 0.25,
+    "matched_sections": [
+      "smoke",
+      "paired"
+    ],
+    "smoke_seconds": 24.06408195802942,
+    "publication": "b8518aaa72da4b4b9c0b70124298107b"
+  },
+  "benchmark": {
+    "config": {
+      "seed": 42,
+      "rows": 100000,
+      "instruments": 10,
+      "days": 2,
+      "start_ns": 1735689600000000000,
+      "input": "work/input",
+      "lake": "work/lake",
+      "invalid_limit_ppm": 1000
+    },
+    "platform": "Darwin",
+    "machine": "arm64",
+    "cpus": 8,
+    "runtime": {
+      "pyspark": "3.5.5",
+      "delta-spark": "3.3.1",
+      "duckdb": "1.3.2",
+      "pyarrow": "19.0.1"
+    },
+    "python": "3.12.6",
+    "timezone": "UTC",
+    "master": "local[2]",
+    "base_revision": "06e7826f6ec5ca196834a08a55cad64fd094ae64",
+    "source_hashes": {
+      "requirements.lock": "e7cd3c2934239ab5ddf0b9691ade43c1f072bfe1a1a6844962d877b50913010b",
+      "scripts/measure.py": "0fe79d8b36845a51596947e926768b3a36737086734056a6dcf7393539f0f86b",
+      "scripts/audit_gold.py": "567e36a182288653a65678f29412988fcadbe1864a4374b91ee69d7afae6dfaf",
+      "scripts/layout.py": "27183d376f9c8b44e407a5e50f2ae6b42c393ea1b09e5adb77656be37fbff13d",
+      "scripts/reproduce.py": "2f1c8ab9c01ebf9dce143ba1a0f5f2f9682cb2c1e694f02768634f37d74e9421",
+      "sql/research/changes.sql": "2561b87950def66640458437b90570a689fbe7699c935f2856816eea134f07cf",
+      "sql/research/coverage.sql": "c33af3733fecf9faef59ca1a3d4390e38898b825e83d1a78467761485ee98f5a",
+      "sql/research/minutes.sql": "be23c41477c6f12f78101dc8638f670615c542c6859df4fb564749d9eb2c084a",
+      "sql/research/panel.sql": "2dee4d5a631f30b9fffec1c5a19a5173748e62675a2b065d2d7ea55e67105da8",
+      "sql/research/ranking.sql": "0d0de794fa720ff7372b0ece4ba84739cb34411748c3fab942c465adb1a9021e"
+    },
+    "generation_s": 0.6998437500442378,
+    "spark_start_s": 1.5164083749987185,
+    "java": "17.0.9",
+    "smoke": {
+      "manifest": {
+        "publication_id": "b8518aaa72da4b4b9c0b70124298107b",
+        "parent_id": null,
+        "batch_ids": [
+          "1b87f047666a1383de714e683e15d62e1131dbd9777ffcc519dcad2844cafc79"
+        ],
+        "table_versions": {
+          "bronze": 0,
+          "silver": 0,
+          "quarantine": 0,
+          "dq_batch": 0,
+          "instrument_dim": 0,
+          "minutes": 0,
+          "daily": 0,
+          "quotes": 0
+        },
+        "exports": {
+          "minutes": {
+            "rows": 28800,
+            "sha256": "b43526496b0ebcff1f3e3c3048176b1745c43bea72c1aff26abef832882c153c",
+            "min_ts_ns": 1735689600000000000,
+            "max_ts_ns": 1735862340000000000
+          },
+          "daily": {
+            "rows": 20,
+            "sha256": "882de8c8699b3af37e58425162af32e557aff4a0385efb783bed31e8805ee0e7",
+            "min_ts_ns": 1735689600000000000,
+            "max_ts_ns": 1735776000000000000
+          },
+          "quotes": {
+            "rows": 28800,
+            "sha256": "b1d6a58ef186e75a5d16aec8a2ae8e8a4806a56a22ac92bf6c27bc3fefedbfa9",
+            "min_ts_ns": 1735689600000000000,
+            "max_ts_ns": 1735862340000000000
+          }
+        },
+        "code_hash": "3fe6e790193875c001f19bde5c0035fe7b5a4aecf25e017b927b75cb5906e4f4",
+        "config_hash": "3d59ee460182983e3ad987789d05fca3572a8d14596a0637225d9ba39a9a8193",
+        "available_at_ns": 1797224645819449000,
+        "validation": "PASSED"
+      },
+      "setup_to_approval_s": 24.06408195802942,
+      "rows_per_s": 4155.570953191222,
+      "python_peak_rss_bytes": 589250560,
+      "storage": {
+        "files": 76,
+        "bytes": 58870991
+      },
+      "stages_s": {
+        "BRONZE_DONE": 9.430372,
+        "SILVER_DONE": 4.348941,
+        "GOLD_DONE": 7.106089,
+        "EXPORTED": 0.87332,
+        "PUBLISHED": 0.000592
+      },
+      "quality": {
+        "accepted": 100000,
+        "backfill": 0,
+        "batch_id": "1b87f047666a1383de714e683e15d62e1131dbd9777ffcc519dcad2844cafc79",
+        "conflict": 0,
+        "duplicate": 0,
+        "invalid": 0,
+        "invalid_in_manifest": 0,
+        "invalid_limit_ppm": 1000,
+        "invalid_rate_block": false,
+        "late": 0,
+        "on_time": 100000,
+        "physical": 100000,
+        "retractions": 0,
+        "reused_rows": 0,
+        "skew": 0
+      },
+      "health": {
+        "publication_id": "b8518aaa72da4b4b9c0b70124298107b",
+        "interrupted_or_running": null,
+        "unpublished_batches": 0,
+        "queued_records": 0,
+        "oldest_queue_age_ns": 0,
+        "publication_age_ns": 1465190000
+      },
+      "submissions": 3,
+      "independent_audit": {
+        "trades": 50000,
+        "quotes": 50000,
+        "verified_rows": {
+          "minutes": 28800,
+          "daily": 20,
+          "quotes": 28800
+        }
+      },
+      "logical": {
+        "minutes": {
+          "rows": 28800,
+          "sha256": "6a61b25cc3926bc04927f18726f66242e83c5751471fad70730759069544bf23"
+        },
+        "daily": {
+          "rows": 20,
+          "sha256": "ab876ab97584f52bc1e79e132fddda2c133ac85036604f2a88cfe1d870439d26"
+        },
+        "quotes": {
+          "rows": 28800,
+          "sha256": "8fe16978d092dd9ce6c495a23ef935998ca7caedfd7ffb06415b088726808de0"
+        }
+      },
+      "schemas": {
+        "minutes": {
+          "venue": "VARCHAR",
+          "instrument_id": "VARCHAR",
+          "day_bucket": "BIGINT",
+          "minute_bucket": "BIGINT",
+          "open": "DECIMAL(18,8)",
+          "high": "DECIMAL(18,8)",
+          "low": "DECIMAL(18,8)",
+          "close": "DECIMAL(18,8)",
+          "trade_count": "BIGINT",
+          "volume": "BIGINT",
+          "notional": "DECIMAL(38,8)",
+          "vwap": "DECIMAL(18,8)",
+          "publication_id": "VARCHAR"
+        },
+        "daily": {
+          "venue": "VARCHAR",
+          "instrument_id": "VARCHAR",
+          "day_bucket": "BIGINT",
+          "open": "DECIMAL(18,8)",
+          "high": "DECIMAL(18,8)",
+          "low": "DECIMAL(18,8)",
+          "close": "DECIMAL(18,8)",
+          "trade_count": "BIGINT",
+          "volume": "BIGINT",
+          "notional": "DECIMAL(38,8)",
+          "active_minutes": "BIGINT",
+          "vwap": "DECIMAL(18,8)",
+          "publication_id": "VARCHAR"
+        },
+        "quotes": {
+          "venue": "VARCHAR",
+          "instrument_id": "VARCHAR",
+          "day_bucket": "BIGINT",
+          "minute_bucket": "BIGINT",
+          "quote_count": "BIGINT",
+          "min_spread": "DECIMAL(19,8)",
+          "max_spread": "DECIMAL(19,8)",
+          "event_weighted_mean_spread": "DECIMAL(18,8)",
+          "publication_id": "VARCHAR"
+        }
+      },
+      "panel": {
+        "rows": 20,
+        "sha256": "27d023ecba887ca21e3ce504124578168eb34f4da51c88bfd6751e1b8aea85dc",
+        "first_row": [
+          "b8518aaa72da4b4b9c0b70124298107b",
+          1797224645819449000,
+          1797224645819449000,
+          "unadjusted",
+          "USD",
+          "SIM",
+          "I1",
+          20089,
+          "100.63000000",
+          "101.00000000",
+          "99.00000000",
+          "100.75000000",
+          126443,
+          "12642410.63000000",
+          2501,
+          1440,
+          "99.98505754"
+        ]
+      }
+    },
+    "paired": {
+      "samples": [
+        {
+          "trial": "full-0",
+          "seconds": 13.149561540980358,
+          "stages_s": {
+            "BRONZE_DONE": 4.377141,
+            "SILVER_DONE": 2.604616,
+            "GOLD_DONE": 5.348321,
+            "EXPORTED": 0.717259,
+            "PUBLISHED": 0.000641
+          },
+          "publication_id": "d9b18f9dfe6e46069540253e6fa43fe6",
+          "batches": [
+            "b7d5fc439500729b3bc0551350c90b7e504d3788f13a4c5553f5be5fe17747e8"
+          ],
+          "days": [
+            20089,
+            20090
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336264
+          }
+        },
+        {
+          "trial": "incremental-0",
+          "seconds": 10.854644416947849,
+          "stages_s": {
+            "BRONZE_DONE": 1.542663,
+            "SILVER_DONE": 3.858872,
+            "GOLD_DONE": 4.662193,
+            "EXPORTED": 0.785239,
+            "PUBLISHED": 0.000775
+          },
+          "publication_id": "282f6e3b7b8140248e53e80631b5d3d1",
+          "batches": [
+            "dd0826f6b82cf2f1eb2a52b4ad4cbc4fca421ba6cb5476a4bc83fe77f8e55855",
+            "e3acecbaadea9f999a69ebec23b140f29d58df6f95cb9f1544f7a19164ea6ab3"
+          ],
+          "days": [
+            20089
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336385
+          }
+        },
+        {
+          "trial": "incremental-1",
+          "seconds": 13.587270707997959,
+          "stages_s": {
+            "BRONZE_DONE": 1.842364,
+            "SILVER_DONE": 4.818899,
+            "GOLD_DONE": 5.86317,
+            "EXPORTED": 1.056621,
+            "PUBLISHED": 0.001217
+          },
+          "publication_id": "f4f47c62c8fb4e7e93c9493efa9d1a37",
+          "batches": [
+            "dd0826f6b82cf2f1eb2a52b4ad4cbc4fca421ba6cb5476a4bc83fe77f8e55855",
+            "e3acecbaadea9f999a69ebec23b140f29d58df6f95cb9f1544f7a19164ea6ab3"
+          ],
+          "days": [
+            20089
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336385
+          }
+        },
+        {
+          "trial": "full-1",
+          "seconds": 14.04599941696506,
+          "stages_s": {
+            "BRONZE_DONE": 4.898979,
+            "SILVER_DONE": 2.574364,
+            "GOLD_DONE": 5.324795,
+            "EXPORTED": 1.128597,
+            "PUBLISHED": 0.000539
+          },
+          "publication_id": "5344be9e975b4b8fbb9e3c11c8c88b37",
+          "batches": [
+            "b7d5fc439500729b3bc0551350c90b7e504d3788f13a4c5553f5be5fe17747e8"
+          ],
+          "days": [
+            20089,
+            20090
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336264
+          }
+        },
+        {
+          "trial": "full-2",
+          "seconds": 13.573389291996136,
+          "stages_s": {
+            "BRONZE_DONE": 4.646771,
+            "SILVER_DONE": 2.684966,
+            "GOLD_DONE": 5.437157,
+            "EXPORTED": 0.707809,
+            "PUBLISHED": 0.000518
+          },
+          "publication_id": "5c0d1fa461d4472da21258315298e0a2",
+          "batches": [
+            "b7d5fc439500729b3bc0551350c90b7e504d3788f13a4c5553f5be5fe17747e8"
+          ],
+          "days": [
+            20089,
+            20090
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336264
+          }
+        },
+        {
+          "trial": "incremental-2",
+          "seconds": 9.988269167020917,
+          "stages_s": {
+            "BRONZE_DONE": 1.684017,
+            "SILVER_DONE": 2.891773,
+            "GOLD_DONE": 4.652835,
+            "EXPORTED": 0.754021,
+            "PUBLISHED": 0.000441
+          },
+          "publication_id": "e7c654d30c414bdfb3c5b17b26737c07",
+          "batches": [
+            "dd0826f6b82cf2f1eb2a52b4ad4cbc4fca421ba6cb5476a4bc83fe77f8e55855",
+            "e3acecbaadea9f999a69ebec23b140f29d58df6f95cb9f1544f7a19164ea6ab3"
+          ],
+          "days": [
+            20089
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336385
+          }
+        }
+      ],
+      "logical": {
+        "minutes": {
+          "rows": 28800,
+          "sha256": "f8012fa84c4efd2c9d0a3bf05a40fa856d4e1cc10b0a9d2b1d8a305d3f6d2fc4"
+        },
+        "daily": {
+          "rows": 20,
+          "sha256": "a19c92d0a5d61104ea74c55bc2d12051b62bb81303cc7126b777f56d68f4d364"
+        },
+        "quotes": {
+          "rows": 28800,
+          "sha256": "c7d2a65ce9838108912504ab5644971b624004c93e00f01f4a87d645ddca94b6"
+        }
+      },
+      "median_s": {
+        "full": 13.573389291996136,
+        "incremental": 10.854644416947849
+      }
+    },
+    "spark_task_metrics": {
+      "smoke": {
+        "tasks": 108,
+        "input_bytes": 27021617,
+        "shuffle_write_bytes": 36263751,
+        "shuffle_read_bytes": 36263751
+      },
+      "verify": {
+        "tasks": 4,
+        "input_bytes": 10820,
+        "shuffle_write_bytes": 547,
+        "shuffle_read_bytes": 547
+      },
+      "prepare": {
+        "tasks": 108,
+        "input_bytes": 27022518,
+        "shuffle_write_bytes": 36260441,
+        "shuffle_read_bytes": 36260441
+      },
+      "full-0": {
+        "tasks": 108,
+        "input_bytes": 27020235,
+        "shuffle_write_bytes": 36261191,
+        "shuffle_read_bytes": 36261191
+      },
+      "incremental-0": {
+        "tasks": 141,
+        "input_bytes": 30821511,
+        "shuffle_write_bytes": 33740360,
+        "shuffle_read_bytes": 33740360
+      },
+      "incremental-1": {
+        "tasks": 141,
+        "input_bytes": 30821510,
+        "shuffle_write_bytes": 33740359,
+        "shuffle_read_bytes": 33740359
+      },
+      "full-1": {
+        "tasks": 108,
+        "input_bytes": 27020326,
+        "shuffle_write_bytes": 36261355,
+        "shuffle_read_bytes": 36261355
+      },
+      "full-2": {
+        "tasks": 108,
+        "input_bytes": 27020327,
+        "shuffle_write_bytes": 36261114,
+        "shuffle_read_bytes": 36261114
+      },
+      "incremental-2": {
+        "tasks": 141,
+        "input_bytes": 30821512,
+        "shuffle_write_bytes": 33740357,
+        "shuffle_read_bytes": 33740357
+      }
+    },
+    "experiment_python_peak_rss_bytes": 589250560
+  },
+  "layout": {
+    "publication": "b8518aaa72da4b4b9c0b70124298107b",
+    "query": "SELECT instrument_id, count(*) AS active, sum(volume) AS lots, sum(notional) AS amount\n       FROM bars WHERE day_bucket = ? GROUP BY instrument_id ORDER BY instrument_id",
+    "day": 20089,
+    "threads": 1,
+    "layouts": {
+      "single": {
+        "files": 1,
+        "bytes": 545740,
+        "warm_ms": [
+          1.405209,
+          1.379167,
+          1.393,
+          1.362333,
+          1.394708,
+          1.380333,
+          1.3825,
+          1.350292,
+          1.377167,
+          1.349042,
+          1.364292
+        ],
+        "first_in_session_ms": 2.041708,
+        "plan": [
+          {
+            "name": "ORDER_BY",
+            "children": [
+              {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                  {
+                    "name": "PROJECTION",
+                    "children": [
+                      {
+                        "name": "PARQUET_SCAN ",
+                        "children": [],
+                        "extra_info": {
+                          "Function": "PARQUET_SCAN",
+                          "Projections": [
+                            "instrument_id",
+                            "volume",
+                            "notional"
+                          ],
+                          "Filters": "day_bucket=20089",
+                          "Estimated Cardinality": "5760"
+                        }
+                      }
+                    ],
+                    "extra_info": {
+                      "Projections": [
+                        "instrument_id",
+                        "volume",
+                        "notional"
+                      ],
+                      "Estimated Cardinality": "5760"
+                    }
+                  }
+                ],
+                "extra_info": {
+                  "Groups": "#0",
+                  "Aggregates": [
+                    "count_star()",
+                    "sum(#1)",
+                    "sum(#2)"
+                  ],
+                  "Estimated Cardinality": "5220"
+                }
+              }
+            ],
+            "extra_info": {
+              "Order By": "memory.main.single.instrument_id ASC"
+            }
+          }
+        ],
+        "median_ms": 1.379167
+      },
+      "by_day": {
+        "files": 2,
+        "bytes": 554909,
+        "warm_ms": [
+          1.956708,
+          1.918041,
+          1.907917,
+          1.913333,
+          1.893166,
+          1.906625,
+          1.90025,
+          1.904125,
+          1.910125,
+          1.893083,
+          1.888792
+        ],
+        "first_in_session_ms": 2.464959,
+        "plan": [
+          {
+            "name": "ORDER_BY",
+            "children": [
+              {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                  {
+                    "name": "PROJECTION",
+                    "children": [
+                      {
+                        "name": "PARQUET_SCAN ",
+                        "children": [],
+                        "extra_info": {
+                          "Function": "PARQUET_SCAN",
+                          "Projections": [
+                            "instrument_id",
+                            "volume",
+                            "notional"
+                          ],
+                          "File Filters": "(day_bucket = 20089)",
+                          "Scanning Files": "1/2",
+                          "Estimated Cardinality": "14400"
+                        }
+                      }
+                    ],
+                    "extra_info": {
+                      "Projections": [
+                        "instrument_id",
+                        "volume",
+                        "notional"
+                      ],
+                      "Estimated Cardinality": "14400"
+                    }
+                  }
+                ],
+                "extra_info": {
+                  "Groups": "#0",
+                  "Aggregates": [
+                    "count_star()",
+                    "sum(#1)",
+                    "sum(#2)"
+                  ],
+                  "Estimated Cardinality": "9102"
+                }
+              }
+            ],
+            "extra_info": {
+              "Order By": "memory.main.by_day.instrument_id ASC"
+            }
+          }
+        ],
+        "median_ms": 1.906625
+      }
+    },
+    "result_sha256": "6b60b08ec72c0ee68e69fed60dcc94f23d5eddf4ddf7ae6e6a90899f33b04fb0"
+  }
+}

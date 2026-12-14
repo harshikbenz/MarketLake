@@ -16,10 +16,10 @@ toward the foundation. Pending rows describe required future evidence.
 | LH-A6 | 2–3 | Recover after Bronze, Silver, partial export, warehouse load and pointer switch with zero exposed partial candidates or duplicate rows | Inject each crash, inspect pointer and replay. Last two require Snowflake | Three local checks passed, two cloud checks pending |
 | P3-O | 3 | Local Spark job produces a corrected bar and empty quotes, readers agree exactly and simulated retries preserve approvals | [Local job test](../tests/bridge_engine.py), [protocol tests](../tests/test_bridge.py) and [typed comparison](results/phase-3-bridge.json) | Passed locally |
 | LH-A7 | 3 | Actual Databricks export and Snowflake candidate agree exactly | Retain run and query IDs with zero differing canonical rows | Pending |
-| LH-A8 | 4 | Fresh offline run reproduces approved local outputs and local gates, retaining hashes, time and memory | Clean namespace, cached dependencies, independent daily panel check and report | Pending |
-| REAL | 4 | Verify archive checksums, document units and reconcile matching, missing and differing minutes against official candles | Retain archive IDs and comparison report, investigate every discrepancy class | Pending |
+| LH-A8 | 4 | Fresh offline run reproduces approved local outputs and local gates, retaining hashes, time and memory | [Fresh receipt and hashes](results/phase-4-reproduction.json), [panel test](../tests/research_sql.py), [memory scope](performance.md) | Passed locally |
+| REAL | 4 | Verify archive checksums, document units and reconcile matching, missing and differing minutes against official candles | [Four archives](results/phase-4-public.json), [units and investigation](research.md) | Passed for two ETHBTC days |
 | LH-A9 | 5 | Real cloud rerun, correction, recovery and cleanup verified | Retain job and query IDs, actual usage and scoped cleanup receipt | Pending |
-| EDU | Every phase | Lesson covers theory, changed files, choices, traced example, tests, exercises, solutions, interview and checklist. Review against actual output and verify links | [Coverage](learning/README.md), make test and manual phase review | Phases 0–2 and Phase 3 offline passed, live and later lessons pending |
+| EDU | Every phase | Lesson covers theory, changed files, choices, traced example, tests, exercises, solutions, interview and checklist. Review against actual output and verify links | [Coverage](learning/README.md), make test and manual phase review | Phases 0–2, Phase 3 offline and Phase 4 passed. Live and final lessons pending |
 
 Cloud launch requires explicit account, namespace, destination, input cap, timeout and
 spending limit. No local database can establish LH-A7 or LH-A9. A local release
