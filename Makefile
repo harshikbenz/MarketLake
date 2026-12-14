@@ -71,3 +71,7 @@ public-check:
 RUN_DIR ?= work/reproduction-$(shell date +%Y%m%d-%H%M%S)
 reproduce:
 	$(PYTHON) scripts/reproduce.py "$(RUN_DIR)"
+
+.PHONY: smoke-test
+smoke-test:
+	$(PYTHON) scripts/reproduce.py "$(RUN_DIR)" --smoke-only

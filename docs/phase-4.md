@@ -91,6 +91,13 @@ against the original before timing. Partition pruning worked but the initial
 warm median was higher. PySpark logged socket resource warnings and the host
 restricted process inspection. The reported Mac peak covers the driver only.
 
+The [initial remote run](https://github.com/harshikbenz/MarketLake/actions/runs/49216972515)
+passed the regular tests and failed at import in the new smoke step. Direct
+Python execution bypassed the Makefile's source path. The CI step now uses
+`make smoke-test` so the driver and Spark workers inherit the same checkout
+path as the other tests. To reproduce in a clean environment, unset
+PYTHONPATH before running this target with cached jars.
+
 ## 12. Learning documentation
 
 Read the [worked example](learning/phase_4.md), run the [queries](research.md),
