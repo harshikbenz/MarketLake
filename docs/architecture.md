@@ -69,4 +69,17 @@ the path through immutable Gold and the local verification mirror. A bounded
 POSIX writer owns one research root. The control record binds accepted IDs
 to manifest hashes. Use [read_snapshot](../src/marketlake/snapshots.py)
 before accessing exports. The [runbook](gold.md) details ledger events,
-scope, policy and recovery. The Snowflake half of the diagram remains planned.
+scope, policy and recovery. The warehouse path is described below.
+
+## Phase 3 implementation
+
+The [bounded job](../jobs/databricks/smoke.py) builds a fresh history from
+all supplied inputs. A run-specific directory separates its files from local
+publication state. The client [checks the bundle](../src/marketlake/bridge.py)
+and [publishes](../src/marketlake/warehouse.py) through temporary tables.
+Setup and uploads precede the transaction. Version inserts, exact read-back
+and the conditional pointer switch share the transaction. Retrying an active
+ID checks its hash and stored values. A different parent stops the load.
+The runbook covers [operational boundaries](cloud.md). Live SQL, provider
+permissions and recovery remain unverified. An operator rollback to an old
+approved ID is a design goal and has no automated command yet.

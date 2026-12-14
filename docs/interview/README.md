@@ -69,3 +69,22 @@ exceptions leave no partial candidate visible. The retry reuses committed
 input keys and verifies the newly exported result. Follow-up — can an external
 warehouse join this local transaction? No. A staged candidate and a conditional
 warehouse pointer update are a separate verification problem.
+
+## Phase 3 · Data warehouse publication
+
+**How would you validate a transfer across engines?** Agree on key grain,
+decimal scale and column order. Check file hashes and counts, reject duplicate
+keys and compare the sorted typed rows. Follow-up — what did the local
+comparison establish? DuckDB and PyArrow agreed on 57,620 synthetic rows.
+The Snowflake conversion still needs its own trial.
+
+**Why split staging and serving?** A reader should see a complete version
+while files arrive separately. Temporary tables allow the publisher to inspect
+the candidate. One conditional update exposes all three committed tables.
+Follow-up — would this cover a warehouse timeout? The client can read back
+the active ID and manifest hash, then compare rows before deciding to retry.
+
+**What is the role of the parent ID?** It prevents a stale candidate from
+replacing a more recent approval. Follow-up — does that solve concurrent
+initialization? Two initializers could attempt to create the control row.
+We use one writer and fail if the control query returns anything except one row.

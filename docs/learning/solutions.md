@@ -54,3 +54,20 @@
    of a successful pointer switch.
 
 [Return to the Gold lesson](phase_2.md)
+
+## Phase 3 solutions
+
+1. Volume stays 30. Notional remains 10 × 102 + 20 × 100 = 3,020 and
+   VWAP stays 100.66666667. Trade count and low are unchanged. Open rises
+   to 102, high rises to 102 and close falls to 100. Row comparison catches it.
+2. The file's name alone cannot establish its contents. Reload into a fresh
+   table, check COPY counts and errors and compare the staged values against
+   the verified export before inserting anything.
+3. The retry makes zero new inserts. The first successful transaction issued
+   three table inserts. A matching ID with a different manifest hash is a
+   conflict. The client stops before modifying stored rows.
+4. Read A from the control row once. Use that ID for both versioned queries
+   under a role allowed to read historical data. The current views can change
+   independently between the two statements.
+
+[Return to the warehouse lesson](phase_3.md)

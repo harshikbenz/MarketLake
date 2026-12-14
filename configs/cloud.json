@@ -1,0 +1,12 @@
+{
+  "namespace": "MARKETLAKE_DEV",
+  "volume_prefix": "/Volumes/example/research/marketlake/marketlake_dev",
+  "max_rows": 100000,
+  "timeout_seconds": 900,
+  "max_spend": null,
+  "currency": null,
+  "workspace_host": null,
+  "snowflake_account": null,
+  "database": null,
+  "warehouse": null
+}

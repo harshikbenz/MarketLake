@@ -34,4 +34,6 @@ jobs:
         run: |
           jars="$(bash scripts/delta_jars.sh)"
           echo "MARKETLAKE_DELTA_JARS=$jars" >> "$GITHUB_ENV"
-      - run: make runtime integration gold-test
+      - run: make runtime integration
+      - run: make gold-test
+      - run: make bridge-test

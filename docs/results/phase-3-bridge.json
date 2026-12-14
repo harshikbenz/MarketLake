@@ -1,0 +1,18 @@
+{
+  "mode": "offline",
+  "publication_id": "9d175cc106df4679939d7c597a4adca8",
+  "arrow_vs_duckdb": {
+    "minutes": {
+      "rows": 28800,
+      "sha256": "d8f0315d3e8a9430d789a0353fbf7f290cbc2b4ce810de5e0876923c45a82460"
+    },
+    "daily": {
+      "rows": 20,
+      "sha256": "dc73b0057ee0d8cbac985fea07a562e1b3d5e7844540593d7e88cc29e42b3ce4"
+    },
+    "quotes": {
+      "rows": 28800,
+      "sha256": "5982f58620d6636c5724d4c9ac99d64002a28de7c5b359851c31c368936f3ade"
+    }
+  }
+}

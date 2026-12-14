@@ -20,3 +20,6 @@ metastore_db/
 derby.log
 *.parquet
 *.zip
+
+private-cloud*.json
+private-job*.json

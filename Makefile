@@ -12,7 +12,7 @@ test:
 	$(PYTHON) scripts/check_docs.py
 
 check: test demo
-	$(PYTHON) -m ruff check src tests scripts
+	$(PYTHON) -m ruff check src tests scripts jobs
 	$(PYTHON) -m mypy
 	$(PYTHON) -m pytest -q
 
@@ -49,3 +49,11 @@ snapshot:
 
 health:
 	$(PYTHON) -m marketlake.cli health
+
+.PHONY: cloud-plan
+cloud-plan:
+	$(PYTHON) scripts/cloud_smoke.py --dry-run
+
+.PHONY: bridge-test
+bridge-test: cloud-plan
+	$(PYTHON) tests/bridge_engine.py

@@ -1,0 +1,27 @@
+{
+  "name": "MarketLake bounded publication",
+  "max_concurrent_runs": 1,
+  "timeout_seconds": 900,
+  "tasks": [
+    {
+      "task_key": "marketlake_smoke",
+      "existing_cluster_id": "REPLACE_WITH_DEDICATED_CLUSTER",
+      "timeout_seconds": 900,
+      "max_retries": 0,
+      "spark_python_task": {
+        "python_file": "/Workspace/REPLACE/MarketLake/jobs/databricks/smoke.py",
+        "parameters": [
+          "--project", "/Workspace/REPLACE/MarketLake",
+          "--config", "/Workspace/REPLACE/private-cloud.json",
+          "--run-id", "{{job.run_id}}",
+          "--inputs", "initial",
+          "--execute"
+        ]
+      },
+      "libraries": [
+        {"pypi":{"package":"duckdb==1.3.2"}},
+        {"pypi":{"package":"jsonschema==4.23.0"}}
+      ]
+    }
+  ]
+}

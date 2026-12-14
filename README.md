@@ -11,7 +11,7 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 0 | Contracts, exact reference example, environment, CI | P0-C, P0-R, EDU | **Done** |
 | 1 | Seeded input, ingestion, Bronze and Silver | LH-A1, P1-R, EDU | **Done** |
 | 2 | Gold, time travel, backfill and local recovery | LH-A2–A6 local, EDU | **Done** |
-| 3 | Databricks jobs, Snowflake publication and recovery | LH-A6 cloud, LH-A7 | Pending |
+| 3 | Databricks jobs, Snowflake publication and recovery | P3-O, LH-A6 cloud, LH-A7 | **Offline verified, live pending** |
 | 4 | Reproduction, public archive checks and performance | LH-A8, REAL | Pending |
 | 5 | Cloud evidence, portfolio and final audit | LH-A9, EDU | Pending |
 
@@ -19,6 +19,16 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 passed on Python 3.11 and 3.12. The Java 17 integration job confirmed all three
 volume and notional pairs using Spark 3.5.5, Delta 3.3.1, PyArrow 19.0.1 and DuckDB 1.3.2.
 See the [development guide](AGENTS.md) for future phases.
+
+## Phase 3 · Verify a warehouse candidate
+
+[Guided lesson](docs/learning/phase_3.md) · [Runbook](docs/cloud.md) · [Phase report](docs/phase-3.md)
+
+Use `make cloud-plan` to inspect the proposed schemas without credentials.
+With the engine installed, `make bridge-test` runs the Databricks job body
+on local Spark. PyArrow and DuckDB [agreed on all 57,620 rows](docs/results/phase-3-bridge.json)
+of the synthetic export. Snowflake retries have been simulated. The live
+workspace, warehouse and recovery checks still need separate evidence.
 
 ## Phase 2 · Query a pinned snapshot
 

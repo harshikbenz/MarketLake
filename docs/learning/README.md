@@ -15,6 +15,7 @@
    [three-submission result](../results/phase-1-replay.json).
 
 6. Continue to [Gold and historical snapshots](phase_2.md). Predict the effect of moving a trade across midnight.
+7. Work through [Phase 3](phase_3.md). Trace the stage, conditional SQL update and a retry after lost acknowledgement.
 
 ## Technical review path
 
@@ -43,7 +44,7 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | 0 | Beginner to intermediate, Python basics | [Explain visible revisions and exact VWAP](phase_0.md) | Available |
 | 1 | Intermediate, Phase 0 | [Map file rows to logical history](phase_1.md) | Available |
 | 2 | Intermediate, Phase 1 | [Repair days and recover](phase_2.md) | Available |
-| 3 | Intermediate, Phase 2 and SQL | Explain publication and warehouse reconciliation | Pending |
+| 3 | Intermediate, Phase 2 and SQL | [Publish and reconcile a candidate](phase_3.md) | Offline available, live pending |
 | 4 | Intermediate, local pipeline | Interpret measurements and external discrepancies | Pending |
 | 5 | Review, prior evidence | Defend trade-offs and recreate the demo | Pending |
 
@@ -76,3 +77,13 @@ For a quick review begin with the [phase report](../phase-2.md) and executable t
 | [Pipeline](../../src/marketlake/pipeline.py) | CLI orchestration, callbacks to Phase 1, ledger, backfill and approval order |
 | [Financial](../../tests/gold_engine.py) and [recovery](../../tests/publications.py) tests | Numerical examples, lookup boundaries, holds, retries and archive integrity |
 | [Independent audit](../../scripts/audit_gold.py) | Exact aggregate checks for a pristine revision-zero publication |
+
+## Phase 3 code map
+
+| Read in order | Responsibility |
+|---|---|
+| [Config](../../configs/cloud.json), [template](../../jobs/databricks/job.json), [Spark job](../../jobs/databricks/smoke.py) | Scope, job limits, input replay, export and receipt |
+| [Downloader](../../scripts/download_bundle.py), [publisher CLI](../../scripts/cloud_smoke.py) | Verify remote identity and hashes, separate dry runs from live operations |
+| [Bridge](../../src/marketlake/bridge.py), [warehouse](../../src/marketlake/warehouse.py) | Define SQL columns, compare typed values, control transaction and retry |
+| [Setup](../../sql/snowflake/setup.sql), [load](../../sql/snowflake/copy.sql), [approval](../../sql/snowflake/publish.sql) | Provision project objects, read Parquet and conditionally switch the pointer |
+| [Offline tests](../../tests/test_bridge.py), [job test](../../tests/bridge_engine.py) | Compare simulated provider behaviour with the actual local Spark execution |
