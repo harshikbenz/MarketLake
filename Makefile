@@ -75,3 +75,15 @@ reproduce:
 .PHONY: smoke-test
 smoke-test:
 	$(PYTHON) scripts/reproduce.py "$(RUN_DIR)" --smoke-only
+
+.PHONY: recovery-demo
+recovery-demo:
+	$(PYTHON) scripts/recovery_demo.py "$(RUN_DIR)"
+
+.PHONY: audit-local
+audit-local:
+	$(PYTHON) scripts/reproduce.py "$(RUN_DIR)/reproduction"
+	$(PYTHON) scripts/recovery_demo.py "$(RUN_DIR)/demo"
+	$(PYTHON) scripts/public_check.py --report "$(RUN_DIR)/public.json"
+	$(PYTHON) scripts/audit_release.py "$(RUN_DIR)/reproduction" "$(RUN_DIR)/demo" "$(RUN_DIR)/public.json" > "$(RUN_DIR)/audit.json"
+	cat "$(RUN_DIR)/audit.json"

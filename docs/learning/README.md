@@ -13,10 +13,10 @@
 5. Work through [Phase 1](phase_1.md). Trace the eight-row audit, reproduce it with
    [the integration suite](../../tests/delta_ingestion.py) and explain the
    [three-submission result](../results/phase-1-replay.json).
-
 6. Continue to [Gold and historical snapshots](phase_2.md). Predict the effect of moving a trade across midnight.
 7. Work through [Phase 3](phase_3.md). Trace the stage, conditional SQL update and a retry after lost acknowledgement.
 8. Study [research SQL and reproducibility](phase_4.md). Reconstruct a corrected minute, then read the measured plans and check the archive comparison.
+9. Finish with [identity and recovery](phase_5.md), give the [ten-minute demo](../recovery-demo.md) and compare your explanation with the [interview brief](../interview/portfolio.md).
 
 ## Technical review path
 
@@ -47,7 +47,7 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | 2 | Intermediate, Phase 1 | [Repair days and recover](phase_2.md) | Available |
 | 3 | Intermediate, Phase 2 and SQL | [Publish and reconcile a candidate](phase_3.md) | Offline available, live pending |
 | 4 | Intermediate, local pipeline | [Interpret measurements and external discrepancies](phase_4.md) | Available |
-| 5 | Review, prior evidence | Defend trade-offs and recreate the demo | Pending |
+| 5 | Review, prior evidence | [Rehearse recovery and defend the evidence](phase_5.md) | Local available, live pending |
 
 Before advancing, check that you can run the example, reconstruct the winner map,
 explain a failing test and identify one claim that the tests cannot support.
@@ -98,3 +98,12 @@ For a quick review begin with the [phase report](../phase-2.md) and executable t
 | [Public check](../../scripts/public_check.py) | Exercise real trade history through the existing Spark pipeline in a temporary namespace. |
 | [Reproduction](../../scripts/reproduce.py), [measurements](../../scripts/measure.py), [layouts](../../scripts/layout.py) | Run the offline gates, inspect application metrics and compare end results before interpreting timing. |
 | [Measurements](../performance.md), [phase report](../phase-4.md) | Read limits and gate evidence before using numbers in a project description. |
+
+## Phase 5 code map
+
+| Read in order | Responsibility |
+|---|---|
+| [Identity](../../src/marketlake/identity.py) and [publisher](../../src/marketlake/pipeline.py) | Logical content, attempt isolation, orphan handling, approval and no-change branch |
+| [Snapshot controls](../../src/marketlake/snapshots.py), [CLI](../../src/marketlake/cli.py) and [comparison](../../src/marketlake/bridge.py) | Guarded pointer changes, verified bundles and independent readers |
+| [Demo](../../scripts/recovery_demo.py) and [regressions](../../tests/publications.py) | Inject interruptions, inspect visible data, replay, roll back and restore |
+| [Audit](../../scripts/audit_release.py) and [release matrix](../release.md) | Check identities, gates, source versions and the limits of local evidence |

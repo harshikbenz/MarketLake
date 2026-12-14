@@ -102,3 +102,11 @@ for the four SQL tests. The existing offline suite now includes small archive
 tests without network access. The engine job also executes a 100,000-event
 reproduction against pinned logical hashes. Timings vary by host and never
 decide whether correctness passes. See the [measurement report](performance.md).
+
+## Phase 5 release verification
+
+Use the [ten-minute demo](recovery-demo.md) for a small presentation.
+For the full local sequence, see [audit-local](release.md). CI also runs
+the small recovery demo, including a verified export and an audited rollback.
+The longer paired experiment and external archive checks are retained as
+local evidence. They run separately from network-independent CI fixtures.

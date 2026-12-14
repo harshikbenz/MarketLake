@@ -150,3 +150,18 @@ def bundle(directory: Path, cap: int) -> tuple[dict[str, Any], Dataset]:
             records[name] = relation.project(",".join(f'"{c}"' for c in columns)).fetchall()
             remaining -= meta["rows"]
     return manifest, records
+
+
+def compare_readers(directory: Path, cap: int = 100000) -> dict[str, Any]:
+    """Compare DuckDB with PyArrow for a bounded local bundle."""
+    import pyarrow.parquet as pq  # type: ignore[import-untyped]
+
+    manifest, rows = bundle(directory, cap)
+    alternate = {
+        name: [
+            tuple(r[c] for c in cols)
+            for r in pq.ParquetFile(directory / f"{name}.parquet").read().to_pylist()
+        ]
+        for name, cols in COLUMNS.items()
+    }
+    return reconcile(rows, alternate, manifest["publication_id"])

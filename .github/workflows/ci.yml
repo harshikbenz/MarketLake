@@ -16,7 +16,7 @@ jobs:
       - run: make test demo
   engine:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,3 +40,5 @@ jobs:
       - run: make gold-test
       - run: make bridge-test
       - run: make research-test
+      - name: Demonstrate correction, interrupted publication and recovery
+        run: make recovery-demo RUN_DIR=work/ci-recovery

@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from marketlake.bridge import COLUMNS, PROJECT, bundle, configuration, declarations, reconcile
+from marketlake.bridge import COLUMNS, PROJECT, bundle, compare_readers, configuration, declarations
 from marketlake.manifests import canonical, digest
 
 
@@ -38,16 +38,7 @@ def main():
         if args.execute and manifest["config_hash"] != digest(canonical(cfg)):
             raise ValueError("configuration differs from the Databricks job")
         if args.dry_run:
-            import pyarrow.parquet as pq
-
-            alternate = {
-                k: [
-                    tuple(r[c] for c in cols)
-                    for r in pq.read_table(args.bundle / f"{k}.parquet").to_pylist()
-                ]
-                for k, cols in COLUMNS.items()
-            }
-            plan["arrow_vs_duckdb"] = reconcile(rows, alternate, manifest["publication_id"])
+            plan["arrow_vs_duckdb"] = compare_readers(args.bundle, cfg["max_rows"])
     if args.cleanup_stage:
         if not args.bundle:
             parser.error("cleanup requires a verified publication")

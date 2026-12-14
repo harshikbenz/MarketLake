@@ -13,7 +13,22 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 2 | Gold, time travel, backfill and local recovery | LH-A2–A6 local, EDU | **Done** |
 | 3 | Databricks jobs, Snowflake publication and recovery | P3-O, LH-A6 cloud, LH-A7 | **Offline verified, live pending** |
 | 4 | Reproduction, public archive checks and performance | LH-A8, REAL | **Done locally** |
-| 5 | Cloud evidence, portfolio and final audit | LH-A9, EDU | Pending |
+| 5 | Recovery demo, portfolio and release review | LH-A9, EDU | **Local work verified, live pending** |
+
+## Phase 5 · Local release
+
+[Release audit](docs/release.md) · [Ten-minute demo](docs/recovery-demo.md) · [Final lesson](docs/learning/phase_5.md) · [Portfolio and CV](docs/interview/portfolio.md)
+
+With [Java, Python and cached Delta jars](docs/testing.md), run
+`make recovery-demo`. The demo corrects a trade, interrupts the export
+of a withdrawal, and recovers without exposing the partial publication.
+It then reads the original version, rolls back and restores the latest
+snapshot. [See the recorded prices](docs/results/phase-5-recovery.json).
+
+The local release covers real Spark and Delta processing, offline
+reproduction, verified research SQL and a separate public archive replay.
+**Live Databricks and Snowflake verification is pending.** The [cloud
+runbook](docs/cloud.md) lists the evidence needed for full release.
 
 [Phase 0 verification](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072)
 passed on Python 3.11 and 3.12. The Java 17 integration job confirmed all three

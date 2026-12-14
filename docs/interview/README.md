@@ -1,4 +1,11 @@
-# Phase 0 interview rehearsal
+# MarketLake interview preparation
+
+Start with the [portfolio brief](portfolio.md) for the CV bullets, three spoken
+walkthroughs, code reading map, design decisions and future work. The questions
+below build from Python and financial calculations to recovery and research
+methods. Try each follow-up before checking the next section.
+
+## Phase 0 interview rehearsal
 
 **Explain the problem in thirty seconds.** A price correction should change the
 best current bar while leaving a previous research snapshot reproducible. The
@@ -112,3 +119,34 @@ the day-partitioned scan skipped a file but took longer in the first trial
 series. Follow-up — how confident is that conclusion? It describes a small
 local experiment. Repeat at the proposed deployment scale before choosing
 a production layout.
+
+## Phase 5 · Recovery and release review
+
+**How does the implementation distinguish delivery, execution and history?**
+A batch identifies a source manifest. A run identifies an attempt. A publication
+identifies the typed revision history and transform definitions. Follow-up —
+why retain the manifest hash too? Publication identity excludes execution
+metadata. The approval digest pins the precise export that readers used.
+
+**Why sort hashes instead of using a set?** The order of Spark partitions is
+unstable. Sorting fixed-width tokens yields a reproducible sequence while
+preserving multiplicity. Follow-up — what does that cost? It requires a history
+scan and a shuffle. Large histories warrant partition digests and an explicit
+migration strategy.
+
+**What does a context manager contribute to reliability?** The lock handle
+is closed even when a Python exception propagates. The protected section
+serializes cooperating local writers. Follow-up — does closing a file commit
+all Delta tables? Each table still has its own transaction. The approval
+record determines which complete snapshot readers can use.
+
+**Can a complete export be unsafe to serve?** An interruption can leave
+complete files before the active pointer is changed. The orphan test verifies
+that a known directory name is insufficient for a successful read. Follow-up —
+how do you recover? Replay the verified input. Preserve the orphan, validate the
+new files and publish through the control record.
+
+**What would you show to a skeptical reviewer?** Start with the [audit matrix](../release.md).
+Compare the demo receipt with the hand-calculated prices and the recorded
+attempt IDs. Follow-up — what remains outside the evidence? Cross-provider
+loading, actual remote failures, cost and cleanup all require live runs.

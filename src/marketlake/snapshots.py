@@ -158,9 +158,69 @@ def health(root: Path) -> Document:
     active = read_snapshot(root, "current") if state["active"] else None
     return dict(
         publication_id=state["active"],
+        latest_approval=state.get("tip", state["active"]),
         interrupted_or_running=state["running"],
         unpublished_batches=len(state["pending"]),
         queued_records=sum(q["rows"] for q in queue),
         oldest_queue_age_ns=max((now - q["since_ns"] for q in queue), default=0),
         publication_age_ns=now - active["available_at_ns"] if active else None,
     )
+
+
+def switch_snapshot(root: Path, target: str, expected: str, reason: str) -> Document:
+    """Move the local reader pointer and its audit record together. Leave Delta history intact."""
+    import fcntl
+    import time
+
+    if not reason.strip() or target == "current" or not expected:
+        raise ValueError("explicit target, expected ID and reason required")
+    with (root / "writer.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        state = control(root)
+        if state["running"] or state["pending"] or state["queue"]:
+            raise ValueError("finish interrupted or pending work before rollback")
+        if state["active"] != expected:
+            raise ValueError("stale active publication")
+        if target == expected:
+            raise ValueError("publication already active")
+        read_snapshot(root, target)
+        tip = state.setdefault("tip", expected)
+        entry = dict(
+            action="RESTORE" if target == tip else "ROLLBACK",
+            previous=expected,
+            target=target,
+            reason=reason.strip(),
+            at_ns=time.time_ns(),
+        )
+        state.setdefault("switches", []).append(entry)
+        state["active"] = target
+        atomic_json(root / "control.json", state)
+        return entry
+
+
+def export_snapshot(root: Path, publication: str, destination: Path) -> Document:
+    """Make an independent, verified four-file copy. Never overwrite an existing directory."""
+    from shutil import copyfile
+    from tempfile import TemporaryDirectory
+
+    manifest = read_snapshot(root, publication)
+    source = root / "publications" / manifest["publication_id"]
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent) as tmp:
+        staged = Path(tmp) / "bundle"
+        staged.mkdir()
+        for name in TABLES:
+            path = staged / f"{name}.parquet"
+            copyfile(source / path.name, path)
+            if digest(path.read_bytes()) != manifest["exports"][name]["sha256"]:
+                raise ValueError("copy differs from approved export")
+        copyfile(source / "manifest.json", staged / "manifest.json")
+        if (
+            digest((staged / "manifest.json").read_bytes())
+            != control(root)["approved"][source.name]
+        ):
+            raise ValueError("copy differs from approved manifest")
+        staged.rename(destination)
+    return manifest

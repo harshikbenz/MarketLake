@@ -1,0 +1,97 @@
+{
+  "mode": "local",
+  "steps": [
+    {
+      "step": "initial",
+      "publication_id": "8958654f6e596f8a2b6d43241a16f229",
+      "volume": 30,
+      "notional": "3020.00000000",
+      "vwap": "100.66666667"
+    },
+    {
+      "step": "same batch",
+      "publication_id": "8958654f6e596f8a2b6d43241a16f229",
+      "volume": 30,
+      "notional": "3020.00000000",
+      "vwap": "100.66666667"
+    },
+    {
+      "step": "correct T1",
+      "publication_id": "92c6b64d7231d8f6548e0681f9d8cbee",
+      "volume": 30,
+      "notional": "3040.00000000",
+      "vwap": "101.33333333"
+    },
+    {
+      "step": "after failed export",
+      "publication_id": "92c6b64d7231d8f6548e0681f9d8cbee",
+      "volume": 30,
+      "notional": "3040.00000000",
+      "vwap": "101.33333333"
+    },
+    {
+      "step": "retry T2 withdrawal",
+      "publication_id": "64b7fd1010cb17e2cb439fb2403c1fd1",
+      "volume": 10,
+      "notional": "1020.00000000",
+      "vwap": "102.00000000"
+    },
+    {
+      "step": "pinned initial",
+      "publication_id": "8958654f6e596f8a2b6d43241a16f229",
+      "volume": 30,
+      "notional": "3020.00000000",
+      "vwap": "100.66666667"
+    },
+    {
+      "step": "rollback",
+      "publication_id": "8958654f6e596f8a2b6d43241a16f229",
+      "volume": 30,
+      "notional": "3020.00000000",
+      "vwap": "100.66666667"
+    },
+    {
+      "step": "restored",
+      "publication_id": "64b7fd1010cb17e2cb439fb2403c1fd1",
+      "volume": 10,
+      "notional": "1020.00000000",
+      "vwap": "102.00000000"
+    }
+  ],
+  "approvals": 3,
+  "bronze_rows": 4,
+  "failed_attempt": "feb300a6314e4dfcaa4c7560e4d17b1f",
+  "successful_retry": "8ded9b968f334bd49532f3ecac6a90bd",
+  "manifest_sha256": "1229e6f0a60804cc44b50b4001751ad4e4f8fb112c759a0411c2be713c6b8903",
+  "verified_tables": {
+    "minutes": {
+      "rows": 1,
+      "sha256": "8b8199863c3da927a2e3d7fe952285e5b5ff74f597f0a8af52a8ff423e8f4366"
+    },
+    "daily": {
+      "rows": 1,
+      "sha256": "c8a698b4cc7dceaf8e2339b06ea6603c0feac9e08bc65b39f0fa1c497c3041bf"
+    },
+    "quotes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actions": [
+    {
+      "action": "ROLLBACK",
+      "at_ns": 1797261150306906000,
+      "previous": "64b7fd1010cb17e2cb439fb2403c1fd1",
+      "reason": "rehearse historical review",
+      "target": "8958654f6e596f8a2b6d43241a16f229"
+    },
+    {
+      "action": "RESTORE",
+      "at_ns": 1797261150318641000,
+      "previous": "8958654f6e596f8a2b6d43241a16f229",
+      "reason": "review complete",
+      "target": "64b7fd1010cb17e2cb439fb2403c1fd1"
+    }
+  ],
+  "duration_s": 50.641
+}

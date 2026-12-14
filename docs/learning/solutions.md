@@ -92,3 +92,23 @@
    latencies separately.
 
 [Return to the Phase 4 lesson](phase_4.md)
+
+## Phase 5 solutions
+
+1. A new manifest name for an entry can change the batch ID. A new
+   execution receives a new run ID. The same file digest and line numbers
+   contribute no extra physical rows. Silver history, publication ID and
+   volume stay unchanged.
+2. Readers still see B, the corrected version before T2 was withdrawn.
+   The directory itself grants no approval. The next attempt preserves
+   that orphan and validates the new candidate before switching to C.
+3. Unaffected day slices would come from A while Silver already contains
+   C's changes. Restore C before publishing new changes.
+4. A trusted checksum detects unexpected bytes. The same implementation
+   can consistently write the wrong number and still produce valid hashes.
+   Hand totals and an independent calculation check the arithmetic.
+5. Correctness and reproducibility of the financial result should pass.
+   Keep the slower sample, record the workload and timing boundaries and
+   report the range and median, including any missed performance target.
+
+[Return to the final lesson](phase_5.md)

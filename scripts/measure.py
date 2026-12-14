@@ -34,7 +34,8 @@ def usage(folder):
 
 def stages(root, pid):
     entries = [json.loads(line) for line in (root / "ledger.jsonl").read_bytes().splitlines()]
-    entries = [r for r in entries if r["run"] == pid]
+    run = json.loads((root / "publications" / pid / "lineage.json").read_bytes())["run_id"]
+    entries = [r for r in entries if r["run"] == run]
     return {
         b["stage"]: round((b["observed_ns"] - a["observed_ns"]) / 1e9, 6)
         for a, b in zip(entries, entries[1:], strict=False)
@@ -213,6 +214,8 @@ def paired(spark, base, source, report):
                 reference = folder
             else:
                 equal(reference, folder)
+                if pid != reference.name:
+                    raise ValueError("equal histories received different publication IDs")
             if incremental:
                 with duckdb.connect() as db:
                     diff = query(

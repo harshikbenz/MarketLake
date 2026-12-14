@@ -12,6 +12,7 @@ def execute(spark, project, cfg, run_id, parent, manifest_files):
     from marketlake.bridge import bundle
     from marketlake.dimensions import CATALOG, catalog, with_symbols
     from marketlake.gold import TABLES, aggregate
+    from marketlake.identity import publication_id, transform_signature
     from marketlake.lake import current, process_batch
     from marketlake.manifests import canonical, digest, validate_manifest
     from marketlake.pipeline import _versions
@@ -50,13 +51,15 @@ def execute(spark, project, cfg, run_id, parent, manifest_files):
             {p.name: digest(p.read_bytes()) for p in (project / "src/marketlake").glob("*.py")}
         )
     )
-    pid = digest(canonical([run_id, batch_ids, code, parent]))[:32]
+    versions = _versions(spark, lake)
+    pid = publication_id(
+        spark, lake, versions["silver"], transform_signature(digest(CATALOG.read_bytes()))
+    )
     out = directory / pid
     out.mkdir()
     write_gold(aggregate(frame), out, None, [])
     exports = {name: export_table(spark, out, name) for name in TABLES}
     validate_daily(out)
-    versions = _versions(spark, lake)
     versions.update({t: 0 for t in (*TABLES, "instrument_dim")})
     result = dict(
         publication_id=pid,

@@ -19,8 +19,9 @@ python3 scripts/cloud_smoke.py --dry-run --bundle "work/research/publications/$P
 
 The first command runs the real job function on a temporary local Spark
 session. The last command checks the active local publication via DuckDB
-and PyArrow. A fresh run can have different hashes because every row includes
-its publication ID. Compare the two readers on the *same* publication.
+and PyArrow. A fresh run can have the same logical publication ID but
+a different availability time and manifest digest. Compare the two readers
+on the same bundle.
 Keep the exported row count across all three tables within the configured
 limit. The input limit applies separately.
 
@@ -86,8 +87,12 @@ with the active ID. Each run builds a fresh history from **all** its inputs.
 The parent protects publication order. It does not supply input history.
 
 Capture the run ID, output path, publication ID and trusted manifest SHA-256
-from the successful job log independently of the downloaded files. A new
-job run creates a new ID. For a warehouse retry reuse the exact same bundle.
+from the successful job log independently of the downloaded files. Each job
+attempt has its own run ID and directory. Equivalent logical histories can
+share a publication ID. If a rebuild already matches the active publication,
+retain the original approval and verify its original bundle. A warehouse
+retry must reuse the exact original manifest and files. Presenting a new
+manifest under an active ID fails the hash check.
 Set CFG, RUN, PID and SHA from the approved configuration and job receipt.
 Use a simple local path with no spaces and an unused destination.
 

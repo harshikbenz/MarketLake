@@ -81,8 +81,8 @@ Setup and uploads precede the transaction. Version inserts, exact read-back
 and the conditional pointer switch share the transaction. Retrying an active
 ID checks its hash and stored values. A different parent stops the load.
 The runbook covers [operational boundaries](cloud.md). Live SQL, provider
-permissions and recovery remain unverified. An operator rollback to an old
-approved ID is a design goal and has no automated command yet.
+permissions and recovery remain unverified. Local rollback is available via the Phase 5 CLI.
+A warehouse recovery still requires its own transaction and evidence.
 
 ## Phase 4 implementation
 
@@ -93,3 +93,21 @@ Public spot verification uses a separate temporary lake per day, with BTC
 prices and integer volume units. Only synthetic USD publications reach the
 research runner. [Performance experiments](performance.md) create separate
 single-writer roots and keep Spark event logs outside the managed snapshots.
+
+## Phase 5 · Publication and attempt identity
+
+The [identity function](../src/marketlake/identity.py) reads a pinned Silver
+version. It orders SHA-256 tokens of typed revision content, excluding the
+first receipt and ingestion clocks, and binds them to the schema, catalog and
+transformation signature. Local and workspace jobs share the implementation.
+Run-specific lineage and approval manifests still capture execution metadata.
+A new revision is part of history even if its visible bar happens to match.
+A duplicate that leaves the logical history unchanged is a publication no-op.
+
+The writer builds under attempts/RUN/ID, moves complete files into
+publications/ID, then replaces the control record. A pre-approval interruption
+can leave a directory with no approval. A retry moves that directory aside.
+Each attempt has its own ledger ID. The publisher and reader switch use the
+same nonblocking writer lock. Rolling back selects an older approval and
+preserves the newest one. Restore it before advancing the data history.
+See the [recovery exercise](recovery-demo.md) for observed states.

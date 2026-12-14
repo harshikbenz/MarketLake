@@ -162,7 +162,7 @@ the file and batch limits.
 | A daily export is empty | Inspect selected ID, availability, cutoff units and day end. |
 | Every archive timestamp is wrong | Check the archive year, unit multiplier and UTC interval. |
 | A close differs by one tick | Inspect same-time ordering and the final trade in that bucket. |
-| Total rows agree but hashes differ | Compare stable keys, decimals and duplicates. Raw file bytes include new publication IDs. |
+| Total rows agree but hashes differ | Compare stable keys, decimals and duplicates. Physical encoding and other run metadata can vary. |
 | More partitions give slower results | Check file count and sizes, the scan operator, warm trials and planning overhead. |
 
 Run `make research-test` and `make test`. Then read

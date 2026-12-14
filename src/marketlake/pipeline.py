@@ -12,7 +12,8 @@ from pyspark.sql import SparkSession
 
 from .dimensions import CATALOG, catalog, with_symbols
 from .gold import TABLES, affected_days, aggregate
-from .lake import current, process_batch
+from .identity import publication_id, transform_signature
+from .lake import current, process_batch, unresolved
 from .manifests import _create, canonical, digest, validate_manifest
 from .snapshots import (
     Document,
@@ -94,9 +95,14 @@ def publish(
         _create(root / "instruments.jsonl", data)
         if state.setdefault("limit_ppm", limit_ppm) != limit_ppm:
             raise ValueError("quality limit changed, use a fresh namespace")
+        if state.get("tip", state["active"]) != state["active"]:
+            raise ValueError("restore the latest approval before writing")
+        signature = transform_signature(state["catalog_hash"])
+        if state.setdefault("transform", signature) != signature:
+            raise ValueError("transform changed, rebuild in a fresh namespace")
         bid = _archive(root, source) if source is not None else None
         operation = bid or "backfill"
-        if state["running"] not in (None, "backfill", operation):
+        if state["running"] not in (None, operation):
             raise ValueError("retry interrupted operation first")
         if state["active"]:
             read_snapshot(root, "current")
@@ -106,6 +112,12 @@ def publish(
             return read_snapshot(root, "current")
         if rebuild and (rebuild[0] > rebuild[1] or not state["processed"]):
             raise ValueError("invalid or empty backfill range")
+        if rebuild and state["pending"]:
+            # A backfill cannot adjudicate competing prices. Starting it would reserve
+            # the retry slot and prevent the higher revision needed to resolve the hold.
+            bronze = spark.read.format("delta").load(str(root / "tables" / "bronze"))
+            if unresolved(bronze).take(1):
+                raise ValueError("resolve conflicting revisions before backfill")
         if (
             rebuild
             and not state["pending"]
@@ -124,7 +136,8 @@ def _run(
     fail_at: str | None,
 ) -> Document:
     lake = root / "tables"
-    pid = uuid4().hex
+    run_id = uuid4().hex
+    pid: str | None = None
     operation = bid or "backfill"
     started = time.time_ns()
     state["attempt"] = state.get("attempt", 0) + 1 if state["running"] else 1
@@ -139,7 +152,8 @@ def _run(
             log.write(
                 canonical(
                     dict(
-                        run=pid,
+                        run=run_id,
+                        publication_id=pid,
                         stage=stage,
                         operation=operation,
                         batches=state["processed"],
@@ -198,9 +212,22 @@ def _run(
                     if r[0] is not None and lo <= r[0] <= hi
                 }
             )
-        out = root / "publications" / pid
-        out.mkdir(parents=True)
         parent = state["active"]
+        pid = publication_id(spark, lake, versions["silver"], state["transform"])
+        state["checked_range"] = [str(d) for d in rebuild] if rebuild else None
+        if pid == parent:
+            existing = read_snapshot(root, pid)
+            if rebuild:
+                _full_check(spark, root, state, root / "publications" / pid)
+            state.update(running=None, pending=[], queue={})
+            atomic_json(root / "control.json", state)
+            mark("UNCHANGED")
+            return existing
+        if pid in state["approved"]:
+            raise ValueError("unexpected prior publication ID")
+        # A failed write never owns the canonical directory. Retain attempts for diagnosis.
+        out = root / "attempts" / run_id / pid
+        out.mkdir(parents=True)
         previous = root / "publications" / parent if parent else None
         instruments = catalog(spark, lake, (root / "instruments.jsonl").read_bytes())
         versions["instrument_dim"] = 0
@@ -219,7 +246,7 @@ def _run(
         code = {p.name: digest(p.read_bytes()) for p in Path(__file__).parent.glob("*.py")}
         lineage = dict(
             parent=parent,
-            run_id=pid,
+            run_id=run_id,
             days=days,
             batches=state["pending"],
             reason="validated backfill" if rebuild else "changed identities",
@@ -248,10 +275,17 @@ def _run(
         atomic_json(out / "manifest.json", manifest)
         mark("EXPORTED")
         state["approved"][pid] = digest(canonical(manifest))
-        state["checked_range"] = [str(d) for d in rebuild] if rebuild else None
-        state.update(active=pid, running=None, pending=[], queue={})
+        state.update(active=pid, tip=pid, running=None, pending=[], queue={})
         if control(root)["active"] != parent:
             raise ValueError("stale publication parent")
+        final = root / "publications" / pid
+        final.parent.mkdir(exist_ok=True)
+        if final.exists():
+            # A prior crash after rename but before approval. Never remove evidence.
+            final.rename(out.parent / "unapproved")
+        out.rename(final)
+        if fail_at == "BEFORE_APPROVAL":
+            raise RuntimeError("injected crash: BEFORE_APPROVAL")
         atomic_json(root / "control.json", state)
         mark("PUBLISHED")
         return manifest

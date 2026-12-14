@@ -1,0 +1,582 @@
+{
+  "benchmark": {
+    "config": {
+      "seed": 42,
+      "rows": 100000,
+      "instruments": 10,
+      "days": 2,
+      "start_ns": 1735689600000000000,
+      "input": "work/input",
+      "lake": "work/lake",
+      "invalid_limit_ppm": 1000
+    },
+    "platform": "Darwin",
+    "machine": "arm64",
+    "cpus": 8,
+    "runtime": {
+      "pyspark": "3.5.5",
+      "delta-spark": "3.3.1",
+      "duckdb": "1.3.2",
+      "pyarrow": "19.0.1"
+    },
+    "python": "3.12.6",
+    "timezone": "UTC",
+    "master": "local[2]",
+    "base_revision": "e56dd0f91d7a6e9bf22219b8a219ea5f06842674",
+    "source_hashes": {
+      "requirements.lock": "e7cd3c2934239ab5ddf0b9691ade43c1f072bfe1a1a6844962d877b50913010b",
+      "scripts/measure.py": "d8c49d22bad888b347cba76cdb34b642140c6d9b25a1c2ea343ba799a64fcf6b",
+      "scripts/audit_gold.py": "567e36a182288653a65678f29412988fcadbe1864a4374b91ee69d7afae6dfaf",
+      "scripts/layout.py": "27183d376f9c8b44e407a5e50f2ae6b42c393ea1b09e5adb77656be37fbff13d",
+      "scripts/reproduce.py": "2f1c8ab9c01ebf9dce143ba1a0f5f2f9682cb2c1e694f02768634f37d74e9421",
+      "sql/research/changes.sql": "2561b87950def66640458437b90570a689fbe7699c935f2856816eea134f07cf",
+      "sql/research/coverage.sql": "c33af3733fecf9faef59ca1a3d4390e38898b825e83d1a78467761485ee98f5a",
+      "sql/research/minutes.sql": "be23c41477c6f12f78101dc8638f670615c542c6859df4fb564749d9eb2c084a",
+      "sql/research/panel.sql": "2dee4d5a631f30b9fffec1c5a19a5173748e62675a2b065d2d7ea55e67105da8",
+      "sql/research/ranking.sql": "0d0de794fa720ff7372b0ece4ba84739cb34411748c3fab942c465adb1a9021e"
+    },
+    "generation_s": 0.7257980840513483,
+    "spark_start_s": 1.5427669999771751,
+    "java": "17.0.9",
+    "smoke": {
+      "manifest": {
+        "publication_id": "96cd81bcaf7a606b21ee52af245228f4",
+        "parent_id": null,
+        "batch_ids": [
+          "1b87f047666a1383de714e683e15d62e1131dbd9777ffcc519dcad2844cafc79"
+        ],
+        "table_versions": {
+          "bronze": 0,
+          "silver": 0,
+          "quarantine": 0,
+          "dq_batch": 0,
+          "instrument_dim": 0,
+          "minutes": 0,
+          "daily": 0,
+          "quotes": 0
+        },
+        "exports": {
+          "minutes": {
+            "rows": 28800,
+            "sha256": "89ecbdf01460ed5947d2881108bfce592f0e3c507b03f8110ee96fedbdfd1b0f",
+            "min_ts_ns": 1735689600000000000,
+            "max_ts_ns": 1735862340000000000
+          },
+          "daily": {
+            "rows": 20,
+            "sha256": "a195d3ed053bdf9307c8f1c3b483a8375660d3c40f79e7efae211a94ee8357ba",
+            "min_ts_ns": 1735689600000000000,
+            "max_ts_ns": 1735776000000000000
+          },
+          "quotes": {
+            "rows": 28800,
+            "sha256": "f45056cc0279348a74f71768d2bc74b28b7ef4477c5bf703c5e9b0f3d0bf9494",
+            "min_ts_ns": 1735689600000000000,
+            "max_ts_ns": 1735862340000000000
+          }
+        },
+        "code_hash": "e3174e187c74931c213682d7d8db9826bdbfddd101fee002e5ac3312d65d0393",
+        "config_hash": "3d59ee460182983e3ad987789d05fca3572a8d14596a0637225d9ba39a9a8193",
+        "available_at_ns": 1797261338030860000,
+        "validation": "PASSED"
+      },
+      "setup_to_approval_s": 26.050518917036243,
+      "rows_per_s": 3838.695126130599,
+      "python_peak_rss_bytes": 642416640,
+      "storage": {
+        "files": 76,
+        "bytes": 58871333
+      },
+      "stages_s": {
+        "BRONZE_DONE": 9.422363,
+        "SILVER_DONE": 4.363224,
+        "GOLD_DONE": 8.99525,
+        "EXPORTED": 0.911797,
+        "PUBLISHED": 0.000955
+      },
+      "quality": {
+        "accepted": 100000,
+        "backfill": 0,
+        "batch_id": "1b87f047666a1383de714e683e15d62e1131dbd9777ffcc519dcad2844cafc79",
+        "conflict": 0,
+        "duplicate": 0,
+        "invalid": 0,
+        "invalid_in_manifest": 0,
+        "invalid_limit_ppm": 1000,
+        "invalid_rate_block": false,
+        "late": 0,
+        "on_time": 100000,
+        "physical": 100000,
+        "retractions": 0,
+        "reused_rows": 0,
+        "skew": 0
+      },
+      "health": {
+        "publication_id": "96cd81bcaf7a606b21ee52af245228f4",
+        "latest_approval": "96cd81bcaf7a606b21ee52af245228f4",
+        "interrupted_or_running": null,
+        "unpublished_batches": 0,
+        "queued_records": 0,
+        "oldest_queue_age_ns": 0,
+        "publication_age_ns": 1516374000
+      },
+      "submissions": 3,
+      "independent_audit": {
+        "trades": 50000,
+        "quotes": 50000,
+        "verified_rows": {
+          "minutes": 28800,
+          "daily": 20,
+          "quotes": 28800
+        }
+      },
+      "logical": {
+        "minutes": {
+          "rows": 28800,
+          "sha256": "6a61b25cc3926bc04927f18726f66242e83c5751471fad70730759069544bf23"
+        },
+        "daily": {
+          "rows": 20,
+          "sha256": "ab876ab97584f52bc1e79e132fddda2c133ac85036604f2a88cfe1d870439d26"
+        },
+        "quotes": {
+          "rows": 28800,
+          "sha256": "8fe16978d092dd9ce6c495a23ef935998ca7caedfd7ffb06415b088726808de0"
+        }
+      },
+      "schemas": {
+        "minutes": {
+          "venue": "VARCHAR",
+          "instrument_id": "VARCHAR",
+          "day_bucket": "BIGINT",
+          "minute_bucket": "BIGINT",
+          "open": "DECIMAL(18,8)",
+          "high": "DECIMAL(18,8)",
+          "low": "DECIMAL(18,8)",
+          "close": "DECIMAL(18,8)",
+          "trade_count": "BIGINT",
+          "volume": "BIGINT",
+          "notional": "DECIMAL(38,8)",
+          "vwap": "DECIMAL(18,8)",
+          "publication_id": "VARCHAR"
+        },
+        "daily": {
+          "venue": "VARCHAR",
+          "instrument_id": "VARCHAR",
+          "day_bucket": "BIGINT",
+          "open": "DECIMAL(18,8)",
+          "high": "DECIMAL(18,8)",
+          "low": "DECIMAL(18,8)",
+          "close": "DECIMAL(18,8)",
+          "trade_count": "BIGINT",
+          "volume": "BIGINT",
+          "notional": "DECIMAL(38,8)",
+          "active_minutes": "BIGINT",
+          "vwap": "DECIMAL(18,8)",
+          "publication_id": "VARCHAR"
+        },
+        "quotes": {
+          "venue": "VARCHAR",
+          "instrument_id": "VARCHAR",
+          "day_bucket": "BIGINT",
+          "minute_bucket": "BIGINT",
+          "quote_count": "BIGINT",
+          "min_spread": "DECIMAL(19,8)",
+          "max_spread": "DECIMAL(19,8)",
+          "event_weighted_mean_spread": "DECIMAL(18,8)",
+          "publication_id": "VARCHAR"
+        }
+      },
+      "panel": {
+        "rows": 20,
+        "sha256": "d0e76b64e4f825a0d6f8d6ce7c245a934a9e0af52038dc1661414d52b1d31e05",
+        "first_row": [
+          "96cd81bcaf7a606b21ee52af245228f4",
+          1797261338030860000,
+          1797261338030860000,
+          "unadjusted",
+          "USD",
+          "SIM",
+          "I1",
+          20089,
+          "100.63000000",
+          "101.00000000",
+          "99.00000000",
+          "100.75000000",
+          126443,
+          "12642410.63000000",
+          2501,
+          1440,
+          "99.98505754"
+        ]
+      }
+    },
+    "paired": {
+      "samples": [
+        {
+          "trial": "full-0",
+          "seconds": 15.850311041984241,
+          "stages_s": {
+            "BRONZE_DONE": 4.772531,
+            "SILVER_DONE": 2.82674,
+            "GOLD_DONE": 7.321474,
+            "EXPORTED": 0.813194,
+            "PUBLISHED": 0.001077
+          },
+          "publication_id": "836dd721ee00572ed6d6925f62fb1acb",
+          "batches": [
+            "b7d5fc439500729b3bc0551350c90b7e504d3788f13a4c5553f5be5fe17747e8"
+          ],
+          "days": [
+            20089,
+            20090
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336264
+          }
+        },
+        {
+          "trial": "incremental-0",
+          "seconds": 11.456167333002668,
+          "stages_s": {
+            "BRONZE_DONE": 1.430049,
+            "SILVER_DONE": 3.010675,
+            "GOLD_DONE": 6.264031,
+            "EXPORTED": 0.743021,
+            "PUBLISHED": 0.000814
+          },
+          "publication_id": "836dd721ee00572ed6d6925f62fb1acb",
+          "batches": [
+            "dd0826f6b82cf2f1eb2a52b4ad4cbc4fca421ba6cb5476a4bc83fe77f8e55855",
+            "e3acecbaadea9f999a69ebec23b140f29d58df6f95cb9f1544f7a19164ea6ab3"
+          ],
+          "days": [
+            20089
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336385
+          }
+        },
+        {
+          "trial": "incremental-1",
+          "seconds": 10.950141832989175,
+          "stages_s": {
+            "BRONZE_DONE": 1.51381,
+            "SILVER_DONE": 2.80878,
+            "GOLD_DONE": 5.862639,
+            "EXPORTED": 0.757651,
+            "PUBLISHED": 0.000784
+          },
+          "publication_id": "836dd721ee00572ed6d6925f62fb1acb",
+          "batches": [
+            "dd0826f6b82cf2f1eb2a52b4ad4cbc4fca421ba6cb5476a4bc83fe77f8e55855",
+            "e3acecbaadea9f999a69ebec23b140f29d58df6f95cb9f1544f7a19164ea6ab3"
+          ],
+          "days": [
+            20089
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336385
+          }
+        },
+        {
+          "trial": "full-1",
+          "seconds": 15.158987917006016,
+          "stages_s": {
+            "BRONZE_DONE": 5.045992,
+            "SILVER_DONE": 2.676253,
+            "GOLD_DONE": 6.600631,
+            "EXPORTED": 0.722955,
+            "PUBLISHED": 0.000722
+          },
+          "publication_id": "836dd721ee00572ed6d6925f62fb1acb",
+          "batches": [
+            "b7d5fc439500729b3bc0551350c90b7e504d3788f13a4c5553f5be5fe17747e8"
+          ],
+          "days": [
+            20089,
+            20090
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336264
+          }
+        },
+        {
+          "trial": "full-2",
+          "seconds": 14.103298582951538,
+          "stages_s": {
+            "BRONZE_DONE": 4.52472,
+            "SILVER_DONE": 2.692069,
+            "GOLD_DONE": 6.066746,
+            "EXPORTED": 0.714313,
+            "PUBLISHED": 0.000781
+          },
+          "publication_id": "836dd721ee00572ed6d6925f62fb1acb",
+          "batches": [
+            "b7d5fc439500729b3bc0551350c90b7e504d3788f13a4c5553f5be5fe17747e8"
+          ],
+          "days": [
+            20089,
+            20090
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336264
+          }
+        },
+        {
+          "trial": "incremental-2",
+          "seconds": 10.86624516703887,
+          "stages_s": {
+            "BRONZE_DONE": 1.265792,
+            "SILVER_DONE": 2.693094,
+            "GOLD_DONE": 6.189858,
+            "EXPORTED": 0.708773,
+            "PUBLISHED": 0.000799
+          },
+          "publication_id": "836dd721ee00572ed6d6925f62fb1acb",
+          "batches": [
+            "dd0826f6b82cf2f1eb2a52b4ad4cbc4fca421ba6cb5476a4bc83fe77f8e55855",
+            "e3acecbaadea9f999a69ebec23b140f29d58df6f95cb9f1544f7a19164ea6ab3"
+          ],
+          "days": [
+            20089
+          ],
+          "export": {
+            "files": 32,
+            "bytes": 1336385
+          }
+        }
+      ],
+      "logical": {
+        "minutes": {
+          "rows": 28800,
+          "sha256": "f8012fa84c4efd2c9d0a3bf05a40fa856d4e1cc10b0a9d2b1d8a305d3f6d2fc4"
+        },
+        "daily": {
+          "rows": 20,
+          "sha256": "a19c92d0a5d61104ea74c55bc2d12051b62bb81303cc7126b777f56d68f4d364"
+        },
+        "quotes": {
+          "rows": 28800,
+          "sha256": "c7d2a65ce9838108912504ab5644971b624004c93e00f01f4a87d645ddca94b6"
+        }
+      },
+      "median_s": {
+        "full": 15.158987917006016,
+        "incremental": 10.950141832989175
+      }
+    },
+    "spark_task_metrics": {
+      "smoke": {
+        "tasks": 115,
+        "input_bytes": 33398650,
+        "shuffle_write_bytes": 42663419,
+        "shuffle_read_bytes": 42663419
+      },
+      "verify": {
+        "tasks": 4,
+        "input_bytes": 10820,
+        "shuffle_write_bytes": 545,
+        "shuffle_read_bytes": 545
+      },
+      "prepare": {
+        "tasks": 115,
+        "input_bytes": 33399373,
+        "shuffle_write_bytes": 42660873,
+        "shuffle_read_bytes": 42660873
+      },
+      "full-0": {
+        "tasks": 115,
+        "input_bytes": 33397707,
+        "shuffle_write_bytes": 42661063,
+        "shuffle_read_bytes": 42661063
+      },
+      "incremental-0": {
+        "tasks": 148,
+        "input_bytes": 37217171,
+        "shuffle_write_bytes": 40140656,
+        "shuffle_read_bytes": 40140656
+      },
+      "incremental-1": {
+        "tasks": 148,
+        "input_bytes": 37217165,
+        "shuffle_write_bytes": 40140184,
+        "shuffle_read_bytes": 40140184
+      },
+      "full-1": {
+        "tasks": 115,
+        "input_bytes": 33397707,
+        "shuffle_write_bytes": 42661427,
+        "shuffle_read_bytes": 42661427
+      },
+      "full-2": {
+        "tasks": 115,
+        "input_bytes": 33397721,
+        "shuffle_write_bytes": 42661275,
+        "shuffle_read_bytes": 42661275
+      },
+      "incremental-2": {
+        "tasks": 148,
+        "input_bytes": 37217186,
+        "shuffle_write_bytes": 40140822,
+        "shuffle_read_bytes": 40140822
+      }
+    },
+    "experiment_python_peak_rss_bytes": 642416640
+  },
+  "layout": {
+    "publication": "96cd81bcaf7a606b21ee52af245228f4",
+    "query": "SELECT instrument_id, count(*) AS active, sum(volume) AS lots, sum(notional) AS amount\n       FROM bars WHERE day_bucket = ? GROUP BY instrument_id ORDER BY instrument_id",
+    "day": 20089,
+    "threads": 1,
+    "layouts": {
+      "single": {
+        "files": 1,
+        "bytes": 545740,
+        "warm_ms": [
+          1.231333,
+          1.200125,
+          1.193125,
+          1.187292,
+          1.182334,
+          1.173375,
+          1.179291,
+          1.171166,
+          1.180209,
+          1.179791,
+          1.159834
+        ],
+        "first_in_session_ms": 2.994166,
+        "plan": [
+          {
+            "name": "ORDER_BY",
+            "children": [
+              {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                  {
+                    "name": "PROJECTION",
+                    "children": [
+                      {
+                        "name": "PARQUET_SCAN ",
+                        "children": [],
+                        "extra_info": {
+                          "Function": "PARQUET_SCAN",
+                          "Projections": [
+                            "instrument_id",
+                            "volume",
+                            "notional"
+                          ],
+                          "Filters": "day_bucket=20089",
+                          "Estimated Cardinality": "5760"
+                        }
+                      }
+                    ],
+                    "extra_info": {
+                      "Projections": [
+                        "instrument_id",
+                        "volume",
+                        "notional"
+                      ],
+                      "Estimated Cardinality": "5760"
+                    }
+                  }
+                ],
+                "extra_info": {
+                  "Groups": "#0",
+                  "Aggregates": [
+                    "count_star()",
+                    "sum(#1)",
+                    "sum(#2)"
+                  ],
+                  "Estimated Cardinality": "5220"
+                }
+              }
+            ],
+            "extra_info": {
+              "Order By": "memory.main.single.instrument_id ASC"
+            }
+          }
+        ],
+        "median_ms": 1.180209
+      },
+      "by_day": {
+        "files": 2,
+        "bytes": 554909,
+        "warm_ms": [
+          1.354792,
+          1.296042,
+          1.265334,
+          1.279458,
+          1.256666,
+          1.260583,
+          1.25775,
+          1.254875,
+          1.266792,
+          1.25975,
+          1.259542
+        ],
+        "first_in_session_ms": 1.752833,
+        "plan": [
+          {
+            "name": "ORDER_BY",
+            "children": [
+              {
+                "name": "HASH_GROUP_BY",
+                "children": [
+                  {
+                    "name": "PROJECTION",
+                    "children": [
+                      {
+                        "name": "PARQUET_SCAN ",
+                        "children": [],
+                        "extra_info": {
+                          "Function": "PARQUET_SCAN",
+                          "Projections": [
+                            "instrument_id",
+                            "volume",
+                            "notional"
+                          ],
+                          "File Filters": "(day_bucket = 20089)",
+                          "Scanning Files": "1/2",
+                          "Estimated Cardinality": "14400"
+                        }
+                      }
+                    ],
+                    "extra_info": {
+                      "Projections": [
+                        "instrument_id",
+                        "volume",
+                        "notional"
+                      ],
+                      "Estimated Cardinality": "14400"
+                    }
+                  }
+                ],
+                "extra_info": {
+                  "Groups": "#0",
+                  "Aggregates": [
+                    "count_star()",
+                    "sum(#1)",
+                    "sum(#2)"
+                  ],
+                  "Estimated Cardinality": "9102"
+                }
+              }
+            ],
+            "extra_info": {
+              "Order By": "memory.main.by_day.instrument_id ASC"
+            }
+          }
+        ],
+        "median_ms": 1.260583
+      }
+    },
+    "result_sha256": "6b60b08ec72c0ee68e69fed60dcc94f23d5eddf4ddf7ae6e6a90899f33b04fb0"
+  }
+}

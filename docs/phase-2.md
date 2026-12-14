@@ -27,8 +27,9 @@ PYTHONPATH=src python3 scripts/audit_gold.py
 ```
 
 For the last command use a fresh default single-batch publication. The audit
-compares exact financial values and business keys. A new run generates fresh
-IDs, timestamps and export hashes. The [recorded example](results/phase-2-gold.json)
+compares exact financial values and business keys. Phase 2 originally used random IDs.
+[Phase 5](learning/phase_5.md) now derives the publication ID from the
+logical revision history and transform definitions. The [recorded example](results/phase-2-gold.json)
 uses CPython 3.12.6, Java 17, Spark 3.5.5 local[2], Delta 3.3.1, DuckDB 1.3.2
 and the [seeded configuration](../configs/local.json).
 

@@ -15,7 +15,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=["generate", "inspect", "run", "publish", "backfill", "snapshot", "health"],
+        choices=[
+            "generate",
+            "inspect",
+            "run",
+            "publish",
+            "backfill",
+            "snapshot",
+            "health",
+            "switch",
+            "export",
+            "reconcile",
+        ],
     )
     parser.add_argument("--config", type=Path, default=Path("configs/local.json"))
     parser.add_argument("--manifest", type=Path)
@@ -24,10 +35,13 @@ def main() -> None:
     parser.add_argument("--from", dest="start", type=date.fromisoformat)
     parser.add_argument("--to", dest="stop", type=date.fromisoformat)
     parser.add_argument("--publication", help="an approved publication ID or current")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--expected-active")
+    parser.add_argument("--reason")
     args = parser.parse_args()
     if args.command == "backfill" and not (args.start and args.stop):
         parser.error("backfill requires --from and --to UTC dates")
-    if args.command == "snapshot" and not args.publication:
+    if args.command in ("snapshot", "switch", "export", "reconcile") and not args.publication:
         parser.error("choose --publication current or an explicit ID")
     config = decode(args.config.read_bytes())
     directory = Path(str(config["input"]))
@@ -44,6 +58,24 @@ def main() -> None:
         return
 
     root = args.lake or Path(str(config["lake"])).parent / "research"
+    if args.command in ("switch", "export", "reconcile"):
+        from .snapshots import export_snapshot, read_snapshot, switch_snapshot
+
+        if args.command == "switch":
+            if not args.expected_active or not args.reason:
+                parser.error("switch requires --expected-active and --reason")
+            receipt = switch_snapshot(root, args.publication, args.expected_active, args.reason)
+        elif args.command == "export":
+            if not args.out:
+                parser.error("export requires a fresh --out path")
+            receipt = export_snapshot(root, args.publication, args.out)
+        else:
+            from .bridge import compare_readers
+
+            key = read_snapshot(root, args.publication)["publication_id"]
+            receipt = compare_readers(root / "publications" / key)
+        print(json.dumps(receipt, sort_keys=True, indent=2))
+        return
     if args.command in ("snapshot", "health"):
         from .snapshots import health, read_snapshot
 

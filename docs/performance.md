@@ -140,3 +140,29 @@ base volume and trade count exactly. The 29 inactive candles carry a price
 with zero trades and volume. The corresponding sparse trade table contains
 no rows in those minutes. A second download into an empty cache produced
 an identical report. This comparison covers two selected days for one pair.
+
+## Phase 5 release rerun
+
+The [release audit](results/phase-5-audit.json) verified the same economic
+results as Phase 4. The initial 100,000 events took 26.051 seconds from
+generation to approval. Python driver peak RSS was 642,416,640 bytes.
+This local measurement excludes JVM memory. The Mac was shared with other
+checks during the audit, so differences between phases cannot be attributed
+to a single code change.
+
+| Correction trial | Full refresh | Incremental |
+|---|---:|---:|
+| 1 | 15.850 s | 11.456 s |
+| 2 | 15.159 s | 10.950 s |
+| 3 | 14.103 s | 10.866 s |
+| Median | **15.159 s** | **10.950 s** |
+
+The one-trade correction took 27.8% less time at the median with an existing
+publication. All six outputs had identical logical rows and one publication
+ID. Both paths now scan the pinned Silver history and sort row digests to
+compute that ID. This cost grows with history even when only one day needs
+new bars. Three pairs on one machine cannot predict performance at scale.
+
+The [raw measurements](results/phase-5-measurements.json) also show a
+1.180 ms warm median for a single file and 1.261 ms for day partitions.
+Pruning a file still gave no median speedup on this two-day fixture.

@@ -72,15 +72,17 @@ through I10. Its symbol change is fabricated for the lesson.
   simple correctness in the single-writer baseline.
 * On failure inspect the active ID, health, and ledger.jsonl. For an interrupted
   ingestion resubmit its exact manifest. For a failed backfill correct the range
-  and retry. Input hashes and persisted key coverage are checked again before
+  and retry. An unresolved conflict requires a higher revision first. Backfill
+  rejects the request before reserving the writer for retry. Input hashes and persisted key coverage are checked again before
   merging. Reruns replay safe stages and abandon incomplete candidate directories.
   Ledger rows are evidence, never the sole reason to skip computation.
 * The incremental path recomputes changed UTC days and copies unrelated rows
   from the approved parent. Export cost still scales with total output size.
   Backfill reconstructs a fresh lake from archived manifests and compares every
   non-publication column and its multiplicity with the candidate. Sorted and
-  shuffled test cases use different roots. Ingestion times and random IDs are
-  intentionally outside the financial comparison.
+  shuffled test cases use different roots. The new publication identity also
+  checks that equivalent logical histories yield the same ID. Execution
+  times and random run IDs stay outside the financial comparison.
 
 ## Event compatibility
 
@@ -95,3 +97,17 @@ The [three wire examples](../fixtures/schema_change.jsonl) document the boundary
 A supplier silently changing economic units **inside** valid numeric ranges
 cannot be discovered by type checking alone. Never enable automatic Delta
 schema merging for such a change.
+
+## Operations after Phase 5
+
+Use a new root for the deterministic ID scheme. Previous approved snapshots
+remain readable by their recorded IDs. Preserve their archives. Do not
+combine old and new publisher versions in one writable namespace. An existing
+versioned root refuses writes under a changed transform signature.
+
+The local CLI now supports verified export, comparison and an audited
+reader switch. The [walkthrough](recovery-demo.md) gives copyable commands.
+A reader switch requires a reason, an approved explicit target and the
+expected active ID. It refuses a stale observation, pending work, a damaged
+target or an unchanged selection. Control history records both rollback
+and restoration. The temporary selection affects readers only.
