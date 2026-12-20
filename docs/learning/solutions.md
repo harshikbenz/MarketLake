@@ -139,3 +139,15 @@
    supply the first complete window, subject to publication availability.
 5. Midnight loses the previous day's final close. Compute the window with
    enough prior rows, then restrict the output dates.
+
+## Phase 8 · Airflow
+
+1. A lag of precisely 300 seconds passes. One nanosecond more fails.
+2. The system replays a historical session. Compare feed coverage to that
+   session's close and measure operational publication age separately.
+3. Read the original ID from XCom. Revalidate the bytes and refuse a mismatch.
+4. The database committed before the first task raised. The retry sees its
+   own publication ID, compares the approved metadata and reads back the
+   existing rows. It has no need to insert more rows.
+5. No. The maximum tracks a whole feed. Per-instrument checks need expected
+   symbols, calendar rules and an explicit treatment of inactive markets.

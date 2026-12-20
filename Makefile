@@ -99,3 +99,7 @@ PG_SMOKE ?= work/standalone-two/smoke
 PG_DEMO ?= work/phase7-demo
 pg-check:
 	$(PYTHON) scripts/pg_check.py "$(RUN_DIR)" "$(PG_SMOKE)" "$(PG_DEMO)"
+
+.PHONY: airflow-check
+airflow-check:
+	$(PYTHON) scripts/compose_check.py "$(RUN_DIR)"

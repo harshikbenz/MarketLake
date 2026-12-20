@@ -20,7 +20,7 @@ retries. See the [standalone commands](docs/testing.md) for new batches.
 
 ## Remaining work
 
-1. Orchestrate the local pipeline and database with Airflow and containers.
+1. Verify the [Phase 8](docs/phase-8.md) Compose exercise in the orchestration job. The Mac lacks Docker. The two-day Spark path and freshness tests passed locally.
 2. Measure scaling, skew, worker failure and query plans. Complete the new
    end-to-end audit, presentation and CV evidence.
 3. Keep [Databricks and Snowflake](docs/cloud.md) optional and unverified.

@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_PASSWORD: ${ML_ADMIN_PASSWORD:?Use make airflow-check}
+      ML_DB_PASSWORD: ${ML_DB_PASSWORD:?Use make airflow-check}
+      ML_META_PASSWORD: ${ML_META_PASSWORD:?Use make airflow-check}
+    volumes:
+      - ./jobs/airflow/init-db.sh:/docker-entrypoint-initdb.d/01-marketlake.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  pipeline:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ML_DB_PASSWORD: ${ML_DB_PASSWORD:?Use make airflow-check}
+      ML_META_PASSWORD: ${ML_META_PASSWORD:?Use make airflow-check}
+      ML_FIRST_DAY: "2025-01-01"
+      ML_LAST_DAY: "2025-01-02"
+      ML_DRILL: "2025-01-01"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "1"
+      AIRFLOW__CORE__DAGS_FOLDER: /project/jobs/airflow
+      AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://127.0.0.1:8080/execution/
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "5"
+      AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+      AIRFLOW__API_AUTH__JWT_SECRET: ${ML_JWT:?Use make airflow-check}
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://orchestrator:${ML_META_PASSWORD}@db/airflow
+      AIRFLOW__SCHEDULER__SCHEDULER_HEARTBEAT_SEC: "2"
+      AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__HIDE_SENSITIVE_VAR_CONN_FIELDS: "true"
+      AIRFLOW__LOGGING__LOGGING_LEVEL: WARNING
+      OPENBLAS_NUM_THREADS: "1"
+networks:
+  default:
+    internal: true

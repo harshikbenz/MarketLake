@@ -16,9 +16,18 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 5 | Recovery demo, portfolio and release review | LH-A9, EDU | **Local audit verified** |
 | 6 | Spark standalone on one host | P6, EDU | **Verified locally and in CI** |
 | 7 | PostgreSQL publication, financial features and SQL | P7 | **Verified in Linux CI** |
-| 8 | Airflow orchestration and containers | P8 | Pending |
+| 8 | Airflow orchestration and containers | P8 | Implemented, verification pending |
 | 9 | Scale, performance and worker recovery | P9 | Pending |
 | 10 | Reproducible release and portfolio | P10 | Pending |
+
+## Phase 8 · Scheduled delivery and recovery
+
+[Run the Airflow exercise](docs/phase-8.md) · [Lesson](docs/learning/phase_8.md) · [DAG](jobs/airflow/marketlake_daily.py)
+
+With a local Docker Compose installation, run `make airflow-check` to
+schedule two synthetic market days, exercise a lost commit response,
+reject stale quotes, deliver the correction and backfill the second day.
+The command uses a disposable database and no paid services.
 
 ## Phase 7 · PostgreSQL and research SQL
 

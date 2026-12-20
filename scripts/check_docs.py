@@ -22,6 +22,7 @@ for name in (
     "phase_5",
     "phase_6",
     "phase_7",
+    "phase_8",
     "solutions",
 ):
     if not (root / f"docs/learning/{name}.md").is_file():
