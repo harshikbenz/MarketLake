@@ -1,4 +1,6 @@
-# MarketLake V1 · Release review
+# Phase 5 · Historical release review
+
+This review describes the original scope. See the [revised zero-cost gates](acceptance.md) for the current V1 plan. Hosted execution is now optional.
 
 The local release is evaluated with real Spark and Delta, approved Parquet
 snapshots, two local readers and separately verified public spot archives.

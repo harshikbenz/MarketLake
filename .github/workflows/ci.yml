@@ -36,6 +36,8 @@ jobs:
           echo "MARKETLAKE_DELTA_JARS=$jars" >> "$GITHUB_ENV"
       - name: Reproduce 100k synthetic rows and compare logical hashes
         run: make smoke-test RUN_DIR=work/ci-check
+      - name: Verify two standalone Spark executors and publication parity
+        run: make cluster-check RUN_DIR=work/ci-standalone
       - run: make runtime integration
       - run: make gold-test
       - run: make bridge-test

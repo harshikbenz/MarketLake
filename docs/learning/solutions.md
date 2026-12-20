@@ -112,3 +112,18 @@
    report the range and median, including any missed performance target.
 
 [Return to the final lesson](phase_5.md)
+
+## Phase 6 · Standalone Spark
+
+1. Registration reserves capacity. A one-partition job or delayed executor
+   startup can leave a worker idle. Inspect completed tasks by job group.
+2. (10 × 102 + 20 × 101) / 30 = 3,040 / 30 = 101.33333333. Keep both
+   sums separate until the final division.
+3. The publication check fails. A task from a different stage group gives
+   no evidence of participation in publishing the snapshot.
+4. Amdahl's ideal bound is 1 / (0.25 + 0.75 / 2) = 1.6. This assumes
+   perfect parallel work division and ignores extra coordination.
+5. Loopback addresses refer to different machines. The source checkout,
+   virtual environment, Delta jars and file paths are no longer shared.
+   Distribute the dependencies, use reachable protected addresses and
+   shared storage with an appropriate commit protocol. Test recovery again.

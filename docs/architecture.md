@@ -12,7 +12,8 @@ flowchart TD
     V --> G[Gold bars and quality]
     G --> P[Immutable Parquet publication]
     P --> L[DuckDB verification]
-    P --> C[Snowflake candidate]
+    P --> C[PostgreSQL candidate]
+    P -.-> O[Optional Snowflake adapter]
     C --> R[Exact reconciliation]
     R --> A[Active publication pointer]
 ```
@@ -25,6 +26,16 @@ the single-writer assumption. current is a provisional view, and no data is
 published. The CLI owns configuration, intake owns row decisions, and the
 lake module owns Spark joins, merges and quality aggregation.
 The oracle stays independent of Spark so a shared window bug cannot certify itself.
+
+## Standalone execution on one machine
+
+[Phase 6](phase-6.md) adds a loopback master, one or two worker JVMs and
+one executor per worker. The driver retains the file lock and publishes once.
+Executors share the same absolute paths and Python environment. Cluster
+tasks perform Delta I/O, sorting, aggregation and Python decimal calculations.
+Manifest parsing, record classification and some validation remain bounded
+driver work. This topology tests process boundaries on one filesystem.
+It offers no protection against a host failure.
 
 ## Execution and failure boundaries
 
@@ -39,8 +50,8 @@ The oracle stays independent of Spark so a shared window bug cannot certify itse
 3. Resolve revisions, rebuild touched days and check counts and invariants. Store a
    manifest with immutable table versions, parent, batch IDs, checksums, bounds, code
    and config digests. Retain revision archives and exports beyond Delta history.
-4. Export only curated tables. Verify bytes before transfer from a permitted workspace
-   location to a named Snowflake internal stage. Load with explicit Parquet format
+4. Export only curated tables. The core target is PostgreSQL. The optional
+   Snowflake route uses a named internal stage. Load verified Parquet rows
    into a versioned candidate. Reject duplicate business keys. Compare sorted typed
    values against the export. Canonical rows use UTF-8 JSON arrays in schema order,
    null, integer nanoseconds and fixed-scale price strings, one LF per row. For large

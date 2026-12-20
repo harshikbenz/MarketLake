@@ -1,0 +1,45 @@
+{
+  "mode": "standalone",
+  "hosts": 1,
+  "workers": 1,
+  "cores_per_worker": 1,
+  "spark": "3.5.5",
+  "platform": "Darwin",
+  "application": "app-20261220204955-0000",
+  "input_rows": 100000,
+  "publication_id": "96cd81bcaf7a606b21ee52af245228f4",
+  "package_sha256": "f013627d6b5e482f295bf8922616e34ea62f0076b7ff3386eeb542419fee8dc9",
+  "submissions": 3,
+  "seconds_publish_only": 42.777,
+  "executors": {
+    "0": {
+      "tasks": 151,
+      "input_bytes": 35822480,
+      "shuffle_written_bytes": 42647721
+    }
+  },
+  "independent_audit": {
+    "trades": 50000,
+    "quotes": 50000,
+    "verified_rows": {
+      "minutes": 28800,
+      "daily": 20,
+      "quotes": 28800
+    }
+  },
+  "logical": {
+    "minutes": {
+      "rows": 28800,
+      "sha256": "6a61b25cc3926bc04927f18726f66242e83c5751471fad70730759069544bf23"
+    },
+    "daily": {
+      "rows": 20,
+      "sha256": "ab876ab97584f52bc1e79e132fddda2c133ac85036604f2a88cfe1d870439d26"
+    },
+    "quotes": {
+      "rows": 28800,
+      "sha256": "8fe16978d092dd9ce6c495a23ef935998ca7caedfd7ffb06415b088726808de0"
+    }
+  },
+  "panel_rows": 20
+}

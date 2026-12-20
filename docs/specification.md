@@ -5,15 +5,33 @@ volume. Replacing the past destroys the evidence behind older research. Our cons
 needs both the best current aggregate and a defensible record of earlier knowledge.
 Applications include investigating anomalous returns and reproducing a daily panel.
 
+## Revised V1 scope
+
+Build **MarketLake — Distributed Financial Market Data Lakehouse** with a
+zero-spend core. Use synthetic and public data only. The original PDF remains
+the baseline for economic correctness, replay and publication safety. The
+approved revision replaces mandatory hosted execution with one-host Spark
+standalone and a real PostgreSQL serving database. Keep DuckDB as the
+independent analytical reader. Preserve optional provider code and label any
+unexecuted cloud checks explicitly. No commercial account is required.
+
+Phases 6–10 add multi-process verification, PostgreSQL history and SQL
+optimization, returns, volatility and liquidity metrics, Airflow scheduling,
+containerized reproduction, failure drills and a scale study. Target one to
+five million events subject to measured resource limits. Demonstrate
+time-aware feature availability before claiming point-in-time correctness
+for the new features. Each row in the [ledger](acceptance.md) needs its own
+evidence. A platform substitution cannot pass a provider-specific test.
+
 ## Requirements
 
 | ID | Deliverable and dependency |
 |---|---|
 | LH-01 | Deterministic trades and quotes in immutable UTF-8 JSONL with SHA-256 and row counts. Verify before ingestion. Quarantine bad records with reason, raw payload, file, row and observation time. |
 | LH-02 | Spark and Delta raw, historical and aggregate tables. UTC minute and day bars, quote quality, time-aware instrument joins and partition lineage. |
-| LH-03 | Pin table versions, export curated Parquet, verify against DuckDB locally and against actual Snowflake candidates before cloud publication. |
+| LH-03 | Pin table versions, export curated Parquet, verify against DuckDB and the PostgreSQL candidate before SQL publication. Require separate evidence for the optional Snowflake adapter. |
 | LH-04 | Single writer, idempotent retries, revision conflicts, late updates, retractions, additive schema changes, five crash tests and exact backfill parity. |
-| LH-05 | Reproduce offline, retain metrics and manifests, five SQL examples, bounded cloud scripts and separate deployment evidence. |
+| LH-05 | Reproduce offline, retain metrics and manifests, research SQL, local orchestration, reproducible containers, recovery evidence and a benchmark report. |
 
 One synthetic 24/7 venue, USD, immutable IDs and UTC days simplify inference. No exchange
 calendar, corporate actions, survival-adjusted universe or profitability claims. Public

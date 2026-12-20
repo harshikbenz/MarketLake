@@ -1,7 +1,9 @@
 # Acceptance ledger
 
-The original nine release checks retain their scope. Small reference tests count only
-toward the foundation. Pending rows describe required future evidence.
+The revised V1 requires the original local checks, the educational gate and
+P6–P10 below. The original cloud portions of LH-A6, LH-A7 and LH-A9 remain
+optional, unverified provider tests. PostgreSQL must demonstrate its own
+equivalent recovery and reconciliation. No cloud account is needed.
 
 | Gate | Phase | Exact pass condition | Verification and evidence | State |
 |---|---|---|---|---|
@@ -20,9 +22,9 @@ toward the foundation. Pending rows describe required future evidence.
 | REAL | 4 | Verify archive checksums, document units and reconcile matching, missing and differing minutes against official candles | [Four archives](results/phase-4-public.json), [units and investigation](research.md) | Passed for two ETHBTC days |
 | P5-L | 5 | Stable content IDs across retries and independent rebuilds, verified rollback and restoration, a complete local audit | [Recovery](results/phase-5-recovery.json), [reproduction](results/phase-5-audit.json), [review](release.md) | Passed locally |
 | LH-A9 | 5 | Real cloud rerun, correction, recovery and cleanup verified | Retain job and query IDs, actual usage and scoped cleanup receipt | Pending |
-| EDU | Every phase | Lesson covers theory, changed files, choices, traced example, tests, exercises, solutions, interview and checklist. Review against actual output and verify links | [Coverage](learning/README.md), make test and manual phase review | All six local lessons reviewed. Live findings pending |
-
-Cloud launch requires explicit account, namespace, destination, input cap, timeout and
-spending limit. No local database can establish LH-A7 or LH-A9. A local release
-requires all local checks and educational coverage. Full release also requires
-the actual cloud tests and final engineering and educational audit.
+| P6 | 6 | Compare one and two standalone workers with the pinned 100k output. Require successful publication tasks from each executor | [Receipts and method](phase-6.md) | Passed locally |
+| P7 | 7 | Exact PostgreSQL rows, versioned publication, safe retries after load and switch, historical SQL and checked financial features | PostgreSQL integration suite and query plans | Pending |
+| P8 | 8 | Local container deployment, Airflow backfill, retry and visible freshness failure | Isolated orchestration run | Pending |
+| P9 | 9 | Worker loss and replay, profile scale, skew and indexed queries, record achieved volume and limits | Raw trials and plan comparison | Pending |
+| P10 | 10 | Fresh end-to-end execution, cleanup, final lessons, evidence-based CV and walkthrough | Final audit | Pending |
+| EDU | Every phase | Lesson covers theory, changed files, choices, traced example, tests, exercises, solutions, interview and checklist. Review against actual output and verify links | [Coverage](learning/README.md), make test and manual phase review | Lessons through Phase 6 reviewed. Later lessons pending |

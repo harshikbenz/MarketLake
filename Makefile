@@ -87,3 +87,8 @@ audit-local:
 	$(PYTHON) scripts/public_check.py --report "$(RUN_DIR)/public.json"
 	$(PYTHON) scripts/audit_release.py "$(RUN_DIR)/reproduction" "$(RUN_DIR)/demo" "$(RUN_DIR)/public.json" > "$(RUN_DIR)/audit.json"
 	cat "$(RUN_DIR)/audit.json"
+
+.PHONY: cluster-check
+WORKERS ?= 2
+cluster-check:
+	$(PYTHON) scripts/cluster_check.py "$(RUN_DIR)" --workers "$(WORKERS)"

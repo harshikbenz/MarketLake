@@ -5,8 +5,8 @@ docs/acceptance.md, ROADMAP.md, learning coverage, the relevant code and tests,
 recent history and Actions on the current branch. Treat verified state as authoritative.
 Preserve user work. Resume unfinished checks before advancing.
 
-1. Follow the V1 requirements in docs/specification.md. Keep the nine release gates
-   and the educational gate intact. Keep future features in ROADMAP.md. Never
+1. Follow the revised zero-cost V1 requirements in docs/specification.md. Preserve
+   historical cloud checks separately and keep the educational gate intact. Keep future features in ROADMAP.md. Never
    commit secrets, employer material, raw public archives or generated environments.
 2. Explain the problem, theory, proposed files and trade-offs before major changes.
    Define observable behaviour and independent expected values before optimizing.
@@ -26,8 +26,8 @@ Preserve user work. Resume unfinished checks before advancing.
    check prevents completion.
 6. Group changes by milestone. Use non-destructive Git operations. Verify pushes
    and Actions against the latest commit and resolve failures. Distinguish local
-   tests from cloud evidence. Use no paid cloud resources without explicit budget,
-   account, namespace, storage destination and runtime bounds.
+   tests from cloud evidence. Use no paid resources. No cloud account, trial,
+   credit card or commercial runtime may be required for the core project.
 7. Before release audit requirements, correctness, fresh reproduction, evidence,
    teaching, portfolio material and CI. Publish raw benchmark methodology and
    measured results including unfavorable outcomes. Avoid unsupported claims.

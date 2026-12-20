@@ -16,7 +16,9 @@
 6. Continue to [Gold and historical snapshots](phase_2.md). Predict the effect of moving a trade across midnight.
 7. Work through [Phase 3](phase_3.md). Trace the stage, conditional SQL update and a retry after lost acknowledgement.
 8. Study [research SQL and reproducibility](phase_4.md). Reconstruct a corrected minute, then read the measured plans and check the archive comparison.
-9. Finish with [identity and recovery](phase_5.md), give the [ten-minute demo](../recovery-demo.md) and compare your explanation with the [interview brief](../interview/portfolio.md).
+9. Study [identity and recovery](phase_5.md), give the [ten-minute demo](../recovery-demo.md) and compare your explanation with the [interview brief](../interview/portfolio.md).
+
+10. Run [Spark standalone](phase_6.md) and identify which executors wrote shuffle data.
 
 ## Technical review path
 
@@ -47,7 +49,8 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | 2 | Intermediate, Phase 1 | [Repair days and recover](phase_2.md) | Available |
 | 3 | Intermediate, Phase 2 and SQL | [Publish and reconcile a candidate](phase_3.md) | Offline available, live pending |
 | 4 | Intermediate, local pipeline | [Interpret measurements and external discrepancies](phase_4.md) | Available |
-| 5 | Review, prior evidence | [Rehearse recovery and defend the evidence](phase_5.md) | Local available, live pending |
+| 5 | Review, prior evidence | [Rehearse recovery and defend the evidence](phase_5.md) | Local available, live optional |
+| 6 | Intermediate, Spark and the Phase 5 receipt | [Prove work on separate executors](phase_6.md) | Available |
 
 Before advancing, check that you can run the example, reconstruct the winner map,
 explain a failing test and identify one claim that the tests cannot support.

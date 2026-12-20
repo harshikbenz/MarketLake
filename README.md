@@ -1,4 +1,4 @@
-# MarketLake
+# MarketLake — Distributed Financial Market Data Lakehouse
 
 Can a researcher reproduce the price they saw before a trade was corrected?
 MarketLake preserves event revisions and defines how to rebuild a market snapshot at a chosen cutoff.
@@ -11,13 +11,31 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 0 | Contracts, exact reference example, environment, CI | P0-C, P0-R, EDU | **Done** |
 | 1 | Seeded input, ingestion, Bronze and Silver | LH-A1, P1-R, EDU | **Done** |
 | 2 | Gold, time travel, backfill and local recovery | LH-A2–A6 local, EDU | **Done** |
-| 3 | Databricks jobs, Snowflake publication and recovery | P3-O, LH-A6 cloud, LH-A7 | **Offline verified, live pending** |
+| 3 | Databricks jobs, Snowflake publication and recovery | P3-O, LH-A6 cloud, LH-A7 | **Offline verified, live optional** |
 | 4 | Reproduction, public archive checks and performance | LH-A8, REAL | **Done locally** |
-| 5 | Recovery demo, portfolio and release review | LH-A9, EDU | **Local work verified, live pending** |
+| 5 | Recovery demo, portfolio and release review | LH-A9, EDU | **Local audit verified** |
+| 6 | Spark standalone on one host | P6, EDU | **Verified locally** |
+| 7 | PostgreSQL publication, financial features and SQL | P7 | Pending |
+| 8 | Airflow orchestration and containers | P8 | Pending |
+| 9 | Scale, performance and worker recovery | P9 | Pending |
+| 10 | Reproducible release and portfolio | P10 | Pending |
+
+## Phase 6 · One host, separate Spark workers
+
+V1 now targets a **₹0 local deployment**. Databricks and Snowflake are
+optional integrations. The revised [roadmap](ROADMAP.md) keeps the original
+financial and recovery checks and adds independent PostgreSQL verification.
+
+With the [engine prerequisites](docs/testing.md) and pinned Delta jars, run
+`make cluster-check` from a fresh shell in the activated environment.
+The check starts one master and two workers on loopback, runs the 100,000-event
+publication, verifies each executor did work and stops the services.
+The [lesson](docs/learning/phase_6.md) explains the process boundaries.
+The [report](docs/phase-6.md) includes the measured results and limitations.
 
 ## Phase 5 · Local release
 
-[Release audit](docs/release.md) · [Ten-minute demo](docs/recovery-demo.md) · [Final lesson](docs/learning/phase_5.md) · [Portfolio and CV](docs/interview/portfolio.md)
+[Release audit](docs/release.md) · [Ten-minute demo](docs/recovery-demo.md) · [Recovery lesson](docs/learning/phase_5.md) · [Portfolio and CV](docs/interview/portfolio.md)
 
 With [Java, Python and cached Delta jars](docs/testing.md), run
 `make recovery-demo`. The demo corrects a trade, interrupts the export
@@ -28,7 +46,7 @@ snapshot. [See the recorded prices](docs/results/phase-5-recovery.json).
 The local release covers real Spark and Delta processing, offline
 reproduction, verified research SQL and a separate public archive replay.
 **Live Databricks and Snowflake verification is pending.** The [cloud
-runbook](docs/cloud.md) lists the evidence needed for full release.
+runbook](docs/cloud.md) lists the evidence needed for those optional integrations.
 
 [Phase 0 verification](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072)
 passed on Python 3.11 and 3.12. The Java 17 integration job confirmed all three
