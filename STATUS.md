@@ -13,13 +13,17 @@ The test shares a single host and filesystem. Keep the 100,000-event batch
 cap until the scale study measures memory and spill. The [prior audit](docs/results/phase-5-audit.json)
 and [public comparison](docs/results/phase-4-public.json) describe separate runs.
 
+[Phase 7](docs/phase-7.md) passed PostgreSQL verification in Linux CI.
+The Mac sandbox denied shared memory during initdb. Keep the temporary
+server test isolated and preserve the approved publication IDs across
+retries. See the [standalone commands](docs/testing.md) for new batches.
+
 ## Remaining work
 
-1. [Phase 7](docs/phase-7.md) implements SQL publication, recovery and financial windows. Check its PostgreSQL step on the latest commit. The Mac sandbox denied shared memory during initdb.
-2. Orchestrate the local pipeline and database with Airflow and containers.
-3. Measure scaling, skew, worker failure and query plans. Complete the new
+1. Orchestrate the local pipeline and database with Airflow and containers.
+2. Measure scaling, skew, worker failure and query plans. Complete the new
    end-to-end audit, presentation and CV evidence.
-4. Keep [Databricks and Snowflake](docs/cloud.md) optional and unverified.
+3. Keep [Databricks and Snowflake](docs/cloud.md) optional and unverified.
    No provider runs or payments are authorized. Keep V2 and V3 separate.
 
 ## Continuation

@@ -1,11 +1,13 @@
 """The cluster gate must reject registration without successful publication work."""
 
+import io
 import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
+from marketlake.cli import main
 from marketlake.standalone import cluster, publication_tasks
 
 
@@ -40,6 +42,22 @@ class Standalone(unittest.TestCase):
             log = Path(tmp) / "example"
             log.write_text("".join(json.dumps(event) + "\n" for event in records))
             return publication_tasks(log, 2)
+
+    def test_cli_rejects_ambiguous_launch(self):
+        for args in (
+            "publish --workers 2",
+            "publish --backend standalone",
+            "run --backend standalone --cluster-dir z --workers 3",
+            "snapshot --backend standalone --cluster-dir z --publication current",
+        ):
+            with (
+                self.subTest(args=args),
+                patch("sys.argv", ["marketlake", *args.split()]),
+                patch("sys.stderr", io.StringIO()),
+                self.assertRaises(SystemExit) as failure,
+            ):
+                main()
+            self.assertEqual(failure.exception.code, 2)
 
     def test_two_executors(self):
         result = self.evidence(task("0"), task("1"), task("0"), task("1", 99))

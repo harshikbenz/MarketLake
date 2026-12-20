@@ -14,8 +14,8 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 3 | Databricks jobs, Snowflake publication and recovery | P3-O, LH-A6 cloud, LH-A7 | **Offline verified, live optional** |
 | 4 | Reproduction, public archive checks and performance | LH-A8, REAL | **Done locally** |
 | 5 | Recovery demo, portfolio and release review | LH-A9, EDU | **Local audit verified** |
-| 6 | Spark standalone on one host | P6, EDU | **Verified locally** |
-| 7 | PostgreSQL publication, financial features and SQL | P7 | Implemented, verify engine CI |
+| 6 | Spark standalone on one host | P6, EDU | **Verified locally and in CI** |
+| 7 | PostgreSQL publication, financial features and SQL | P7 | **Verified in Linux CI** |
 | 8 | Airflow orchestration and containers | P8 | Pending |
 | 9 | Scale, performance and worker recovery | P9 | Pending |
 | 10 | Reproducible release and portfolio | P10 | Pending |
@@ -28,7 +28,9 @@ The new publisher bulk loads approved snapshots into PostgreSQL and checks
 each typed value before switching the current views. The financial view
 keeps historical versions separate and breaks rolling windows at missing
 minutes. Use `make pg-check` after generating the two input publications.
-The Linux engine job runs this check in a temporary database.
+The [Linux integration job](https://github.com/harshikbenz/MarketLake/actions/runs/50644185950/job/156270943782)
+verified 57,620 warehouse rows, three historical versions and 2,880
+feature rows using a temporary PostgreSQL database.
 
 ## Phase 6 · One host, separate Spark workers
 
@@ -40,6 +42,7 @@ With the [engine prerequisites](docs/testing.md) and pinned Delta jars, run
 `make cluster-check` from a fresh shell in the activated environment.
 The check starts one master and two workers on loopback, runs the 100,000-event
 publication, verifies each executor did work and stops the services.
+Use the [standalone CLI](docs/testing.md) for your own manifests and backfills.
 The [lesson](docs/learning/phase_6.md) explains the process boundaries.
 The [report](docs/phase-6.md) includes the measured results and limitations.
 

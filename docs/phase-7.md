@@ -84,14 +84,25 @@ produced 28,790 one-minute returns and 28,750 complete volatility windows.
 | Check | Required observation | Evidence |
 |---|---|---|
 | Hand-calculated query | Six prices and a gap reproduce the expected features | Passed locally in DuckDB |
-| PostgreSQL recovery | Five reader observations, exactly three historical versions | Engine job, test_history |
-| Full load and retry | 57,620 typed rows, 2,880 checked feature rows, ten range results and tamper detection | Engine job, test_scale |
-| Schema and transaction guards | Reject public, existing and nested initialization | Engine job, test_schema_guards |
+| PostgreSQL recovery | Five reader observations, exactly three historical versions | Passed in CI, test_history |
+| Full load and retry | 57,620 typed rows, 2,880 checked feature rows, ten range results and tamper detection | Passed in CI, test_scale |
+| Schema and transaction guards | Reject public, existing and nested initialization | Passed in CI, test_schema_guards |
 
 ## 10. Gate
 
-P7 requires the PostgreSQL step on the relevant [Actions run](https://github.com/harshikbenz/MarketLake/actions)
-to succeed, including database cleanup. DuckDB alone cannot satisfy P7.
+P7 passed on PostgreSQL 18.7 in the [Linux engine job](https://github.com/harshikbenz/MarketLake/actions/runs/50644185950/job/156270943782).
+The [recorded receipt and EXPLAIN plan](results/phase-7-postgres.json) show
+28,800 minute bars, 20 daily bars and 28,800 quote summaries, followed
+by cleanup of the temporary database. The second reader observed
+100.66666667, 100.66666667, 101.33333333, 102 and 102. Exactly three
+versions survived the two interruptions. All 2,880 feature rows for I1
+matched the test, including the one-nanosecond cutoff check.
+
+The measured ten-minute query used a forward index scan on
+`minutes_pkey`. It returned ten rows, hit seven shared buffer blocks and
+read zero shared blocks from disk. The 0.041 ms execution time excludes
+planning and client transport. A warm observation cannot establish an
+improvement over a different layout.
 
 ## 11. Issues and resolution
 
@@ -112,9 +123,9 @@ commit time is a separate observation. No index speedup is claimed.
 
 ## 14. GitHub
 
-[Phase history](https://github.com/harshikbenz/MarketLake/commits/main/docs/phase-7.md)
-and [engine checks](https://github.com/harshikbenz/MarketLake/actions)
-identify the phase revision and its execution evidence.
+[Commit d2087be](https://github.com/harshikbenz/MarketLake/commit/d2087be)
+passed [all three jobs](https://github.com/harshikbenz/MarketLake/actions/runs/50644185950).
+The PostgreSQL receipt above comes from that revision.
 
 ## 15. Next
 

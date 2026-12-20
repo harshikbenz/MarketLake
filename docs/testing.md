@@ -110,3 +110,36 @@ For the full local sequence, see [audit-local](release.md). CI also runs
 the small recovery demo, including a verified export and an audited rollback.
 The longer paired experiment and external archive checks are retained as
 local evidence. They run separately from network-independent CI fixtures.
+
+## Use standalone workers on your own manifests
+
+The [cluster check](phase-6.md) has a fixed reference input. The main CLI
+also accepts `--backend standalone` for `run`, `publish` and `backfill`.
+By default two one-core workers run on the same machine. Set `--workers 1`
+to try a single worker. Use a new log directory for each command and reuse
+the lake directory to advance a single history. The [recovery demo](recovery-demo.md)
+can supply the three small input manifests.
+
+```sh
+export MARKETLAKE_DELTA_JARS="$(bash scripts/delta_jars.sh)"
+export PYTHONPATH=src
+make recovery-demo RUN_DIR=work/phase7-demo
+for batch in initial correction withdrawal
+do
+  python3 -m marketlake.cli publish --backend standalone --workers 2 \
+    --manifest "work/phase7-demo/$batch/manifest.json" \
+    --cluster-dir "work/cli-$batch" --lake work/cli-lake || exit 1
+done
+python3 -m marketlake.cli backfill --backend standalone --workers 1 \
+  --from 2025-01-01 --to 2025-01-01 \
+  --cluster-dir work/cli-backfill --lake work/cli-lake
+python3 -m marketlake.cli snapshot --publication current --lake work/cli-lake
+```
+
+The example starts fresh Spark services for each command. The history
+survives because the publications and log directories are separate.
+Inspect `services/master.log` for the worker assignments and `events` for
+task history. A one-file job or a replay can legitimately leave an
+executor idle. Only the fixed reference workload requires every worker to
+contribute. The [PostgreSQL test](phase-7.md) uses the separate output
+of the 100,000-event cluster check alongside the recovery demo.

@@ -2,10 +2,18 @@
 
 import os
 import re
+import signal
+import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from types import FrameType
 
+import pyspark
 from delta import configure_spark_with_delta_pip
 from pyspark.sql import SparkSession
+
+from .standalone import cluster
 
 
 def local_session() -> SparkSession:
@@ -65,3 +73,44 @@ def _session(master: str, workers: int) -> SparkSession:
     else:
         builder = configure_spark_with_delta_pip(builder)
     return builder.getOrCreate()
+
+
+@contextmanager
+def managed_standalone(directory: Path, workers: int) -> Iterator[SparkSession]:
+    """Own the service lifetime and environment for one command-line application."""
+    if not os.environ.get("MARKETLAKE_DELTA_JARS"):
+        raise ValueError("set MARKETLAKE_DELTA_JARS before starting Spark")
+    base = directory.resolve()
+    base.mkdir(parents=True, exist_ok=False)
+    logs = base / "events"
+    logs.mkdir()
+    settings = {
+        "SPARK_LOCAL_IP": "127.0.0.1",
+        "PYSPARK_PYTHON": sys.executable,
+        "MARKETLAKE_EVENT_LOG": logs.as_uri(),
+    }
+    previous = {key: os.environ.get(key) for key in settings}
+
+    def terminate(_signum: int, _frame: FrameType | None) -> None:
+        raise InterruptedError("standalone application terminated")
+
+    previous_term = signal.signal(signal.SIGTERM, terminate)
+    os.environ.update(settings)
+    try:
+        home = Path(pyspark.__file__).parent.resolve()
+        with cluster(home, base / "services", workers) as master:
+            spark = standalone_session(master, workers)
+            try:
+                if spark.sparkContext.master != master:
+                    raise ValueError("wrong Spark master")
+                spark.sparkContext.setLogLevel("ERROR")
+                yield spark
+            finally:
+                spark.stop()
+    finally:
+        signal.signal(signal.SIGTERM, previous_term)
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value

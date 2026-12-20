@@ -126,3 +126,20 @@ failures. Never promote a partial result by manually creating a receipt.
 how the master and driver differ, how you proved process participation and
 why a correct two-worker run may finish later. Point to the precise evidence
 you would still need to claim recovery from worker loss.
+
+## Transfer the experiment to a new batch
+
+Try [the CLI exercise](../testing.md). Both the reference runner and
+[the CLI](../../src/marketlake/cli.py) call `managed_standalone`, a context
+manager. Follow its entry and exit in [engine.py](../../src/marketlake/engine.py).
+It sets the Python executable and event log path, waits for the master
+and workers, and hands the Spark session to the caller. An exception
+inside the caller unwinds the context, stops the JVM services and restores
+the previous environment. The CLI uses an ExitStack to keep both local
+and standalone cleanup on the same execution path.
+
+The first manifest creates an approved root. The next two share that root,
+so each can see older revisions. Change only the service log directory.
+Using a new lake for each call would isolate the corrections from the
+originals. Predict the result of resubmitting the last batch, then inspect
+the active ID and the number of approved versions.

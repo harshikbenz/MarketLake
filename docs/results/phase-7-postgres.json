@@ -1,0 +1,75 @@
+{
+  "postgres_version": 180007,
+  "reader_vwap": [
+    "100.66666667",
+    "100.66666667",
+    "101.33333333",
+    "102.00000000",
+    "102.00000000"
+  ],
+  "versions": 3,
+  "reconciled": {
+    "minutes": {
+      "rows": 28800,
+      "sha256": "e1ea0ea304449354e43389b9c638df864915a65ef55760ada7af8afdbb6c1bca"
+    },
+    "daily": {
+      "rows": 20,
+      "sha256": "0ea449d1833610b843196373d221424aad19680307ea1b8827e222bf3ad5e1f8"
+    },
+    "quotes": {
+      "rows": 28800,
+      "sha256": "e60b30cd6d17e676d91af5c15872d765487aa853aeceeb44e8c530c8fa2f216e"
+    }
+  },
+  "checked_feature_rows": 2880,
+  "range_plan": {
+    "Plan": {
+      "Node Type": "Index Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "minutes_pkey",
+      "Relation Name": "minutes",
+      "Alias": "minutes",
+      "Startup Cost": 0.41,
+      "Total Cost": 24.44,
+      "Plan Rows": 10,
+      "Plan Width": 16,
+      "Actual Startup Time": 0.024,
+      "Actual Total Time": 0.026,
+      "Actual Rows": 10,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Index Cond": "((publication_id = '96cd81bcaf7a606b21ee52af245228f4'::text) AND (venue = 'SIM'::text) AND (instrument_id = 'I1'::text) AND (minute_bucket >= 28928160) AND (minute_bucket < 28928170))",
+      "Rows Removed by Index Recheck": 0,
+      "Index Searches": 1,
+      "Shared Hit Blocks": 7,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning": {
+      "Shared Hit Blocks": 32,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.173,
+    "Triggers": [],
+    "Execution Time": 0.041
+  },
+  "temporary_database_removed": true
+}

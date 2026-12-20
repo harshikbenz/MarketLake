@@ -100,9 +100,26 @@ and raw data stay in ignored run directories.
 
 ## 14. GitHub
 
-[Revision history](https://github.com/harshikbenz/MarketLake/commits/main/docs/phase-6.md)
-and [Actions](https://github.com/harshikbenz/MarketLake/actions) identify
-the revision and Linux execution for this milestone.
+[Commit c3a01a6](https://github.com/harshikbenz/MarketLake/commit/c3a01a6)
+passed [all three jobs](https://github.com/harshikbenz/MarketLake/actions/runs/50643453628).
+Linux assigned 60 and 83 successful publication tasks. The output hashes
+matched even though the physical task counts differed.
+
+The [CLI exercise](testing.md) reuses the service manager in the normal
+ingestion, publication and backfill commands. A second local experiment
+published three consecutive versions from separate two-worker sessions.
+The observed VWAPs were 100.66666667, 101.33333333 and 102.00000000.
+A one-worker backfill of 1 January 2025 recorded `UNCHANGED`. All three
+approved versions remained readable. An additional test rejects ambiguous
+command-line configurations before any launch. The separate ingestion command
+accepted both initial trades with zero duplicates, conflicts and invalid rows.
+
+The [shared launcher rerun](results/phase-6-cli.json) preserved the logical
+output, schemas and publication ID. Two workers took 35.347 seconds and one
+took 30.824 seconds. This was a second development run with revised startup
+code, again in two-worker-first order. Neither pair provides evidence for
+a speedup. The Phase 9 benchmark should alternate the order and retain
+both cold and warm measurements.
 
 ## 15. Next
 

@@ -2,19 +2,17 @@
 
 import argparse
 import json
-import os
 import platform
 import signal
-import sys
 import time
 from pathlib import Path
 
 import pyspark
 from measure import smoke
 
-from marketlake.engine import standalone_session
+from marketlake.engine import managed_standalone
 from marketlake.manifests import write_batch
-from marketlake.standalone import cluster, publication_tasks
+from marketlake.standalone import publication_tasks
 from marketlake.synthetic import generate
 
 
@@ -23,32 +21,16 @@ def interrupt(signum, _frame):
 
 
 def run(base, workers):
-    home = Path(pyspark.__file__).parent.resolve()
     baseline = json.loads(Path("docs/results/phase-5-measurements.json").read_bytes())["benchmark"]
     config = json.loads(Path("configs/local.json").read_bytes())
     expected = baseline["smoke"]
     if config != baseline["config"]:
         raise ValueError("expected the pinned 100k workload")
-    if not os.environ.get("MARKETLAKE_DELTA_JARS"):
-        raise ValueError("set MARKETLAKE_DELTA_JARS before starting Spark")
-    os.environ["SPARK_LOCAL_IP"] = "127.0.0.1"
-    os.environ["PYSPARK_PYTHON"] = sys.executable
-    base.mkdir(parents=True, exist_ok=False)
-    logs = base / "events"
-    logs.mkdir()
-    os.environ["MARKETLAKE_EVENT_LOG"] = logs.as_uri()
-    source = write_batch(base / "input", generate(config))
     report = {}
-    with cluster(home, base / "services", workers) as master:
-        spark = standalone_session(master, workers)
-        try:
-            if spark.sparkContext.master != master:
-                raise ValueError("wrong Spark master")
-            spark.sparkContext.setLogLevel("ERROR")
-            app_id = spark.sparkContext.applicationId
-            smoke(spark, base, source, report, time.perf_counter())
-        finally:
-            spark.stop()
+    with managed_standalone(base, workers) as spark:
+        source = write_batch(base / "input", generate(config))
+        app_id = spark.sparkContext.applicationId
+        smoke(spark, base, source, report, time.perf_counter())
 
     actual = report["smoke"]
     for key in ("logical", "schemas", "independent_audit"):
@@ -70,7 +52,7 @@ def run(base, workers):
         "package_sha256": manifest["code_hash"],
         "submissions": actual["submissions"],
         "seconds_publish_only": round(actual["setup_to_approval_s"], 3),
-        "executors": publication_tasks(logs / app_id, workers),
+        "executors": publication_tasks(base / "events" / app_id, workers),
         "independent_audit": actual["independent_audit"],
         "logical": actual["logical"],
         "panel_rows": actual["panel"]["rows"],
@@ -85,7 +67,6 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--workers", type=int, choices=[1, 2], default=2)
     args = parser.parse_args()
-    signal.signal(signal.SIGTERM, interrupt)
     signal.signal(signal.SIGALRM, interrupt)
     signal.alarm(480)
     try:

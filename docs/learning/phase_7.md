@@ -111,8 +111,10 @@ active version requires investigation. Retain the conflicting evidence.
 Retries must never overwrite evidence to make a test pass.
 
 For the index experiment locate the plan node, actual rows, buffer hits
-and execution time in the receipt. The test requests ten consecutive
-minutes. PostgreSQL may choose different plans across machines. A single
+and execution time in the receipt. The [recorded plan](../results/phase-7-postgres.json) shows a forward
+scan of the primary-key index. The engine used equality on publication,
+venue and instrument, then scanned minute keys from 28928160 inclusive
+to 28928170 exclusive. It predicted and returned ten rows. PostgreSQL may choose different plans across machines. A single
 plan supports an access-path explanation. To measure improvement compare
 equivalent results under both layouts with repeated trials.
 
