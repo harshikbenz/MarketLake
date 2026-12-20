@@ -20,6 +20,8 @@
 
 10. Run [Spark standalone](phase_6.md) and identify which executors wrote shuffle data.
 
+11. Study [PostgreSQL transactions and research windows](phase_7.md). Predict the reader price after each injected failure.
+
 ## Technical review path
 
 Start with [gates](../acceptance.md), skim [contracts](../../src/marketlake/contracts.py)
@@ -51,6 +53,7 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | 4 | Intermediate, local pipeline | [Interpret measurements and external discrepancies](phase_4.md) | Available |
 | 5 | Review, prior evidence | [Rehearse recovery and defend the evidence](phase_5.md) | Local available, live optional |
 | 6 | Intermediate, Spark and the Phase 5 receipt | [Prove work on separate executors](phase_6.md) | Available |
+| 7 | Intermediate, SQL joins and Phase 6 | [Trace a transaction and derive volatility](phase_7.md) | Available |
 
 Before advancing, check that you can run the example, reconstruct the winner map,
 explain a failing test and identify one claim that the tests cannot support.

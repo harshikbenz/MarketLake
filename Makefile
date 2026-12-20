@@ -61,6 +61,7 @@ bridge-test: cloud-plan
 .PHONY: research-test public-fetch public-check reproduce
 research-test:
 	$(PYTHON) tests/research_sql.py
+	$(PYTHON) tests/feature_sql.py
 
 public-fetch:
 	$(PYTHON) scripts/public_check.py --fetch
@@ -92,3 +93,9 @@ audit-local:
 WORKERS ?= 2
 cluster-check:
 	$(PYTHON) scripts/cluster_check.py "$(RUN_DIR)" --workers "$(WORKERS)"
+
+.PHONY: pg-check
+PG_SMOKE ?= work/standalone-two/smoke
+PG_DEMO ?= work/phase7-demo
+pg-check:
+	$(PYTHON) scripts/pg_check.py "$(RUN_DIR)" "$(PG_SMOKE)" "$(PG_DEMO)"

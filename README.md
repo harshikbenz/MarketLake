@@ -15,10 +15,20 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 4 | Reproduction, public archive checks and performance | LH-A8, REAL | **Done locally** |
 | 5 | Recovery demo, portfolio and release review | LH-A9, EDU | **Local audit verified** |
 | 6 | Spark standalone on one host | P6, EDU | **Verified locally** |
-| 7 | PostgreSQL publication, financial features and SQL | P7 | Pending |
+| 7 | PostgreSQL publication, financial features and SQL | P7 | Implemented, verify engine CI |
 | 8 | Airflow orchestration and containers | P8 | Pending |
 | 9 | Scale, performance and worker recovery | P9 | Pending |
 | 10 | Reproducible release and portfolio | P10 | Pending |
+
+## Phase 7 · PostgreSQL and research SQL
+
+[Run the database check](docs/phase-7.md) · [Lesson](docs/learning/phase_7.md) · [SQL](sql/postgres/schema.sql)
+
+The new publisher bulk loads approved snapshots into PostgreSQL and checks
+each typed value before switching the current views. The financial view
+keeps historical versions separate and breaks rolling windows at missing
+minutes. Use `make pg-check` after generating the two input publications.
+The Linux engine job runs this check in a temporary database.
 
 ## Phase 6 · One host, separate Spark workers
 

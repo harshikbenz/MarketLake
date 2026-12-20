@@ -15,8 +15,7 @@ and [public comparison](docs/results/phase-4-public.json) describe separate runs
 
 ## Remaining work
 
-1. Build a real PostgreSQL serving path. Reconcile typed candidates, preserve
-   history, interrupt after load and approval, and test advanced research SQL.
+1. [Phase 7](docs/phase-7.md) implements SQL publication, recovery and financial windows. Check its PostgreSQL step on the latest commit. The Mac sandbox denied shared memory during initdb.
 2. Orchestrate the local pipeline and database with Airflow and containers.
 3. Measure scaling, skew, worker failure and query plans. Complete the new
    end-to-end audit, presentation and CV evidence.

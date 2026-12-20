@@ -127,3 +127,15 @@
    virtual environment, Delta jars and file paths are no longer shared.
    Distribute the dependencies, use reachable protected addresses and
    shared storage with an appropriate commit protocol. Test recovery again.
+
+## Phase 7 · PostgreSQL
+
+1. An older minute would conflict with its corrected replacement. Overwriting
+   it would erase a valid historical result.
+2. A writer can see its own uncommitted rows. A separate reader checks
+   externally visible state after each attempt.
+3. The expected parent is B. Publish B, reconcile it and then submit C.
+4. At 10:06 the prior minute is missing. Returns at 10:07 through 10:11
+   supply the first complete window, subject to publication availability.
+5. Midnight loses the previous day's final close. Compute the window with
+   enough prior rows, then restrict the output dates.

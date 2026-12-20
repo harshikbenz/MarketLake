@@ -16,7 +16,7 @@ jobs:
       - run: make test demo
   engine:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,9 +38,15 @@ jobs:
         run: make smoke-test RUN_DIR=work/ci-check
       - name: Verify two standalone Spark executors and publication parity
         run: make cluster-check RUN_DIR=work/ci-standalone
+      - name: Demonstrate correction, interrupted publication and recovery
+        run: make recovery-demo RUN_DIR=work/ci-recovery
+      - name: Reconcile Spark outputs in disposable PostgreSQL and exercise transaction recovery
+        run: |
+          pg_init="$(find /usr/lib/postgresql -path '*/bin/initdb' | sort -V | tail -1)"
+          test -x "$pg_init"
+          export PG_BINDIR="$(dirname "$pg_init")"
+          make pg-check RUN_DIR=work/ci-postgres PG_SMOKE=work/ci-standalone/smoke PG_DEMO=work/ci-recovery
       - run: make runtime integration
       - run: make gold-test
       - run: make bridge-test
       - run: make research-test
-      - name: Demonstrate correction, interrupted publication and recovery
-        run: make recovery-demo RUN_DIR=work/ci-recovery
