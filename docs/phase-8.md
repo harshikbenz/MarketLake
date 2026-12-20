@@ -85,6 +85,12 @@ See the [ledger](acceptance.md) for verification status.
 
 ## 11. Failure diagnosis
 
+The first [Compose job](https://github.com/harshikbenz/MarketLake/actions/runs/50664508330/job/156334511119)
+started PostgreSQL but stopped during Airflow metadata migration. The
+scheduler initializes an asynchronous database engine alongside the regular
+one. The build now installs asyncpg 0.31.0 under the pinned constraints and
+checks both database driver imports before creating the image.
+
 The local environment has no Docker or Airflow installation. Keep local
 Spark evidence distinct from the container exercise. A stale input
 exception and an injected post-commit failure are expected only in the

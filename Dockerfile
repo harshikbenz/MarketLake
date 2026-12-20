@@ -6,8 +6,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Airflow owns its resolver. Spark tasks use a different Python environment.
 RUN curl -fsSL --retry 4 https://raw.githubusercontent.com/apache/airflow/constraints-3.2.2/constraints-3.11.txt -o /tmp/constraints \
     && echo "f0bfff7bc49519f65bd5921e5229b36a7c0e2f57ae78e4789dd9b6ab1f56ba66  /tmp/constraints" | sha256sum -c - \
-    && python -m pip install -c /tmp/constraints apache-airflow==3.2.2 psycopg2-binary \
-    && python -m pip check
+    && python -m pip install -c /tmp/constraints apache-airflow==3.2.2 psycopg2-binary asyncpg \
+    && python -m pip check && python -c 'import asyncpg, psycopg2'
 WORKDIR /project
 COPY requirements.lock ./
 COPY scripts/delta_jars.sh scripts/
