@@ -77,11 +77,21 @@ and malformed paths. A local two-worker run produced 1,440 bars, rejected
 the stale batch without changing approval, then produced 2,880 bars,
 two daily rows and 2,880 quote summaries after repair.
 
+| Check | Expected | Observed |
+|---|---|---|
+| Scheduled day | One approval despite a lost reply | Attempt 2 returned `unchanged` and one SQL version remained |
+| Stale delivery | Stop before Spark or SQL | Validation failed with quote lag 629 s and the approved ID stayed unchanged |
+| Repaired day | New child of day one | Failed-only backfill 1 succeeded. PostgreSQL had two versions |
+| Independent check | Same logical history across hosts | Local Spark and Linux Compose matched both IDs |
+| Cleanup | No containers, volumes or networks bearing the project label | Runner confirmed cleanup after copying the result |
+
 ## 10. Acceptance
 
-P8 requires actual scheduler and backfill states, a retried warehouse
-task, one failed stale validation, matching approvals and scoped cleanup.
-See the [ledger](acceptance.md) for verification status.
+P8 passed in [the orchestration job](https://github.com/harshikbenz/MarketLake/actions/runs/50664842645/job/156335546738).
+The [raw receipt](results/phase-8-airflow.json) records ten attempts.
+In the initial and final arrays, values are the publication ID, SQL version
+count, minute bars, daily bars and quote summaries, in that order. The
+intentional failed day remains visible alongside the successful repair.
 
 ## 11. Failure diagnosis
 
@@ -90,6 +100,15 @@ started PostgreSQL but stopped during Airflow metadata migration. The
 scheduler initializes an asynchronous database engine alongside the regular
 one. The build now installs asyncpg 0.31.0 under the pinned constraints and
 checks both database driver imports before creating the image.
+
+An independent engine job on the second revision received HTTP 429 from
+Maven Central during dependency setup. The [jar installer](../scripts/delta_jars.sh)
+now falls back to Google's Maven Central mirror on a transport failure.
+Both real mirror files matched the original SHA-256 pins. [Regression
+tests](../tests/test_delta_jars.py) verify that corrupt bytes from either
+source stop installation. The first metadata migration also logged a
+missing Airflow log table while attempting to record its own invocation.
+Schema creation completed and subsequent task state queries succeeded.
 
 The local environment has no Docker or Airflow installation. Keep local
 Spark evidence distinct from the container exercise. A stale input
@@ -108,6 +127,9 @@ The exercise deletes its temporary databases after verification.
 
 ## 14. GitHub
 
+[Implementation ab04782](https://github.com/harshikbenz/MarketLake/commit/ab04782)
+and [driver fix 3bb198c](https://github.com/harshikbenz/MarketLake/commit/3bb198c)
+are on main. The receipt is from the latter revision's successful Compose job.
 [History](https://github.com/harshikbenz/MarketLake/commits/main/docs/phase-8.md)
 and [Actions](https://github.com/harshikbenz/MarketLake/actions) show
 revision-specific results.

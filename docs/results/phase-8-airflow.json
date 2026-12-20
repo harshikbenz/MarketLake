@@ -1,0 +1,192 @@
+{
+  "airflow": "3.2.2",
+  "scheduled": [
+    "scheduled",
+    "success",
+    null
+  ],
+  "stale": [
+    "scheduled",
+    "failed",
+    null
+  ],
+  "backfill": [
+    "backfill",
+    "success",
+    1
+  ],
+  "initial": [
+    "d906bfe04c0cf6967ba6cb46633842a8",
+    1,
+    1440,
+    1,
+    1440
+  ],
+  "final": [
+    "b040ce9f0ca99b8648499468a9551009",
+    2,
+    2880,
+    2,
+    2880
+  ],
+  "events": [
+    {
+      "attempt": 1,
+      "day": "2025-01-01",
+      "finished_ns": 1797792327443338449,
+      "result": {
+        "lag_ns": {
+          "QUOTE": 29000000000,
+          "TRADE": 59000000000
+        },
+        "token": "8a7fd1a2853cf1160e6e66ca7a1b54f056f8cf3c224e8514c1e585146172517c"
+      },
+      "started_ns": 1797792327380123268,
+      "state": "success",
+      "task": "validate"
+    },
+    {
+      "attempt": 1,
+      "day": "2025-01-01",
+      "finished_ns": 1797792377653678655,
+      "result": {
+        "token": "d906bfe04c0cf6967ba6cb46633842a8"
+      },
+      "started_ns": 1797792328822927735,
+      "state": "success",
+      "task": "publish"
+    },
+    {
+      "attempt": 1,
+      "day": "2025-01-01",
+      "finished_ns": 1797792379170598816,
+      "reason": "RuntimeError",
+      "started_ns": 1797792378985133268,
+      "state": "failed",
+      "task": "serve"
+    },
+    {
+      "attempt": 2,
+      "day": "2025-01-01",
+      "finished_ns": 1797792385023833653,
+      "result": {
+        "status": "unchanged",
+        "tables": {
+          "daily": {
+            "rows": 1,
+            "sha256": "766ba1c24072f6ea05169fa9ae287364520b13347cc2df77e11d0a060b84c016"
+          },
+          "minutes": {
+            "rows": 1440,
+            "sha256": "66cead6aed40803b80239eddd49d58854052e2977e0992375e736a9dd658f3c7"
+          },
+          "quotes": {
+            "rows": 1440,
+            "sha256": "41290ac5606bdbb9b393928bcb2ef5a8e60e49965628015887bcbc681a3f6cb4"
+          }
+        },
+        "token": "d906bfe04c0cf6967ba6cb46633842a8"
+      },
+      "started_ns": 1797792384864100731,
+      "state": "success",
+      "task": "serve"
+    },
+    {
+      "attempt": 1,
+      "day": "2025-01-01",
+      "finished_ns": 1797792385929949127,
+      "result": {
+        "publication_age_ns": 9899458495,
+        "rows": [
+          1440,
+          1,
+          1440
+        ],
+        "token": "d906bfe04c0cf6967ba6cb46633842a8"
+      },
+      "started_ns": 1797792385914489440,
+      "state": "success",
+      "task": "verify"
+    },
+    {
+      "attempt": 1,
+      "day": "2025-01-02",
+      "detail": "2025-01-02 stale QUOTE: lag_ns=629000000000 limit_ns=300000000000",
+      "finished_ns": 1797792388060571887,
+      "reason": "STALE",
+      "started_ns": 1797792387999840313,
+      "state": "failed",
+      "task": "validate"
+    },
+    {
+      "attempt": 2,
+      "day": "2025-01-02",
+      "finished_ns": 1797792395983972781,
+      "result": {
+        "lag_ns": {
+          "QUOTE": 29000000000,
+          "TRADE": 59000000000
+        },
+        "token": "57d0f2ccd680c6841782fc46be8affba04c207cd98170efe9e5d8164f2bcf540"
+      },
+      "started_ns": 1797792395927217936,
+      "state": "success",
+      "task": "validate"
+    },
+    {
+      "attempt": 1,
+      "day": "2025-01-02",
+      "finished_ns": 1797792451749535801,
+      "result": {
+        "token": "b040ce9f0ca99b8648499468a9551009"
+      },
+      "started_ns": 1797792396972979210,
+      "state": "success",
+      "task": "publish"
+    },
+    {
+      "attempt": 1,
+      "day": "2025-01-02",
+      "finished_ns": 1797792453566069544,
+      "result": {
+        "status": "published",
+        "tables": {
+          "daily": {
+            "rows": 2,
+            "sha256": "cecdfea7fd998ae190e4b32d02b9ea16ebcc6193d45f625b23eac0a1a6398a20"
+          },
+          "minutes": {
+            "rows": 2880,
+            "sha256": "7609dfed5912e5754845c5ae3448368b8c83fd21f6e04ea86a1aa52d234074cc"
+          },
+          "quotes": {
+            "rows": 2880,
+            "sha256": "5a2c4c520fc6165c28cb57cbf275760196e685c24f55ee77cb0f141c5214ce19"
+          }
+        },
+        "token": "b040ce9f0ca99b8648499468a9551009"
+      },
+      "started_ns": 1797792453300668796,
+      "state": "success",
+      "task": "serve"
+    },
+    {
+      "attempt": 1,
+      "day": "2025-01-02",
+      "finished_ns": 1797792454361576053,
+      "result": {
+        "publication_age_ns": 4416712864,
+        "rows": [
+          2880,
+          2,
+          2880
+        ],
+        "token": "b040ce9f0ca99b8648499468a9551009"
+      },
+      "started_ns": 1797792454344319301,
+      "state": "success",
+      "task": "verify"
+    }
+  ],
+  "cleaned": true
+}

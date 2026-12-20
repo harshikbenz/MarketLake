@@ -18,12 +18,18 @@ The Mac sandbox denied shared memory during initdb. Keep the temporary
 server test isolated and preserve the approved publication IDs across
 retries. See the [standalone commands](docs/testing.md) for new batches.
 
+[Phase 8](docs/phase-8.md) passed in the [Linux Compose job](https://github.com/harshikbenz/MarketLake/actions/runs/50664842645/job/156335546738).
+Both publication IDs matched a separate Mac Spark run. Docker is absent on
+the Mac. See the [Airflow receipt](docs/results/phase-8-airflow.json) for
+the stale rejection, post-commit retry, repaired interval and cleanup.
+The engine job on that revision encountered a Maven 429. The subsequent
+download change preserves both jar digests and adds a fallback mirror.
+
 ## Remaining work
 
-1. Verify the [Phase 8](docs/phase-8.md) Compose exercise in the orchestration job. The Mac lacks Docker. The two-day Spark path and freshness tests passed locally.
-2. Measure scaling, skew, worker failure and query plans. Complete the new
+1. Measure scaling, skew, worker failure and query plans. Complete the new
    end-to-end audit, presentation and CV evidence.
-3. Keep [Databricks and Snowflake](docs/cloud.md) optional and unverified.
+2. Keep [Databricks and Snowflake](docs/cloud.md) optional and unverified.
    No provider runs or payments are authorized. Keep V2 and V3 separate.
 
 ## Continuation

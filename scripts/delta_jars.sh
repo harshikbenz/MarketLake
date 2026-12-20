@@ -7,8 +7,14 @@ cd "$directory"
 download() {
     local artifact="$1" checksum="$2" jar="$1-3.3.1.jar"
     if [[ ! -f "$jar" ]]; then
-        curl --fail --show-error --silent --location --retry 4 --max-time 120 \
-            "https://repo.maven.apache.org/maven2/io/delta/$artifact/3.3.1/$jar" -o "$jar.part"
+        local relative="io/delta/$artifact/3.3.1/$jar"
+        if ! curl --fail --show-error --silent --location --retry 2 --max-time 120 \
+                "https://repo.maven.apache.org/maven2/$relative" -o "$jar.part"; then
+            echo "Primary Maven download failed. Trying the Google mirror for $jar." >&2
+            curl --fail --show-error --silent --location --retry 2 --max-time 120 \
+                "https://maven-central.storage-download.googleapis.com/maven2/$relative" -o "$jar.part"
+        fi
+        # A checksum failure must stop the build, even when the download succeeded.
         printf '%s  %s\n' "$checksum" "$jar.part" | shasum -a 256 --check >&2
         mv "$jar.part" "$jar"
     fi

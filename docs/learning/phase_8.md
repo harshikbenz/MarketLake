@@ -94,6 +94,18 @@ the serving pointer differs, compare the parent ID and manifest hash
 before retrying. Never make a missing delivery look fresh by changing the
 clock. The exercise records alerts in files and logs and sends no messages.
 
+## Read the actual result
+
+Open the [receipt](../results/phase-8-airflow.json). The first five events
+belong to day one. The third records the injected failure. In the fourth,
+find the matching publication ID and the status `unchanged`. Event six
+is the only attempt made against the stale file. The next validation
+succeeds because its input has changed. The final three stages then run.
+Compare the initial and final version counts before adding the current
+view counts. There are 2,880 + 2 + 2,880 = 5,762 current rows. That
+number excludes the retained first version. A query over the base
+history without an ID filter would count day one twice.
+
 ## Exercises and interview checks
 
 1. A quote arrives exactly 300 seconds before close. What about one
