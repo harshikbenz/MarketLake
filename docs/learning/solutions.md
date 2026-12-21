@@ -185,3 +185,14 @@
 5. The inputs are cached and synthetic. The timer covers a batch action,
    including result transfer, with no exchange network or live queue.
    Repeated trials help characterize that action on that host.
+
+## Phase 11
+
+1. Use numeric ID 9 first. OHLC is 9, 12, 9, 12. Volume is 3, notional is
+   9 + 24 = 33, and VWAP is 11. The Spark fixture deliberately reverses input order.
+2. The arithmetic mean is 15.5. The two minutes together have 53 of notional
+   and 4 units, so VWAP is 13.25. Weight each price by executed quantity.
+3. The two-day lag makes January 4 eligible. January 2 succeeded. The cursor
+   remains on January 3, so retry January 3 then January 4.
+4. Archive event time cannot tell when a researcher observed a trade. Record
+   receipt time, ingestion time and revisions as in the core V1 pipeline.

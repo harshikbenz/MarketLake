@@ -128,3 +128,13 @@ verify-v1:
 	$(PYTHON) scripts/verify_v1.py engine "$(RUN_DIR)"
 	$(MAKE) airflow-check RUN_DIR="$(RUN_DIR)/airflow"
 	$(PYTHON) scripts/verify_v1.py schedule "$(RUN_DIR)"
+
+.PHONY: spot-test spot-study spot-daily
+spot-test:
+	PYTHONPATH=src:scripts $(PYTHON) tests/spot_engine.py
+
+spot-study:
+	$(PYTHON) scripts/spot.py --study --fetch
+
+spot-daily:
+	$(PYTHON) scripts/spot_daily.py --symbols BTCUSDT ETHUSDT SOLUSDT

@@ -51,7 +51,7 @@ jobs:
       - name: Compare publication IDs, financial values, retries and cleanup
         run: PYTHONPATH=src python scripts/verify_v1.py engine work/ci
       - run: make runtime integration
-      - run: make gold-test
+      - run: make gold-test spot-test
       - run: make bridge-test
       - run: make research-test
   orchestration:
@@ -98,3 +98,29 @@ jobs:
               result = json.loads((base / name / "verified.json").read_bytes())
               print("SCALE_RECEIPT", name, json.dumps(result, separators=(",", ":")))
           PY
+  spot:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[spot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: python -m pip install -r requirements.lock && python -m pip check
+      - name: Verify pinned Delta JVM dependencies
+        run: |
+          jars="$(bash scripts/delta_jars.sh)"
+          echo "MARKETLAKE_DELTA_JARS=$jars" >> "$GITHUB_ENV"
+      - name: Rebuild pinned Binance days and verify PostgreSQL analytics and replay
+        run: |
+          pg_init="$(find /usr/lib/postgresql -path '*/bin/initdb' | sort -V | tail -1)"
+          test -x "$pg_init"
+          export PG_BINDIR="$(dirname "$pg_init")"
+          bash scripts/spot_check.sh work/ci-spot
