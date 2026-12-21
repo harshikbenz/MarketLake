@@ -1,4 +1,4 @@
-# V1.0 requirements and contracts
+# V1 requirements and contracts
 
 A file may repeat a trade, correct it or withdraw it. Summing every row overstates
 volume. Replacing the past destroys the evidence behind older research. Our consumer
@@ -39,6 +39,16 @@ spot trades are an additional V1 verification exercise. Archive timestamps alone
 cannot establish a live collector's knowledge. Fractional quantities need explicit
 instrument lot scaling before conversion to integer lots. Validate prices and notional
 in common units before comparing exchange candles. Keep redistribution rights in mind.
+
+## V1.1 historical spot extension
+
+[Phase 11](phase-11.md) targets five to ten million unique historical trades.
+Keep immutable public archives and day-level Delta and Parquet outputs in a
+separate namespace. Require ordered numeric trade IDs for ties, independent
+minute reconciliation, configurable inclusive UTC dates, replay-safe SQL
+serving and resumable daily downloads. Preserve the original limits on core
+JSONL manifests. Historical spot records have no observed receipt time, so
+keep them out of the revision-aware point-in-time claims below.
 
 ## Three clocks and two keys
 

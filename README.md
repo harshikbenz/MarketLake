@@ -1,6 +1,6 @@
 # MarketLake
 
-**A financial market data lakehouse for reproducible research** · V1.0.0
+**A financial market data lakehouse for reproducible research** · V1.1.0
 
 A trade changes after a researcher has calculated a price. Can they recover
 both yesterday's answer and today's correction? MarketLake keeps the original
@@ -8,6 +8,18 @@ deliveries, resolves each revision and lets readers pin a complete result.
 A failed export leaves the last approved version available.
 
 [Five-minute walkthrough](docs/interview/portfolio.md#five-minute-technical-walkthrough) · [Setup](docs/testing.md) · [Architecture](docs/architecture.md) · [Lessons](docs/learning/README.md) · [Release audit](docs/phase-10.md)
+
+## Rebuild real market data
+
+**7,552,229 Binance spot trades** across BTC/USDT, ETH/USDT and SOL/USDT
+yielded 7,200 one-minute bars. Every bar matched the exchange on all four
+prices, base volume and trade count. Two Spark workers ran on one host.
+
+After [environment setup](docs/testing.md#integration-environment), run
+`make spot-study`. It downloads the pinned files once and keeps the ZIPs,
+Delta trades and Parquet minutes under `work/spot`. An unchanged rerun
+verifies the files without launching Spark. [Dates, SQL and scheduling](docs/phase-11.md)
+· [Raw results](docs/results/phase-11-real.json) · [Lesson](docs/learning/phase_11.md)
 
 ## See a price change
 
@@ -59,6 +71,8 @@ database has a separate transaction and reader pointer.
 
 | Experiment | Observation | Evidence |
 |---|---|---|
+| Real spot archives | Five symbol-days, 7,552,229 executions and 7,200 matched minutes verified in PostgreSQL. | [Real data study](docs/phase-11.md) |
+| Daily catch-up | Adding 3,988,430 trades took 50.45 s against 85.01 s for the full five partitions. A two-run build from empty took 101.00 s. One cached Linux trial. | [Timings and scope](docs/phase-11.md#cached-full-build-and-daily-update-on-one-linux-runner) |
 | Scale and replay | **1,000,000 synthetic events** across ten distinct daily snapshots. All ten publication IDs matched on macOS and Linux. | [Raw trials and controls](docs/phase-9.md) |
 | Worker loss | Spark retried an interrupted partition on the surviving executor. All eight partition results matched a second execution. | [Linux task evidence](docs/results/phase-9-linux-loss.json) |
 | Incremental correction | Median publication time was **11.45 s** for a one-day repair versus **14.78 s** for a full two-day rebuild. Three trials each, identical final results. | [Local timings](docs/results/phase-10-measurements.json) |
@@ -93,8 +107,8 @@ whose commit message contains `[scale]`.
 
 ## Scope and reading guide
 
-V1 needs no paid service, hosted account or trading credentials. Each
-manifest is bounded at 100,000 events. The million-event study combines
+V1 needs no paid service, hosted account or trading credentials. Each core
+JSONL manifest is bounded at 100,000 events. The million-event study combines
 ten independent histories. It does not demonstrate one atomic million-row
 write or protection against a host outage. Public archives validate
 historical bars. They cannot reconstruct when a live collector saw a trade.
@@ -105,6 +119,7 @@ historical bars. They cannot reconstruct when a live collector saw a trade.
 | 3–5 | Optional adapters, query design, public validation and recovery | [Cloud boundaries](docs/cloud.md), [research SQL](docs/research.md), [initial audit](docs/release.md) |
 | 6–8 | Standalone workers, PostgreSQL and scheduled delivery | [Spark](docs/phase-6.md), [SQL](docs/phase-7.md), [Airflow](docs/phase-8.md) |
 | 9–10 | Benchmarks, worker recovery and release verification | [Performance study](docs/phase-9.md), [V1 audit](docs/phase-10.md) |
+| 11 | Binance archives, persistent Delta, scheduled catch-up and daily SQL | [V1.1 walkthrough](docs/phase-11.md) |
 
 The optional Databricks and Snowflake adapters have local tests. Hosted
 execution remains unverified. V2 research APIs and V3 streaming are

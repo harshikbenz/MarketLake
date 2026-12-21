@@ -69,6 +69,21 @@ repeated scan can become quadratic. The [measured replay](../results/phase-11-re
 still reads bytes for hashing even when it schedules zero Spark tasks.
 Two worker processes share the CPU and disk of one machine.
 
+## Read the daily benchmark
+
+[The comparison](../../tests/spot_increment.py) gives two empty directories
+identical cached ZIPs. One branch processes five symbol-days in a single run.
+The other advances a simulated UTC clock and saves three first-day partitions.
+It then adds two second-day partitions. A second call for the same date must
+return an empty plan. Finally it verifies all five outputs using the same
+publication IDs, trade counts and ordered row hashes as the full build.
+
+The cost of a daily update matters to an operator who already has the first
+day. To compare the cost of building everything from scratch, add the first
+day's runtime to the update. Starting Spark twice can make that sum higher.
+The two-day publication lag is a local scheduling choice. It cannot guarantee
+that an upstream archive is available.
+
 ## Exercises and interview practice
 
 1. IDs 10 and 9 share a timestamp and arrive in that order. Their prices and

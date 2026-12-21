@@ -26,6 +26,7 @@ performance measurement.
 Choose two or three that you can reproduce and explain. Describe this as a
 project. The worker processes shared one machine in each run.
 
+- Processed 7.55 million Binance spot trades with PySpark and Delta Lake on two local workers, matched 7,200 one-minute bars against exchange OHLCV and trade counts, and verified idempotent PostgreSQL loads.
 - Built a PySpark and Delta Lake pipeline for one million synthetic trade and quote events across ten daily snapshots, reproducing all ten publication IDs on macOS and Linux.
 - Published 57,620 curated rows from a 100,000-event fixture to PostgreSQL and verified reader consistency through transaction rollback and lost commit acknowledgements.
 - Orchestrated daily batches with Airflow and Docker Compose, rejecting stale quotes and restoring the failed interval through backfill. Separately verified Spark task recovery after worker loss.
@@ -33,6 +34,7 @@ project. The worker processes shared one machine in each run.
 
 | Claim | Evidence to open | Boundary to explain |
 |---|---|---|
+| Real spot trades | [Archive study](../phase-11.md) | Five symbol-days, one host, historical archives. Reruns add no new executions. |
 | Million events | [Two-host comparison](../../tests/test_scale.py), [daily runs](../phase-9.md) | Ten independent daily approvals. A combined query checks 43,200 grouped results. |
 | Serving | [Transaction tests](../../tests/postgres_engine.py), [SQL plan](../results/phase-9-index.json) | Different fixture from the scale study. The warm ten-row lookup is a server measurement. |
 | Scheduling and recovery | [Airflow run](../phase-8.md), [worker drill](../../scripts/worker_loss.py) | Separate exercises. No claim about a host outage or arbitrary side effects. |

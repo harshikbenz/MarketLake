@@ -37,6 +37,7 @@ for name in (
     "recovery-demo",
     "phase-5",
     "phase-10",
+    "phase-11",
 ):
     if not (root / f"docs/{name}.md").is_file():
         raise SystemExit(f"missing release resource {name}")

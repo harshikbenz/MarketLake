@@ -17,6 +17,7 @@ The [gate table](docs/acceptance.md) links each requirement to its evidence.
 | 8 | Airflow orchestration, containers, health and alerts | Schedule, backfill and repeat an isolated run from a clean setup |
 | 9 | Benchmark 1–5 million events if feasible, worker loss, skew and layout | Measure resource limits, speedup and recovery without extrapolation |
 | 10 | Fresh zero-cost reproduction, audit and interview material | Trace every CV claim to a verified result |
+| 11 · V1.1 | [Historical Binance batch ingestion](docs/phase-11.md), daily catch-up and PostgreSQL analytics | Rebuild a minute and recover a stalled date without duplicate trades |
 
 The revised V1 uses only no-cost local components. Databricks and Snowflake
 are optional learning integrations. Phase 3 scripts can be reviewed without credentials. Live checks remain open until

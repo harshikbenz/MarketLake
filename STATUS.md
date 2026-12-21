@@ -1,12 +1,17 @@
 # Engineering handoff
 
-**MarketLake V1.0.0** · The zero-cost batch platform is complete.
+**MarketLake V1.1.0** · Historical Binance spot data on the zero-cost batch platform.
+The [Phase 11 report](docs/phase-11.md) covers the new archive pipeline.
 Use [the final audit](docs/phase-10.md), [acceptance ledger](docs/acceptance.md)
 and [Actions](https://github.com/harshikbenz/MarketLake/actions) to check a
 particular revision. Start learning with [the phase index](docs/learning/README.md).
 
 ## What was verified
 
+- The [real study](docs/results/phase-11-real.json) covers 7,552,229 trades
+  across five symbol-days and 7,200 matching bars. [Linux SQL replay](docs/results/phase-11-linux.json)
+  verified the same values. The V1.1 scheduler is opt-in. Keep its persistent directory
+  and checkpoints between runs.
 - A fresh macOS checkout reran ingestion, Gold, historical reads, the
   correction benchmark, recovery, research queries and cached public
   replay. [Local receipt](docs/results/phase-10-local.json)
@@ -21,7 +26,7 @@ particular revision. Start learning with [the phase index](docs/learning/README.
 
 ## Maintenance
 
-Keep the 100,000-row manifest limit, one writer per lake, immutable
+Keep the 100,000-row JSONL manifest limit, one writer per lake, immutable
 approvals and the composite SQL key. Compare the same financial history
 before evaluating timings. Retain all prior release receipts. When
 transforms change, rebuild in a fresh namespace and explain any identity
