@@ -69,7 +69,9 @@ public-fetch:
 public-check:
 	$(PYTHON) scripts/public_check.py
 
-RUN_DIR ?= work/reproduction-$(shell date +%Y%m%d-%H%M%S)
+ifndef RUN_DIR
+RUN_DIR := work/reproduction-$(shell date +%Y%m%d-%H%M%S)
+endif
 reproduce:
 	$(PYTHON) scripts/reproduce.py "$(RUN_DIR)"
 
@@ -103,3 +105,15 @@ pg-check:
 .PHONY: airflow-check
 airflow-check:
 	$(PYTHON) scripts/compose_check.py "$(RUN_DIR)"
+
+.PHONY: worker-loss scale-check
+worker-loss:
+	$(PYTHON) scripts/worker_loss.py "$(RUN_DIR)"
+
+scale-check:
+	$(PYTHON) scripts/scale_publish.py "$(RUN_DIR)/days"
+	$(PYTHON) scripts/scale_query.py "$(RUN_DIR)/query1" "$(RUN_DIR)/days" --workers 1
+	$(PYTHON) scripts/scale_query.py "$(RUN_DIR)/query2" "$(RUN_DIR)/days" --workers 2
+	$(PYTHON) scripts/scale_query.py "$(RUN_DIR)/repeat2" "$(RUN_DIR)/days" --workers 2
+	$(PYTHON) scripts/scale_query.py "$(RUN_DIR)/repeat1" "$(RUN_DIR)/days" --workers 1
+	$(PYTHON) scripts/scale_report.py "$(RUN_DIR)"

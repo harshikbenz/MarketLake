@@ -40,3 +40,17 @@ excludes index construction, network round trips and client decoding.
 If the scan takes 2 ms and the indexed plan takes 0.05 ms, what is the
 speedup? Would you expect the entire pipeline to improve by that factor?
 Check the [answers](solutions.md) after working it out.
+
+## Spark lab
+
+Use the [engine setup](../testing.md), export the pinned Delta jars and
+run `make scale-check RUN_DIR=work/scale`. Each day has a separate approval.
+Read [the publisher](../../scripts/scale_publish.py) first. Find the
+publication timer and compare it to the timer that includes generation,
+replay and checking. Explain why the second throughput is smaller.
+
+Next run `make worker-loss RUN_DIR=work/loss`. Observe a failed attempt
+and a successful retry of the same partition. Verify the replay totals
+before interpreting the time. These exercises require a shared local
+filesystem. [The drill](../../scripts/worker_loss.py) uses only disposable
+workers launched by this application.

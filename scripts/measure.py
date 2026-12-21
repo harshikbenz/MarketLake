@@ -42,7 +42,7 @@ def stages(root, pid):
     }
 
 
-def metrics(logs):
+def metrics(logs, *, by_executor=False):
     # Spark task metrics are physical I/O counters, including repeated work.
     totals = defaultdict(lambda: defaultdict(int))
     groups = {}
@@ -60,7 +60,20 @@ def metrics(logs):
                 elif event["Event"] == "SparkListenerTaskEnd":
                     m = event.get("Task Metrics", {})
                     g = totals[groups.get(event["Stage ID"], "other")]
+                    if by_executor:
+                        if event["Task End Reason"]["Reason"] != "Success":
+                            raise ValueError("unexpected task failure in timing run")
+                        executor = event["Task Info"]["Executor ID"]
+                        counts = g.setdefault("executors", defaultdict(int))
+                        counts[executor] += 1
                     g["tasks"] += 1
+                    g["executor_cpu_ns"] += m.get("Executor CPU Time", 0)
+                    g["executor_run_ms"] += m.get("Executor Run Time", 0)
+                    g["peak_task_execution_bytes"] = max(
+                        g["peak_task_execution_bytes"], m.get("Peak Execution Memory", 0)
+                    )
+                    g["disk_spill_bytes"] += m.get("Disk Bytes Spilled", 0)
+                    g["memory_spill_bytes"] += m.get("Memory Bytes Spilled", 0)
                     g["input_bytes"] += m.get("Input Metrics", {}).get("Bytes Read", 0)
                     g["shuffle_write_bytes"] += m.get("Shuffle Write Metrics", {}).get(
                         "Shuffle Bytes Written", 0

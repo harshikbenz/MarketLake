@@ -1,0 +1,266 @@
+{
+  "postgres": 180007,
+  "publication": "96cd81bcaf7a606b21ee52af245228f4",
+  "interval": [
+    28928160,
+    28928170
+  ],
+  "rows": 28800,
+  "matched": 10,
+  "trials": [
+    {
+      "path": "heap",
+      "execution_ms": 1.449,
+      "planning_ms": 0.03,
+      "operators": [
+        "Sort",
+        "Seq Scan"
+      ],
+      "local_hits": 576,
+      "local_reads": 0
+    },
+    {
+      "path": "btree",
+      "execution_ms": 0.013,
+      "planning_ms": 0.049,
+      "operators": [
+        "Index Scan"
+      ],
+      "local_hits": 4,
+      "local_reads": 0
+    },
+    {
+      "path": "btree",
+      "execution_ms": 0.01,
+      "planning_ms": 0.024,
+      "operators": [
+        "Index Scan"
+      ],
+      "local_hits": 4,
+      "local_reads": 0
+    },
+    {
+      "path": "heap",
+      "execution_ms": 1.431,
+      "planning_ms": 0.029,
+      "operators": [
+        "Sort",
+        "Seq Scan"
+      ],
+      "local_hits": 576,
+      "local_reads": 0
+    },
+    {
+      "path": "heap",
+      "execution_ms": 1.446,
+      "planning_ms": 0.028,
+      "operators": [
+        "Sort",
+        "Seq Scan"
+      ],
+      "local_hits": 576,
+      "local_reads": 0
+    },
+    {
+      "path": "btree",
+      "execution_ms": 0.011,
+      "planning_ms": 0.027,
+      "operators": [
+        "Index Scan"
+      ],
+      "local_hits": 4,
+      "local_reads": 0
+    },
+    {
+      "path": "btree",
+      "execution_ms": 0.009,
+      "planning_ms": 0.02,
+      "operators": [
+        "Index Scan"
+      ],
+      "local_hits": 4,
+      "local_reads": 0
+    },
+    {
+      "path": "heap",
+      "execution_ms": 1.455,
+      "planning_ms": 0.027,
+      "operators": [
+        "Sort",
+        "Seq Scan"
+      ],
+      "local_hits": 576,
+      "local_reads": 0
+    },
+    {
+      "path": "heap",
+      "execution_ms": 1.44,
+      "planning_ms": 0.043,
+      "operators": [
+        "Sort",
+        "Seq Scan"
+      ],
+      "local_hits": 576,
+      "local_reads": 0
+    },
+    {
+      "path": "btree",
+      "execution_ms": 0.011,
+      "planning_ms": 0.028,
+      "operators": [
+        "Index Scan"
+      ],
+      "local_hits": 4,
+      "local_reads": 0
+    },
+    {
+      "path": "btree",
+      "execution_ms": 0.01,
+      "planning_ms": 0.026,
+      "operators": [
+        "Index Scan"
+      ],
+      "local_hits": 4,
+      "local_reads": 0
+    },
+    {
+      "path": "heap",
+      "execution_ms": 1.426,
+      "planning_ms": 0.028,
+      "operators": [
+        "Sort",
+        "Seq Scan"
+      ],
+      "local_hits": 576,
+      "local_reads": 0
+    }
+  ],
+  "first_plans": {
+    "heap": {
+      "Plan": {
+        "Node Type": "Sort",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1224.17,
+        "Total Cost": 1224.19,
+        "Plan Rows": 10,
+        "Plan Width": 16,
+        "Actual Startup Time": 1.429,
+        "Actual Total Time": 1.43,
+        "Actual Rows": 10,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Sort Key": [
+          "minute_bucket"
+        ],
+        "Sort Method": "quicksort",
+        "Sort Space Used": 25,
+        "Sort Space Type": "Memory",
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 576,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Seq Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Relation Name": "probe",
+            "Alias": "probe",
+            "Startup Cost": 0,
+            "Total Cost": 1224,
+            "Plan Rows": 10,
+            "Plan Width": 16,
+            "Actual Startup Time": 0.004,
+            "Actual Total Time": 1.426,
+            "Actual Rows": 10,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Filter": "((minute_bucket >= 28928160) AND (minute_bucket < 28928170) AND (publication_id = '96cd81bcaf7a606b21ee52af245228f4'::text) AND (venue = 'SIM'::text) AND (instrument_id = 'I1'::text))",
+            "Rows Removed by Filter": 28790,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 576,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.03,
+      "Triggers": [],
+      "Execution Time": 1.449
+    },
+    "btree": {
+      "Plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Scan Direction": "Forward",
+        "Index Name": "probe_range",
+        "Relation Name": "probe",
+        "Alias": "probe",
+        "Startup Cost": 0.41,
+        "Total Cost": 24.44,
+        "Plan Rows": 10,
+        "Plan Width": 16,
+        "Actual Startup Time": 0.007,
+        "Actual Total Time": 0.008,
+        "Actual Rows": 10,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Index Cond": "((publication_id = '96cd81bcaf7a606b21ee52af245228f4'::text) AND (venue = 'SIM'::text) AND (instrument_id = 'I1'::text) AND (minute_bucket >= 28928160) AND (minute_bucket < 28928170))",
+        "Rows Removed by Index Recheck": 0,
+        "Index Searches": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 4,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.049,
+      "Triggers": [],
+      "Execution Time": 0.013
+    }
+  }
+}

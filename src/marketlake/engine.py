@@ -4,7 +4,7 @@ import os
 import re
 import signal
 import sys
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from types import FrameType
@@ -76,7 +76,12 @@ def _session(master: str, workers: int) -> SparkSession:
 
 
 @contextmanager
-def managed_standalone(directory: Path, workers: int) -> Iterator[SparkSession]:
+def managed_standalone(
+    directory: Path,
+    workers: int,
+    *,
+    drill: Callable[[Callable[[], None]], None] | None = None,
+) -> Iterator[SparkSession]:
     """Own the service lifetime and environment for one command-line application."""
     if not os.environ.get("MARKETLAKE_DELTA_JARS"):
         raise ValueError("set MARKETLAKE_DELTA_JARS before starting Spark")
@@ -98,7 +103,7 @@ def managed_standalone(directory: Path, workers: int) -> Iterator[SparkSession]:
     os.environ.update(settings)
     try:
         home = Path(pyspark.__file__).parent.resolve()
-        with cluster(home, base / "services", workers) as master:
+        with cluster(home, base / "services", workers, drill=drill) as master:
             spark = standalone_session(master, workers)
             try:
                 if spark.sparkContext.master != master:

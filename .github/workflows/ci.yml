@@ -38,6 +38,8 @@ jobs:
         run: make smoke-test RUN_DIR=work/ci-check
       - name: Verify two standalone Spark executors and publication parity
         run: make cluster-check RUN_DIR=work/ci-standalone
+      - name: Lose a worker during a live Spark task and verify partition recovery
+        run: make worker-loss RUN_DIR=work/ci-loss
       - name: Demonstrate correction, interrupted publication and recovery
         run: make recovery-demo RUN_DIR=work/ci-recovery
       - name: Reconcile Spark outputs in disposable PostgreSQL and exercise transaction recovery
@@ -60,3 +62,35 @@ jobs:
           python-version: "3.11"
       - name: Check scheduled Airflow runs, PostgreSQL retry, stale data and backfill
         run: make airflow-check RUN_DIR=work/ci-airflow
+  scale:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[scale]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: python -m pip install -r requirements.lock && python -m pip check
+      - name: Verify pinned Delta JVM dependencies
+        run: |
+          jars="$(bash scripts/delta_jars.sh)"
+          echo "MARKETLAKE_DELTA_JARS=$jars" >> "$GITHUB_ENV"
+      - name: Reconcile ten 100k publications and benchmark one and two workers
+        run: make scale-check RUN_DIR=work/ci-scale
+      - name: Preserve raw benchmark receipts in the job log
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          base = Path("work/ci-scale")
+          for name in ("days", "query1", "query2", "repeat2", "repeat1"):
+              result = json.loads((base / name / "verified.json").read_bytes())
+              print("SCALE_RECEIPT", name, json.dumps(result, separators=(",", ":")))
+          PY
