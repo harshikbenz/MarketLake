@@ -1,167 +1,113 @@
-# MarketLake — Distributed Financial Market Data Lakehouse
+# MarketLake
 
-Can a researcher reproduce the price they saw before a trade was corrected?
-MarketLake preserves event revisions and defines how to rebuild a market snapshot at a chosen cutoff.
-Start with the [guided lesson](docs/learning/README.md) or the [acceptance checklist](docs/acceptance.md).
+**A financial market data lakehouse for reproducible research** · V1.0.0
 
-## Status
+A trade changes after a researcher has calculated a price. Can they recover
+both yesterday's answer and today's correction? MarketLake keeps the original
+deliveries, resolves each revision and lets readers pin a complete result.
+A failed export leaves the last approved version available.
 
-| Phase | Scope | Gates | State |
-|---|---|---|---|
-| 0 | Contracts, exact reference example, environment, CI | P0-C, P0-R, EDU | **Done** |
-| 1 | Seeded input, ingestion, Bronze and Silver | LH-A1, P1-R, EDU | **Done** |
-| 2 | Gold, time travel, backfill and local recovery | LH-A2–A6 local, EDU | **Done** |
-| 3 | Databricks jobs, Snowflake publication and recovery | P3-O, LH-A6 cloud, LH-A7 | **Offline verified, live optional** |
-| 4 | Reproduction, public archive checks and performance | LH-A8, REAL | **Done locally** |
-| 5 | Recovery demo, portfolio and release review | LH-A9, EDU | **Local audit verified** |
-| 6 | Spark standalone on one host | P6, EDU | **Verified locally and in CI** |
-| 7 | PostgreSQL publication, financial features and SQL | P7 | **Verified in Linux CI** |
-| 8 | Airflow orchestration and containers | P8, EDU | **Verified in Linux CI** |
-| 9 | Scale, performance and worker recovery | P9, EDU | Verified on one host and in Linux CI |
-| 10 | Reproducible release and portfolio | P10 | Pending |
+[Five-minute walkthrough](docs/interview/portfolio.md#five-minute-technical-walkthrough) · [Setup](docs/testing.md) · [Architecture](docs/architecture.md) · [Lessons](docs/learning/README.md) · [Release audit](docs/phase-10.md)
 
-## Phase 9 · One million events and worker recovery
+## See a price change
 
-[Results and limits](docs/phase-9.md) · [Lesson](docs/learning/phase_9.md)
-
-MarketLake published **one million synthetic events** across ten independent
-daily snapshots. A single Spark query read all ten versions. Two workers
-reduced the median time for the minute-keyed query from 644 to 534 ms
-on one Mac and from 776 to 723 ms on the Linux runner. Both produced
-the same 43,200 grouped results. Better partition balance alone did
-not improve latency.
-A separate worker-loss drill checked the retry and full replay. In
-PostgreSQL a ten-row lookup touched four local buffers with a B-tree
-versus 576 for a scan of the temporary copy. See the
-[plans and trials](docs/results/phase-9-index.json).
-
-## Phase 8 · Scheduled delivery and recovery
-
-[Run the Airflow exercise](docs/phase-8.md) · [Lesson](docs/learning/phase_8.md) · [DAG](jobs/airflow/marketlake_daily.py)
-
-With a local Docker Compose installation, run `make airflow-check` to
-schedule two synthetic market days, exercise a lost commit response,
-reject stale quotes, deliver the correction and backfill the second day.
-The command uses a disposable database and no paid services.
-The [verification record](docs/results/phase-8-airflow.json) shows two
-approved versions, 2,880 minute bars, two daily bars and 2,880 quote
-summaries. A deliberately stale delivery failed before publication.
-
-## Phase 7 · PostgreSQL and research SQL
-
-[Run the database check](docs/phase-7.md) · [Lesson](docs/learning/phase_7.md) · [SQL](sql/postgres/schema.sql)
-
-The new publisher bulk loads approved snapshots into PostgreSQL and checks
-each typed value before switching the current views. The financial view
-keeps historical versions separate and breaks rolling windows at missing
-minutes. Use `make pg-check` after generating the two input publications.
-The [Linux integration job](https://github.com/harshikbenz/MarketLake/actions/runs/50644185950/job/156270943782)
-verified 57,620 warehouse rows, three historical versions and 2,880
-feature rows using a temporary PostgreSQL database.
-
-## Phase 6 · One host, separate Spark workers
-
-V1 now targets a **₹0 local deployment**. Databricks and Snowflake are
-optional integrations. The revised [roadmap](ROADMAP.md) keeps the original
-financial and recovery checks and adds independent PostgreSQL verification.
-
-With the [engine prerequisites](docs/testing.md) and pinned Delta jars, run
-`make cluster-check` from a fresh shell in the activated environment.
-The check starts one master and two workers on loopback, runs the 100,000-event
-publication, verifies each executor did work and stops the services.
-Use the [standalone CLI](docs/testing.md) for your own manifests and backfills.
-The [lesson](docs/learning/phase_6.md) explains the process boundaries.
-The [report](docs/phase-6.md) includes the measured results and limitations.
-
-## Phase 5 · Local release
-
-[Release audit](docs/release.md) · [Ten-minute demo](docs/recovery-demo.md) · [Recovery lesson](docs/learning/phase_5.md) · [Portfolio and CV](docs/interview/portfolio.md)
-
-With [Java, Python and cached Delta jars](docs/testing.md), run
-`make recovery-demo`. The demo corrects a trade, interrupts the export
-of a withdrawal, and recovers without exposing the partial publication.
-It then reads the original version, rolls back and restores the latest
-snapshot. [See the recorded prices](docs/results/phase-5-recovery.json).
-
-The local release covers real Spark and Delta processing, offline
-reproduction, verified research SQL and a separate public archive replay.
-**Live Databricks and Snowflake verification is pending.** The [cloud
-runbook](docs/cloud.md) lists the evidence needed for those optional integrations.
-
-[Phase 0 verification](https://github.com/harshikbenz/MarketLake/actions/runs/49146512072)
-passed on Python 3.11 and 3.12. The Java 17 integration job confirmed all three
-volume and notional pairs using Spark 3.5.5, Delta 3.3.1, PyArrow 19.0.1 and DuckDB 1.3.2.
-See the [development guide](AGENTS.md) for future phases.
-
-## Phase 4 · Research and evidence
-
-[Lesson](docs/learning/phase_4.md) · [Runbook](docs/research.md) · [Measurements](docs/performance.md) · [Report](docs/phase-4.md)
-
-Use `make research-test` for all five SQL examples. With cached JVM
-dependencies, `make reproduce` reruns the local checks and measurements in
-a fresh directory. Use `make public-fetch` for the separate public replay.
-
-- 100,000 synthetic events reached local approval in 27.26 seconds in the first run.
-- A corrected publication took 10.64 seconds incrementally versus 16.23 seconds
-  for a full rebuild, measured as medians over three trials per method.
-- [64,062 Binance ETHBTC trades](docs/results/phase-4-public.json) yielded 2,851
-  exact active one-minute bars. The other 29 minutes had no trades.
-
-These are bounded local observations. Cloud performance remains unmeasured.
-
-## Phase 3 · Verify a warehouse candidate
-
-[Guided lesson](docs/learning/phase_3.md) · [Runbook](docs/cloud.md) · [Phase report](docs/phase-3.md)
-
-Use `make cloud-plan` to inspect the proposed schemas without credentials.
-With the engine installed, `make bridge-test` runs the Databricks job body
-on local Spark. PyArrow and DuckDB [agreed on all 57,620 rows](docs/results/phase-3-bridge.json)
-of the synthetic export. Snowflake retries have been simulated. The live
-workspace, warehouse and recovery checks still need separate evidence.
-
-## Phase 2 · Query a pinned snapshot
-
-[Guided lesson](docs/learning/phase_2.md) · [Reproduction and recovery](docs/gold.md) · [Phase report](docs/phase-2.md)
-
-With the [engine installed](docs/testing.md), run `make generate publish snapshot health`.
-Three local Parquet exports preserve minute bars, daily bars and quote summaries.
-A separate Python calculation [matched 57,620 rows](docs/results/phase-2-gold.json)
-from 100,000 synthetic events. Run `make gold-test` for corrections, backfills and
-interrupted publication. See Phase 4 for measured local timings.
-
-## Phase 1 · Reproducible ingestion
-
-[Read the guided lesson](docs/learning/phase_1.md) · [Verification report](docs/phase-1.md)
-
-Run `make generate inspect` to build and inspect a seeded 100,000-record file.
-After [setting up Spark](docs/testing.md), run `make ingest` to persist Bronze,
-quarantine, Silver and batch quality. Run `make integration` for the small Delta
-tests or `make audit-replay` for the isolated full-size fixture. Three submissions
-[left all four tables unchanged](docs/results/phase-1-replay.json) after the first.
-Phase 4 separately checks public spot archives. Cloud publication is pending.
-
-## Five-minute demo
-
-From the repository root with Python 3.11 or 3.12 and Make, run these commands.
-No packages, credentials or downloads are required for the reference exercise.
+With Make and Python 3.11 or 3.12, run these commands at the repository root.
+The reference exercise needs only the standard library.
 
 ```sh
 make demo
 make test
 ```
 
-Read [the four events](fixtures/events.jsonl) in order. Predict how revising T1 and
-retracting T2 will change volume. The demo reconstructs the minute at three receipt
-cutoffs and compares it to [hand calculations](fixtures/expected.json). Expect VWAPs
-of 100.66666667, 101.33333333 and 102.00000000. Then run the shuffle test and
-explain why arrival order cannot decide the winning price.
+Read [four input lines](fixtures/events.jsonl). At each cutoff, resolve the
+latest visible revision of each trade before summing price × quantity.
 
-The Python example covers one trade minute in memory. The separate [runtime check](docs/testing.md)
-exercises Spark, Delta, Parquet and DuckDB on that fixture. Phase 1 adds the verified local file path described above.
+| What the collector has seen | Lots | Notional | Minute VWAP |
+|---|---:|---:|---:|
+| 10 lots at 100 and 20 at 101 | 30 | 3,020 | 100.66666667 |
+| First trade corrected to 102 | 30 | 3,040 | 101.33333333 |
+| Second trade withdrawn | 10 | 1,020 | 102.00000000 |
 
-## Explore
+The [recovery demo](docs/recovery-demo.md) interrupts the last export.
+Watch the price stay at 101.33333333 until the retry succeeds, then query the
+original version. [Expected values](fixtures/expected.json) · [Observed history](docs/results/phase-5-recovery.json)
 
-- [Requirements and data contracts](docs/specification.md) · [architecture and design](docs/architecture.md)
-- [Roadmap](ROADMAP.md) · [handoff and limitations](STATUS.md) · [verification](docs/testing.md)
-- [Learning path and code map](docs/learning/README.md) · [interview practice](docs/interview/README.md)
-- [Phase 0 report](docs/phase-0.md) · [GitHub Actions](https://github.com/harshikbenz/MarketLake/actions)
+## How the data moves
+
+```mermaid
+flowchart TD
+    A["Daily JSONL and manifest"] --> B["Validate source and freshness"]
+    B --> C["Bronze · original records"]
+    C --> D["Quarantine and quality counts"]
+    C --> E["Silver · revision history"]
+    E --> F["Resolve at cutoff"]
+    I["Instrument history"] --> F
+    F --> G["Gold · trade bars and spreads"]
+    G --> P["Approved Parquet snapshot"]
+    P --> Q["DuckDB research queries"]
+    P --> R["PostgreSQL transaction"]
+    R --> S["Versioned SQL features"]
+```
+
+PySpark processes Delta tables. Standalone mode runs a master and one or
+two worker processes on **one machine**. The Airflow exercise schedules
+UTC days in Docker Compose. Its tasks pass immutable IDs and check the
+PostgreSQL reader after publication. A single writer owns the lake. The
+database has a separate transaction and reader pointer.
+
+## Verified results
+
+| Experiment | Observation | Evidence |
+|---|---|---|
+| Scale and replay | **1,000,000 synthetic events** across ten distinct daily snapshots. All ten publication IDs matched on macOS and Linux. | [Raw trials and controls](docs/phase-9.md) |
+| Worker loss | Spark retried an interrupted partition on the surviving executor. All eight partition results matched a second execution. | [Linux task evidence](docs/results/phase-9-linux-loss.json) |
+| Incremental correction | Median publication time was **11.45 s** for a one-day repair versus **14.78 s** for a full two-day rebuild. Three trials each, identical final results. | [Local timings](docs/results/phase-10-measurements.json) |
+| Public market data | **64,062 ETHBTC trades** on two UTC dates yielded 2,851 exact active one-minute bars and 29 inactive minutes. | [Binance comparison](docs/results/phase-4-public.json) |
+| SQL serving | A separate 100,000-event fixture produced 57,620 reconciled SQL rows. One instrument supplied 2,880 feature checks. | [PostgreSQL tests](tests/postgres_engine.py) |
+| Orchestration | A post-commit retry preserved one approval. Stale quotes stopped the next day until a corrected delivery and backfill. | [Airflow exercise](docs/phase-8.md) |
+
+Adding the minute to the partition key improved balance but increased
+median query latency on both hosts at a fixed worker count. The [study](docs/phase-9.md) records both results. Repeated
+queries and replays are excluded from unique event counts.
+
+## Run the platform
+
+Follow [the installation guide](docs/testing.md) for the locked Python
+environment, Java 17 and pinned Delta jars. Choose a fresh run directory
+for each command. The complete local exercise also needs PostgreSQL server
+binaries and Docker Compose.
+
+```sh
+export MARKETLAKE_DELTA_JARS="$(bash scripts/delta_jars.sh)"
+make check research-test
+make recovery-demo RUN_DIR=work/demo-01
+make verify-v1 RUN_DIR=work/verification-01
+```
+
+For specific investigations, run [the scale experiment](docs/phase-9.md#7-run),
+[rebuild from cached public archives](docs/release.md#how-to-verify-locally)
+or [publish your own manifest](docs/testing.md#use-standalone-workers-on-your-own-manifests).
+GitHub Actions installs the engine and exercises the schedule on separate
+Linux runners. The longer scale job runs on manual dispatch or a push
+whose commit message contains `[scale]`.
+
+## Scope and reading guide
+
+V1 needs no paid service, hosted account or trading credentials. Each
+manifest is bounded at 100,000 events. The million-event study combines
+ten independent histories. It does not demonstrate one atomic million-row
+write or protection against a host outage. Public archives validate
+historical bars. They cannot reconstruct when a live collector saw a trade.
+
+| Phases | Engineering work | Where to start |
+|---|---|---|
+| 0–2 | Contracts, ingestion, revisions and publication | [Specification](docs/specification.md), [ingestion](docs/ingestion.md), [Gold](docs/gold.md) |
+| 3–5 | Optional adapters, query design, public validation and recovery | [Cloud boundaries](docs/cloud.md), [research SQL](docs/research.md), [initial audit](docs/release.md) |
+| 6–8 | Standalone workers, PostgreSQL and scheduled delivery | [Spark](docs/phase-6.md), [SQL](docs/phase-7.md), [Airflow](docs/phase-8.md) |
+| 9–10 | Benchmarks, worker recovery and release verification | [Performance study](docs/phase-9.md), [V1 audit](docs/phase-10.md) |
+
+The optional Databricks and Snowflake adapters have local tests. Hosted
+execution remains unverified. V2 research APIs and V3 streaming are
+[future work](ROADMAP.md).
+
+[Acceptance ledger](docs/acceptance.md) · [Project status](STATUS.md) · [Interview guide](docs/interview/README.md) · [GitHub Actions](https://github.com/harshikbenz/MarketLake/actions)

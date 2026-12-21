@@ -1,6 +1,8 @@
 # Phase 5 · Historical release review
 
-This review describes the original scope. See the [revised zero-cost gates](acceptance.md) for the current V1 plan. Hosted execution is now optional.
+For V1.0.0 see the [final audit](phase-10.md). This historical review
+retains the original offline commands and provider gates. Hosted execution
+is optional in the [revised scope](acceptance.md).
 
 The local release is evaluated with real Spark and Delta, approved Parquet
 snapshots, two local readers and separately verified public spot archives.

@@ -1,0 +1,53 @@
+{
+  "revision": "825d6dd12c8dee9be9448349ee00dbf2daf6b2bd",
+  "workflow": "https://github.com/harshikbenz/MarketLake/actions/runs/50724456723",
+  "engine_job": 156523939454,
+  "orchestration_job": 156523939965,
+  "smoke": {
+    "steps": {
+      "measure": {
+        "exit": 0,
+        "seconds": 57.405
+      }
+    },
+    "verified": true,
+    "sampled_tree_rss_bytes": 1800626176,
+    "sample_period_s": 0.25,
+    "matched_sections": [
+      "smoke"
+    ],
+    "smoke_seconds": 53.042306860000004,
+    "publication": "96cd81bcaf7a606b21ee52af245228f4"
+  },
+  "engine": {
+    "database_removed": true,
+    "feature_rows": 2880,
+    "prices": [
+      "100.66666667",
+      "100.66666667",
+      "101.33333333",
+      "102.00000000",
+      "102.00000000"
+    ],
+    "publication": "96cd81bcaf7a606b21ee52af245228f4",
+    "recovered_partitions": 8,
+    "warehouse_rows": 57620
+  },
+  "schedule": {
+    "cleaned": true,
+    "final": [
+      "b040ce9f0ca99b8648499468a9551009",
+      2,
+      2880,
+      2,
+      2880
+    ],
+    "initial": [
+      "d906bfe04c0cf6967ba6cb46633842a8",
+      1,
+      1440,
+      1,
+      1440
+    ]
+  }
+}

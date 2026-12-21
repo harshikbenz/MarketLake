@@ -9,32 +9,39 @@ It provides both a corrected view and the evidence needed to revisit a
 previous calculation. The primary engineering challenge is keeping those
 two views consistent across retries, late records and partial writes.
 
-**Repository description.** Revision-aware market data lakehouse with
-PySpark, Delta Lake, verified Parquet snapshots, research SQL and bounded
-Databricks and Snowflake adapters.
+**GitHub description**
 
-**Demonstrated skills.** Python, typed interfaces, PySpark windows and joins,
-Delta history and merge, DuckDB SQL, PyArrow, fixed-point arithmetic, file
-integrity, point-in-time analysis, recovery testing, experiment design,
-GitHub Actions and technical documentation. The Databricks job and Snowflake
-client are implemented. Live deployment and provider costs remain unverified.
+Revision-aware financial data lakehouse with PySpark, Delta Lake, Airflow
+and PostgreSQL. Reproducible research snapshots, worker recovery and SQL benchmarks.
+
+**Demonstrated skills**
+
+Python, PySpark windows and joins, Delta merges, versioned Parquet,
+DuckDB, PostgreSQL transactions and query plans, Airflow backfills, Docker
+Compose, GitHub Actions, time-aware research, numerical testing and
+performance measurement.
 
 ## CV bullets
 
-Select two or three based on the role. The first and third emphasize
-research correctness. The second and fourth emphasize data engineering.
+Choose two or three that you can reproduce and explain. Describe this as a
+project. The worker processes shared one machine in each run.
 
-- Built a local PySpark and Delta Lake pipeline for 100,000 synthetic trade and quote events, verifying 57,620 minute, daily and spread rows against an independent Python calculation.
-- Implemented revision-aware ingestion, immutable Parquet publications and failure recovery, preserving historical results across duplicate deliveries, corrections and trade withdrawals.
-- Reconstructed 2,851 active ETH/BTC one-minute bars from 64,062 Binance spot trades across two UTC days, matching official OHLCV and trade counts exactly and accounting for 29 inactive minutes.
-- Benchmarked full and incremental publication on identical final histories across two three-pair experiments. Incremental median elapsed time was 20–34% lower on the tested local workload.
+- Built a PySpark and Delta Lake pipeline for one million synthetic trade and quote events across ten daily snapshots, reproducing all ten publication IDs on macOS and Linux.
+- Published 57,620 curated rows from a 100,000-event fixture to PostgreSQL and verified reader consistency through transaction rollback and lost commit acknowledgements.
+- Orchestrated daily batches with Airflow and Docker Compose, rejecting stale quotes and restoring the failed interval through backfill. Separately verified Spark task recovery after worker loss.
+- Reconstructed 2,851 active one-minute ETH/BTC bars from 64,062 public Binance trades across two UTC days, matching official OHLCV and trade counts and accounting for 29 inactive minutes.
 
-Sources are the [two Phase 4 experiments](../performance.md),
-[public comparison](../results/phase-4-public.json) and [recovery trace](../results/phase-5-recovery.json).
-The timing bullet concerns the Phase 4 implementation before the Phase 5
-identity pass. Name that version if you quote it. For the current code,
-prefer the first three bullets. Avoid claims about profitability, real-time
-latency, production deployment or live Snowflake reconciliation.
+| Claim | Evidence to open | Boundary to explain |
+|---|---|---|
+| Million events | [Two-host comparison](../../tests/test_scale.py), [daily runs](../phase-9.md) | Ten independent daily approvals. A combined query checks 43,200 grouped results. |
+| Serving | [Transaction tests](../../tests/postgres_engine.py), [SQL plan](../results/phase-9-index.json) | Different fixture from the scale study. The warm ten-row lookup is a server measurement. |
+| Scheduling and recovery | [Airflow run](../phase-8.md), [worker drill](../../scripts/worker_loss.py) | Separate exercises. No claim about a host outage or arbitrary side effects. |
+| Public data | [Comparison](../results/phase-4-public.json) | Historical trade and candle equality. Collector arrival times are unknown. |
+
+For a performance follow-up, show [the six correction trials](../results/phase-10-measurements.json).
+Median elapsed time fell from 14.78 s for a two-day rebuild to 11.45 s
+for a one-day repair on that Mac. Setup of the prior snapshot is outside
+the timer. Do not apply this result to the million-event study.
 
 ## 30 seconds
 
@@ -65,10 +72,14 @@ completed all tables and moved the pointer. Querying the original ID still
 returned the first price. A separate check compared all three logical
 outputs from full rebuild and incremental repair.
 
-Finish with scope. The local engine, public data comparison and failure
-tests have run. The bounded Databricks job body has run under local Spark.
-I would require actual job IDs, warehouse query IDs, measured usage and
-cleanup receipts before describing a deployed cloud platform.
+Finish with operation and scale. PostgreSQL stages a new version under
+a transaction and checks the values before moving its reader pointer.
+Airflow passes IDs between tasks. I tested a lost commit response and
+a stale delivery, then verified the backfill. I also processed a million
+synthetic events in ten daily runs and compared one and two Spark workers
+on one host. The more balanced layout did not reduce median latency.
+A separate two-day Binance comparison checked the arithmetic against
+published candles. Hosted Databricks and Snowflake remain unverified.
 
 ## Five-minute technical walkthrough
 
@@ -78,7 +89,7 @@ cleanup receipts before describing a deployed cloud platform.
 | 1–2 min | [Ingestion](../../src/marketlake/lake.py) | Why two conflicting payloads for the same revision must block approval |
 | 2–3 min | [Gold](../../src/marketlake/gold.py) and [identity](../../src/marketlake/identity.py) | Stable open and close, decimal sums, winner selection and reproducible IDs |
 | 3–4 min | [Failure trace](../results/phase-5-recovery.json) | Old price during the interrupted export, new price after retry, pinned historical query |
-| 4–5 min | [Query plans](../results/phase-4-layout.json) and [gate ledger](../acceptance.md) | Explain why one file remained competitive and which cloud claims are pending |
+| 4–5 min | [SQL plans](../results/phase-9-index.json), [timings](../phase-9.md) | Explain a ten-row index scan, the one-host limit and a more even partition split that failed to improve latency |
 
 ## Architecture discussion
 
@@ -101,9 +112,11 @@ The writer computes a stable ID from typed revision history and versioned
 transform definitions. Attempt IDs describe individual executions. A
 verified manifest, approval map and one local reader pointer prevent access
 to half an export. An audited switch can temporarily select an older
-publication. The cloud design has a second independent approval boundary.
-Snowflake stages only curated Parquet, checks typed rows, and conditionally
-moves its own pointer. SQL readers pin one version across statements.
+publication. The database has an independent approval boundary. PostgreSQL locks
+one pointer, bulk loads the new version and verifies all typed rows before
+commit. SQL readers pin one version across statements. Airflow checks that
+the reader sees the same ID and row counts as the lake. Lag can exist
+between the two approvals.
 
 ## Code reading order
 
@@ -120,6 +133,11 @@ Read from top to bottom. Each step prepares the concepts needed for the next.
 | [Demo](../../scripts/recovery_demo.py), [publication tests](../../tests/publications.py) | Exceptions and assertions | Predict the visible rows after each failure. Find the stale rollback test. |
 | [Adapter](../../src/marketlake/binance.py), [public check](../../scripts/public_check.py) | Units and time buckets | Account for every market minute without inventing receipts. |
 | [Measurement](../../scripts/measure.py), [layout](../../scripts/layout.py) | Statistics and execution plans | Separate data equality from a benchmark and compare raw samples. |
+| [Standalone](../../src/marketlake/standalone.py), [engine](../../src/marketlake/engine.py) | Processes and Spark tasks | Locate the master, one-core executors and the worker-loss evidence. |
+| [PostgreSQL](../../src/marketlake/postgres.py), [schema](../../sql/postgres/schema.sql) | ACID, primary keys and analytical windows | Trace the pointer lock, COPY, exact read-back and the gap rule for returns. |
+| [DAG](../../jobs/airflow/marketlake_daily.py), [daily command](../../scripts/daily_task.py) | UTC intervals and retries | Find the immutable token and the rejection before a stale day reaches SQL. |
+| [Scale](../../scripts/scale_query.py), [report](../../scripts/scale_report.py) | Hash partitions and medians | Locate the action timer and compare all grouped values before interpreting speedup. |
+| [Release checks](../../scripts/verify_v1.py) | Reading JSON evidence | Check what is fixed across runs and which timestamps may change. |
 | [Databricks job](../../jobs/databricks/smoke.py), [bridge](../../src/marketlake/bridge.py), [warehouse](../../src/marketlake/warehouse.py) | SQL transactions and retries | Trace the receipt, exact comparison, conditional update and lost acknowledgement. |
 | [Audit](../../scripts/audit_release.py) and [CI](../../.github/workflows/ci.yml) | Test evidence | Decide which conclusions can be drawn from local and hosted runs. |
 
@@ -132,6 +150,8 @@ Read from top to bottom. Each step prepares the concepts needed for the next.
 | Stable retries | A random run ID identified attempts but differed across equivalent rebuilds. Hash the typed Silver history, sort tokens and keep a separate attempt ID. | One more history scan and sort. Keep the approval manifest for exact provenance. |
 | Failed setup on Linux | One new CI step skipped Make's source-path setup. Reproducing with the environment variables unset exposed the import error. Use the same Make target on both hosts. | Test the command from a clean shell. See the [successful rerun](https://github.com/harshikbenz/MarketLake/actions/runs/49217618939). |
 | Driver-side boundaries | Bounded source validation and local comparisons simplify a readable oracle. Large feeds would overwhelm those paths. | Scale tests should measure memory and exact parity before replacing the oracle. |
+| Uneven load | Grouping by label put 800,000 rows in one partition. Adding the minute cut the maximum to 126,994. Median latency still increased at fixed worker count. | A smaller maximum can cost more shuffle bytes. Keep the workload and timing boundary fixed. |
+| Airflow startup | The first Compose run stopped during metadata setup. Inspecting the logs identified a missing asynchronous database driver. The image now checks both driver imports. | Run the full scheduler and database together. Importing the DAG alone misses integration errors. |
 
 ## Future extensions
 

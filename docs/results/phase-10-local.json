@@ -1,0 +1,81 @@
+{
+  "scope": "local",
+  "package_sha256": "882b195f875082520cba87567cab0b5dff1bfc4d672ca1a6a96e4f973de0f565",
+  "offline": {
+    "steps": {
+      "check": {
+        "exit": 0,
+        "seconds": 6.113
+      },
+      "runtime": {
+        "exit": 0,
+        "seconds": 10.708
+      },
+      "integration": {
+        "exit": 0,
+        "seconds": 48.904
+      },
+      "gold-test": {
+        "exit": 0,
+        "seconds": 134.294
+      },
+      "bridge-test": {
+        "exit": 0,
+        "seconds": 20.861
+      },
+      "research-test": {
+        "exit": 0,
+        "seconds": 0.512
+      },
+      "measure": {
+        "exit": 0,
+        "seconds": 124.681
+      },
+      "layout": {
+        "exit": 0,
+        "seconds": 0.512
+      }
+    },
+    "verified": true,
+    "sampled_tree_rss_bytes": null,
+    "sample_period_s": 0.25,
+    "matched_sections": [
+      "smoke",
+      "paired"
+    ],
+    "smoke_seconds": 25.89198974997271,
+    "publication": "96cd81bcaf7a606b21ee52af245228f4"
+  },
+  "smoke": {
+    "trades": 50000,
+    "quotes": 50000,
+    "verified_rows": {
+      "minutes": 28800,
+      "daily": 20,
+      "quotes": 28800
+    }
+  },
+  "input_rows": 100000,
+  "driver_peak_rss_bytes": 607387648,
+  "panel_rows": 20,
+  "panel_sha256": "b571dd11ca1df735fbeb3dacdb2071323d345e29915f36341ec74c3e1e146902",
+  "trial_ids": [
+    "836dd721ee00572ed6d6925f62fb1acb",
+    "836dd721ee00572ed6d6925f62fb1acb",
+    "836dd721ee00572ed6d6925f62fb1acb",
+    "836dd721ee00572ed6d6925f62fb1acb",
+    "836dd721ee00572ed6d6925f62fb1acb",
+    "836dd721ee00572ed6d6925f62fb1acb"
+  ],
+  "demo_approvals": [
+    "8958654f6e596f8a2b6d43241a16f229",
+    "92c6b64d7231d8f6548e0681f9d8cbee",
+    "64b7fd1010cb17e2cb439fb2403c1fd1"
+  ],
+  "public_trades": 64062,
+  "cloud_pending": [
+    "LH-A6 after load and after switch",
+    "LH-A7",
+    "LH-A9"
+  ]
+}

@@ -1,8 +1,8 @@
 # Releases and milestones
 
-Each phase adds a runnable example, independent test, lesson, exercises, answers and
-report. Use the [gate table](docs/acceptance.md) for decisions. Following the PDF,
-optimization follows the reference and the implementation ends with a separate audit.
+The [V1.0.0 release audit](docs/phase-10.md) closes the zero-cost core.
+Each phase includes runnable checks, a lesson, exercises, answers and a report.
+The [gate table](docs/acceptance.md) links each requirement to its evidence.
 
 | V1 phase | Build in order | What the learner should be able to do |
 |---|---|---|

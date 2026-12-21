@@ -1,10 +1,13 @@
 # Architecture and design decisions
 
-## Target data path
+## V1 data path
 
 ```mermaid
 flowchart TD
-    F[Immutable manifest and files] --> B[Bronze physical rows]
+    T["Airflow UTC schedule"] --> H["Validate both feeds"]
+    H --> F["Pinned manifest and files"]
+    U["Local CLI"] --> F
+    F --> B[Bronze physical rows]
     B --> Q[Quarantine and batch accounting]
     B --> S[Silver revision history]
     S --> V[Visible events at cutoff]
@@ -16,14 +19,16 @@ flowchart TD
     P -.-> O[Optional Snowflake adapter]
     C --> R[Exact reconciliation]
     R --> A[Active publication pointer]
+    A --> X["SQL readers"]
+    A --> J["Verify counts and record outcome"]
 ```
 
 **Phase 0** has a pure Python contract checker and a one-minute oracle. A separate
-runtime probe writes and reads temporary Delta data. The diagram describes V1's destination.
+runtime probe writes and reads temporary Delta data. The diagram shows the implemented V1 pipeline.
 **Phase 1** persists Bronze, quarantine, Silver revision history and dq_batch
 as separate Delta tables. The [ingestion contract](ingestion.md) describes
-the single-writer assumption. current is a provisional view, and no data is
-published. The CLI owns configuration, intake owns row decisions, and the
+the single-writer assumption. The ingestion-only command produces a
+provisional current view. Publication requires the separate approval step. The CLI owns configuration, intake owns row decisions, and the
 lake module owns Spark joins, merges and quality aggregation.
 The oracle stays independent of Spark so a shared window bug cannot certify itself.
 
@@ -36,6 +41,31 @@ tasks perform Delta I/O, sorting, aggregation and Python decimal calculations.
 Manifest parsing, record classification and some validation remain bounded
 driver work. This topology tests process boundaries on one filesystem.
 It offers no protection against a host failure.
+
+## What Airflow and PostgreSQL guarantee
+
+The [daily DAG](../jobs/airflow/marketlake_daily.py) runs validate, publish,
+serve and verify for one UTC interval at a time. [Freshness](../src/marketlake/scheduling.py)
+checks the latest in-session trade and quote separately. A lag above five
+minutes blocks the demonstration feed. This check can miss a silent
+instrument when another instrument is still updating. The [task command](../scripts/daily_task.py)
+passes immutable IDs between stages. A changed ready marker cannot redirect
+a running task to new input. A held batch or unhealthy lake stops serving.
+
+The [publisher](../src/marketlake/postgres.py) locks the singleton active
+row. A new publication must name the active parent. It copies the tables,
+reads them back, compares canonical values and conditionally advances the
+pointer within one transaction. A retry of the active ID must match both
+metadata and data. A transaction can commit even if the client sees an
+error. Never infer rollback from a lost response.
+
+The [SQL schema](../sql/postgres/schema.sql) keeps old versions. The
+current views join the active pointer. The financial feature view covers
+**all** versions. Pin one ID and filter on `known_at_ns` before joining
+a decision. Windows partition by publication, venue and instrument.
+Features are eligible no earlier than the later of lake approval and
+minute end. An external application's actual receipt may be later.
+The project does not measure historical delivery latency.
 
 ## Execution and failure boundaries
 
@@ -93,7 +123,7 @@ and the conditional pointer switch share the transaction. Retrying an active
 ID checks its hash and stored values. A different parent stops the load.
 The runbook covers [operational boundaries](cloud.md). Live SQL, provider
 permissions and recovery remain unverified. Local rollback is available via the Phase 5 CLI.
-A warehouse recovery still requires its own transaction and evidence.
+See [the PostgreSQL exercise](phase-7.md) for the verified V1 warehouse path.
 
 ## Phase 4 implementation
 

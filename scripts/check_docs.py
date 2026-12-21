@@ -29,7 +29,14 @@ for name in (
 ):
     if not (root / f"docs/learning/{name}.md").is_file():
         raise SystemExit(f"missing learning resource {name}")
-for name in ("interview/portfolio", "interview/README", "release", "recovery-demo", "phase-5"):
+for name in (
+    "interview/portfolio",
+    "interview/README",
+    "release",
+    "recovery-demo",
+    "phase-5",
+    "phase-10",
+):
     if not (root / f"docs/{name}.md").is_file():
         raise SystemExit(f"missing release resource {name}")
 print(f"Checked local file links in {len(documents)} documents")
