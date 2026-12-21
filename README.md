@@ -17,8 +17,23 @@ Start with the [guided lesson](docs/learning/README.md) or the [acceptance check
 | 6 | Spark standalone on one host | P6, EDU | **Verified locally and in CI** |
 | 7 | PostgreSQL publication, financial features and SQL | P7 | **Verified in Linux CI** |
 | 8 | Airflow orchestration and containers | P8, EDU | **Verified in Linux CI** |
-| 9 | Scale, performance and worker recovery | P9 | Pending |
+| 9 | Scale, performance and worker recovery | P9, EDU | Verified on one host and in Linux CI |
 | 10 | Reproducible release and portfolio | P10 | Pending |
+
+## Phase 9 · One million events and worker recovery
+
+[Results and limits](docs/phase-9.md) · [Lesson](docs/learning/phase_9.md)
+
+MarketLake published **one million synthetic events** across ten independent
+daily snapshots. A single Spark query read all ten versions. Two workers
+reduced the median time for the minute-keyed query from 644 to 534 ms
+on one Mac and from 776 to 723 ms on the Linux runner. Both produced
+the same 43,200 grouped results. Better partition balance alone did
+not improve latency.
+A separate worker-loss drill checked the retry and full replay. In
+PostgreSQL a ten-row lookup touched four local buffers with a B-tree
+versus 576 for a scan of the temporary copy. See the
+[plans and trials](docs/results/phase-9-index.json).
 
 ## Phase 8 · Scheduled delivery and recovery
 

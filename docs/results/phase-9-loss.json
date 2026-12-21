@@ -1,0 +1,16 @@
+{
+  "application": "app-20261221083140-0000",
+  "spark": "3.5.5",
+  "events": 1000000,
+  "lots": 3000000,
+  "notional_cents": 314999965,
+  "loss_to_collect_s": 0.445861,
+  "removed_executor": "1",
+  "surviving_executor": "0",
+  "stage": 0,
+  "partition": 1,
+  "failed_attempt": 0,
+  "successful_attempt": 1,
+  "recovered_partitions": 8,
+  "replay_partitions": 8
+}

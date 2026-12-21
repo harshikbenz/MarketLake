@@ -157,3 +157,15 @@
 1. Divide baseline time by new time. 2 / 0.05 = 40× for the query.
    A pipeline that also spends 998 ms elsewhere drops from 1,000 ms to
    998.05 ms, about 1.002× overall. Index maintenance may add more cost.
+2. A single key can now appear in several partitions. Sum the partial
+   counts, quantities and amounts again by label and minute. Compute a
+   ratio only after combining the amounts and quantities when the key
+   represents a meaningful price series.
+3. Mean 10, maximum 60, ratio 6. Excluding five empty partitions gives
+   a mean of about 26.67 and a misleading ratio of 2.25.
+4. The database could commit and lose the acknowledgement. The second
+   attempt might insert again. Use a stable publication key, enforce
+   uniqueness and reconcile before an atomic pointer switch.
+5. Reject it. First check the pinned snapshot IDs, then compare missing
+   and changed keys and values. Check revision visibility, minute
+   boundaries, rounding and join coverage before measuring again.

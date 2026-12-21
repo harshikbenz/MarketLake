@@ -25,10 +25,16 @@ the stale rejection, post-commit retry, repaired interval and cleanup.
 The engine job on that revision encountered a Maven 429. The subsequent
 download change preserves both jar digests and adds a fallback mirror.
 
+[Phase 9](docs/phase-9.md) measured ten independent 100,000-event
+publications, a single query across their Silver snapshots, one- and
+two-worker Spark execution, intentional worker loss and PostgreSQL
+access paths. Keep the manifest limit, the current partition key and
+the existing composite primary key. The scale results apply to a
+single host. Check the workflow on the exact revision before release.
+
 ## Remaining work
 
-1. Measure scaling, skew, worker failure and query plans. Complete the new
-   end-to-end audit, presentation and CV evidence.
+1. Complete the end-to-end audit, presentation and CV evidence.
 2. Keep [Databricks and Snowflake](docs/cloud.md) optional and unverified.
    No provider runs or payments are authorized. Keep V2 and V3 separate.
 

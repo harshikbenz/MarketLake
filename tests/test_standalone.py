@@ -2,13 +2,14 @@
 
 import io
 import json
+import signal
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 from marketlake.cli import main
-from marketlake.standalone import cluster, publication_tasks
+from marketlake.standalone import cluster, publication_tasks, recovery_tasks
 
 
 def task(executor, stage=4, reason="Success"):
@@ -105,3 +106,69 @@ class Standalone(unittest.TestCase):
             ):
                 self.fail("started after failure")
             self.assertEqual([call.args[0] for call in stop.call_args_list], [worker, master])
+
+    def test_loss_requires_owned_pair_and_disarms_after_exit(self):
+        triggers = []
+        with TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            with (
+                self.assertRaisesRegex(ValueError, "two workers"),
+                cluster(home, home / "invalid", 1, drill=triggers.append),
+            ):
+                self.fail("launched a single-worker drill")
+            master, victim, other = Mock(), Mock(), Mock()
+            master.poll.return_value = other.poll.return_value = victim.poll.return_value = None
+            victim.wait.return_value = -signal.SIGKILL
+            with (
+                patch("marketlake.standalone.subprocess.Popen", side_effect=[master, victim, other]),
+                patch("marketlake.standalone._wait", return_value="spark://127.0.0.1:7077"),
+                patch("marketlake.standalone._stop") as stop,
+                patch("marketlake.standalone.os.killpg") as kill,
+            ):
+                with cluster(home, home / "services", 2, drill=triggers.append):
+                    triggers[0]()
+                    with self.assertRaisesRegex(RuntimeError, "disarmed"):
+                        triggers[0]()
+                with self.assertRaisesRegex(RuntimeError, "disarmed"):
+                    triggers[0]()
+                kill.assert_called_once_with(victim.pid, signal.SIGKILL)
+                self.assertEqual([c.args[0] for c in stop.call_args_list], [other, master])
+
+    def test_loss_evidence_must_prove_retry_and_replay(self):
+        def attempt(executor, stage, number, reason="Success"):
+            event = task(executor, stage, reason)
+            event["Task Info"].update(Index=0, Attempt=number)
+            return event
+
+        def job(stage, group):
+            return {
+                "Event": "SparkListenerJobStart",
+                "Stage IDs": [stage],
+                "Properties": {"spark.jobGroup.id": group},
+            }
+
+        events = [
+            {"Event": "SparkListenerExecutorAdded", "Executor ID": "0"},
+            {"Event": "SparkListenerExecutorAdded", "Executor ID": "1"},
+            job(3, "loss"),
+            attempt("0", 3, 0, "ExecutorLostFailure"),
+            {"Event": "SparkListenerExecutorRemoved", "Executor ID": "0"},
+            attempt("1", 3, 1),
+            job(4, "replay"),
+            attempt("1", 4, 0),
+            {"Event": "SparkListenerApplicationEnd"},
+        ]
+        with TemporaryDirectory() as tmp:
+            log = Path(tmp) / "example"
+
+            def verify(records):
+                log.write_text("".join(json.dumps(e) + "\n" for e in records))
+                return recovery_tasks(log, 1)
+
+            self.assertEqual(verify(events)["successful_attempt"], 1)
+            for i in range(len(events)):
+                with self.subTest(omitted=i), self.assertRaises(ValueError):
+                    verify(events[:i] + events[i + 1 :])
+            for bad in (attempt("0", 3, 1), attempt("1", 3, 0), attempt("1", 7, 1)):
+                with self.assertRaises(ValueError):
+                    verify(events[:5] + [bad] + events[6:])

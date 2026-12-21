@@ -1,0 +1,57 @@
+{
+  "scope": "Selected observations from the Mac run. Full independent Linux trials are in phase-9-days.json and phase-9-queries.json.",
+  "platform": "Darwin arm64",
+  "spark": "3.5.5",
+  "application": "app-20261221082726-0000",
+  "events": 1000000,
+  "publish_s_by_day": [
+    34.929453,
+    17.951631,
+    16.758621,
+    20.963728,
+    18.284916,
+    17.839941,
+    16.801667,
+    24.374147,
+    36.512765,
+    17.495414
+  ],
+  "seconds_including_generation_replay_and_audit": 244.186732,
+  "driver_python_peak_rss_bytes": 614957056,
+  "lake_bytes": 580148823,
+  "tasks": {
+    "tasks": 1510,
+    "executor_cpu_ns": 99340395000,
+    "executor_run_ms": 134407,
+    "peak_task_execution_bytes": 53478352,
+    "disk_spill_bytes": 0,
+    "memory_spill_bytes": 0,
+    "input_bytes": 351480771,
+    "shuffle_write_bytes": 406997087,
+    "shuffle_read_bytes": 406997087
+  },
+  "executors": {
+    "0": {
+      "tasks": 763,
+      "input_bytes": 175585457,
+      "shuffle_written_bytes": 205159233
+    },
+    "1": {
+      "tasks": 747,
+      "input_bytes": 175895314,
+      "shuffle_written_bytes": 201837854
+    }
+  },
+  "query_median_s_1_and_2": {
+    "book": [
+      0.576824,
+      0.5294265
+    ],
+    "minute": [
+      0.6439435,
+      0.533841
+    ]
+  },
+  "first_query_application": "app-20261221083209-0000",
+  "gold_sha256": "d014f720a6506c14d152ccdd2b002c082999827645f05c53e7e1314f3aaf9c87"
+}
