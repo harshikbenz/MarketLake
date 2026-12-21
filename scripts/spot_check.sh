@@ -15,3 +15,4 @@ unset PGSERVICE PGHOSTADDR PGPORT PGOPTIONS
 python scripts/spot.py --root "$base" --study --fetch --postgres
 python scripts/spot.py --root "$base" --study --postgres
 python tests/spot_engine.py --disposable-study "$base"
+python tests/spot_increment.py "$base"

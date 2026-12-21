@@ -122,3 +122,12 @@ class Spot(unittest.TestCase):
             self.assertEqual((x["matched"], x["no_trade"], x["different"]), (1440, 0, 0))
             for k in ("publication", "trades", "bars_sha256"):
                 self.assertEqual(x[k], y[k])
+
+    def test_linux_postgres_parity(self):
+        mac = json.loads(Path("docs/results/phase-11-real.json").read_bytes())["build"]
+        linux = json.loads(Path("docs/results/phase-11-linux.json").read_bytes())
+        for phase, status in (("build", "inserted"), ("replay", "verified")):
+            for a, b in zip(mac["partitions"], linux[phase]["partitions"], strict=True):
+                self.assertEqual(b["postgres"], status)
+                for key in ("publication", "trades", "matched", "bars_sha256"):
+                    self.assertEqual(a[key], b[key])
