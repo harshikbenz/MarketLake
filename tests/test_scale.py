@@ -65,6 +65,25 @@ class ScaleEvidence(unittest.TestCase):
                 (1_000_000, 3_000_000, 314_999_965),
             )
 
+    def test_recovered_mac_trials(self):
+        days = json.loads((RESULTS / "phase-9-mac-days.json").read_bytes())
+        runs = json.loads((RESULTS / "phase-9-mac-queries.json").read_bytes())
+        mac = json.loads((RESULTS / "phase-9-mac.json").read_bytes())
+        report = summarize(days, runs)
+        self.assertEqual(
+            [r["publication"] for r in days["days"]],
+            [r["publication"] for r in self.days["days"]],
+        )
+        self.assertEqual(days["tasks"], mac["tasks"])
+        self.assertEqual(runs[0]["gold_sha256"], mac["gold_sha256"])
+        for layout in ("book", "minute"):
+            for actual, saved in zip(
+                report[layout]["median_s_1_and_2"],
+                mac["query_median_s_1_and_2"][layout],
+                strict=True,
+            ):
+                self.assertAlmostEqual(actual, saved)
+
     def test_postgres_evidence(self):
         data = json.loads((RESULTS / "phase-9-index.json").read_bytes())
         self.assertEqual((data["rows"], data["matched"]), (28_800, 10))

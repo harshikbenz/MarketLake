@@ -17,6 +17,7 @@ java -version
 python -m pip install -r requirements.lock
 python -m pip check
 make check
+export MARKETLAKE_DELTA_JARS="$(bash scripts/delta_jars.sh)"
 make runtime
 ```
 
@@ -26,14 +27,45 @@ version zero and selects visible revisions by descending rank. It exports aggreg
 Parquet, inspects scale through Arrow and checks exact volume and notional in DuckDB.
 Use a normal interpreter with assertions enabled. This small compatibility check
 assumes unique revisions. It cannot certify production merging or crash recovery.
-The first Spark session resolves JVM artifacts. A Maven timeout is an environment
+The installer verifies both pinned JVM artifacts before Spark starts. A Maven timeout is an environment
 failure. Never replace a failed engine test with a Python pass.
 
 [Runtimes](https://docs.delta.io/releases/) · [Delta setup](https://docs.delta.io/quick-start/)
 · [decimal rounding](https://docs.python.org/3/library/decimal.html)
 · [JSON Schema](https://json-schema.org/draft/2020-12)
 
-## Evaluation plan for later phases
+## V1 cross-system verification
+
+The full local target needs the setup above, PostgreSQL server binaries
+and Docker Compose on a local Unix socket. Run as an ordinary OS user.
+Set `PG_BINDIR` to the directory containing `pg_ctl` and `initdb` if
+`pg_config --bindir` points elsewhere. The Docker build needs access to
+its base images and dependency downloads. No hosted account is required.
+
+```sh
+make verify-v1 RUN_DIR=work/v1-01
+```
+
+Use a new path for each invocation. It runs the developer and research
+checks, [standalone publication](phase-6.md), [loss drill](phase-9.md),
+[recovery](recovery-demo.md), [database comparison](phase-7.md) and
+[Airflow schedule](phase-8.md). The runners own temporary services and
+leave reports under the specified directory. After a successful run,
+recheck the reports without restarting services.
+
+```sh
+PYTHONPATH=src python3 scripts/verify_v1.py engine work/v1-01
+PYTHONPATH=src python3 scripts/verify_v1.py schedule work/v1-01
+```
+
+Expect 57,620 warehouse rows and 2,880 feature checks for the first
+exercise. The second finishes with 2,880 minutes, two daily bars and
+2,880 quote summaries. CI splits these exercises across independent
+Linux runners. The longer [public replay and full refresh](release.md)
+and [million-event scale study](phase-9.md) are separate commands.
+The archived reports contain no source data or service credentials.
+
+## Original evaluation plan
 
 Freeze code, input manifests, seeds, hardware and versions. Start with 10 instruments,
 two UTC days and 100,000 events. The five-minute and 4 GB targets are hypotheses.
@@ -98,7 +130,7 @@ must be replaced with a verified copy. Never skip the digest check.
 
 The [research runbook](research.md) explains the SQL parameters, independent
 archive download, offline rerun and output directories. Run `make research-test`
-for the four SQL tests. The existing offline suite now includes small archive
+for four research query tests and one financial feature test. The existing offline suite now includes small archive
 tests without network access. The engine job also executes a 100,000-event
 reproduction against pinned logical hashes. Timings vary by host and never
 decide whether correctness passes. See the [measurement report](performance.md).

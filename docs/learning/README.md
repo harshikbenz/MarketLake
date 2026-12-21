@@ -26,6 +26,8 @@
 
 13. Investigate [scale and query plans](phase_9.md). Explain what a measured speedup covers.
 
+14. Finish with [the release audit](phase_10.md). Trace the reader prices across both failures.
+
 ## Technical review path
 
 Start with [gates](../acceptance.md), skim [contracts](../../src/marketlake/contracts.py)
@@ -59,6 +61,8 @@ then inspect [status](../../STATUS.md). Verify latest remote checks before resum
 | 6 | Intermediate, Spark and the Phase 5 receipt | [Prove work on separate executors](phase_6.md) | Available |
 | 7 | Intermediate, SQL joins and Phase 6 | [Trace a transaction and derive volatility](phase_7.md) | Available |
 | 8 | Intermediate, Phases 6 and 7 | [Diagnose stale input and retry a lost reply](phase_8.md) | Available |
+| 9 | Intermediate, Spark shuffles and SQL plans | [Explain worker recovery, skew and the timings](phase_9.md) | Available |
+| 10 | Review, Phases 0–9 | [Reproduce a release and defend its limits](phase_10.md) | Available |
 
 Before advancing, check that you can run the example, reconstruct the winner map,
 explain a failing test and identify one claim that the tests cannot support.

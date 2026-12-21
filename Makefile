@@ -117,3 +117,14 @@ scale-check:
 	$(PYTHON) scripts/scale_query.py "$(RUN_DIR)/repeat2" "$(RUN_DIR)/days" --workers 2
 	$(PYTHON) scripts/scale_query.py "$(RUN_DIR)/repeat1" "$(RUN_DIR)/days" --workers 1
 	$(PYTHON) scripts/scale_report.py "$(RUN_DIR)"
+
+.PHONY: verify-v1
+verify-v1:
+	$(MAKE) check research-test
+	$(MAKE) cluster-check RUN_DIR="$(RUN_DIR)/standalone" WORKERS=2
+	$(MAKE) worker-loss RUN_DIR="$(RUN_DIR)/loss"
+	$(MAKE) recovery-demo RUN_DIR="$(RUN_DIR)/recovery"
+	$(MAKE) pg-check RUN_DIR="$(RUN_DIR)/postgres" PG_SMOKE="$(RUN_DIR)/standalone/smoke" PG_DEMO="$(RUN_DIR)/recovery"
+	$(PYTHON) scripts/verify_v1.py engine "$(RUN_DIR)"
+	$(MAKE) airflow-check RUN_DIR="$(RUN_DIR)/airflow"
+	$(PYTHON) scripts/verify_v1.py schedule "$(RUN_DIR)"

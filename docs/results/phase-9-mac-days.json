@@ -1,0 +1,184 @@
+{
+  "platform": "Darwin",
+  "machine": "arm64",
+  "spark": "3.5.5",
+  "application": "app-20261221082726-0000",
+  "config_day_zero": {
+    "seed": 42,
+    "rows": 100000,
+    "instruments": 10,
+    "days": 1,
+    "start_ns": 1735689600000000000,
+    "input": "work/input",
+    "lake": "work/lake",
+    "invalid_limit_ppm": 1000
+  },
+  "workers": 2,
+  "replay_per_day": 1,
+  "days": [
+    {
+      "day": 0,
+      "publication": "3d461135a7abddc1a6087d574e67e819",
+      "publish_s": 34.929453,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58014527,
+      "driver_python_peak_rss_bytes": 497434624
+    },
+    {
+      "day": 1,
+      "publication": "d8921a46013c0f8796dd74c1d9f8e656",
+      "publish_s": 17.951631,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58025476,
+      "driver_python_peak_rss_bytes": 522665984
+    },
+    {
+      "day": 2,
+      "publication": "c134e365aa406500b43683b2c1f9323a",
+      "publish_s": 16.758621,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58039534,
+      "driver_python_peak_rss_bytes": 614957056
+    },
+    {
+      "day": 3,
+      "publication": "f2f0903b22db33a96282813d609a3d0e",
+      "publish_s": 20.963728,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58035272,
+      "driver_python_peak_rss_bytes": 614957056
+    },
+    {
+      "day": 4,
+      "publication": "beb3dabae594f0bd7453ee4def70294f",
+      "publish_s": 18.284916,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 57984912,
+      "driver_python_peak_rss_bytes": 614957056
+    },
+    {
+      "day": 5,
+      "publication": "4a1233b86c11b4f95475a175cc29c626",
+      "publish_s": 17.839941,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58025870,
+      "driver_python_peak_rss_bytes": 614957056
+    },
+    {
+      "day": 6,
+      "publication": "df9e55cc59c0e6b440dfa2987439056f",
+      "publish_s": 16.801667,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58006566,
+      "driver_python_peak_rss_bytes": 614957056
+    },
+    {
+      "day": 7,
+      "publication": "b96ec6d76a7d6c3ceb9cb8a6abb97472",
+      "publish_s": 24.374147,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58011163,
+      "driver_python_peak_rss_bytes": 614957056
+    },
+    {
+      "day": 8,
+      "publication": "14c05f788a6eaece992a45a0ffe2c232",
+      "publish_s": 36.512765,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58001140,
+      "driver_python_peak_rss_bytes": 614957056
+    },
+    {
+      "day": 9,
+      "publication": "5296305a85027bd46f6d54eff249f521",
+      "publish_s": 17.495414,
+      "trades": 50000,
+      "quotes": 50000,
+      "verified_rows": {
+        "minutes": 14400,
+        "daily": 10,
+        "quotes": 14400
+      },
+      "lake_bytes": 58004363,
+      "driver_python_peak_rss_bytes": 614957056
+    }
+  ],
+  "seconds_including_generation_replay_and_audit": 244.186732,
+  "tasks": {
+    "tasks": 1510,
+    "executor_cpu_ns": 99340395000,
+    "executor_run_ms": 134407,
+    "peak_task_execution_bytes": 53478352,
+    "disk_spill_bytes": 0,
+    "memory_spill_bytes": 0,
+    "input_bytes": 351480771,
+    "shuffle_write_bytes": 406997087,
+    "shuffle_read_bytes": 406997087
+  },
+  "executors": {
+    "0": {
+      "tasks": 763,
+      "input_bytes": 175585457,
+      "shuffle_written_bytes": 205159233
+    },
+    "1": {
+      "tasks": 747,
+      "input_bytes": 175895314,
+      "shuffle_written_bytes": 201837854
+    }
+  }
+}

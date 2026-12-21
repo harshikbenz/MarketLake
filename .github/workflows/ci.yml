@@ -37,17 +37,19 @@ jobs:
       - name: Reproduce 100k synthetic rows and compare logical hashes
         run: make smoke-test RUN_DIR=work/ci-check
       - name: Verify two standalone Spark executors and publication parity
-        run: make cluster-check RUN_DIR=work/ci-standalone
+        run: make cluster-check RUN_DIR=work/ci/standalone
       - name: Lose a worker during a live Spark task and verify partition recovery
-        run: make worker-loss RUN_DIR=work/ci-loss
+        run: make worker-loss RUN_DIR=work/ci/loss
       - name: Demonstrate correction, interrupted publication and recovery
-        run: make recovery-demo RUN_DIR=work/ci-recovery
+        run: make recovery-demo RUN_DIR=work/ci/recovery
       - name: Reconcile Spark outputs in disposable PostgreSQL and exercise transaction recovery
         run: |
           pg_init="$(find /usr/lib/postgresql -path '*/bin/initdb' | sort -V | tail -1)"
           test -x "$pg_init"
           export PG_BINDIR="$(dirname "$pg_init")"
-          make pg-check RUN_DIR=work/ci-postgres PG_SMOKE=work/ci-standalone/smoke PG_DEMO=work/ci-recovery
+          make pg-check RUN_DIR=work/ci/postgres PG_SMOKE=work/ci/standalone/smoke PG_DEMO=work/ci/recovery
+      - name: Compare publication IDs, financial values, retries and cleanup
+        run: PYTHONPATH=src python scripts/verify_v1.py engine work/ci
       - run: make runtime integration
       - run: make gold-test
       - run: make bridge-test
@@ -61,7 +63,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Check scheduled Airflow runs, PostgreSQL retry, stale data and backfill
-        run: make airflow-check RUN_DIR=work/ci-airflow
+        run: make airflow-check RUN_DIR=work/ci/airflow
+      - name: Compare the scheduled history with the pinned outcomes
+        run: PYTHONPATH=src python scripts/verify_v1.py schedule work/ci
   scale:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[scale]')
     runs-on: ubuntu-latest

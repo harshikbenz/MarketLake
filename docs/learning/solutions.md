@@ -169,3 +169,19 @@
 5. Reject it. First check the pinned snapshot IDs, then compare missing
    and changed keys and values. Check revision visibility, minute
    boundaries, rounding and join coverage before measuring again.
+
+## Phase 10
+
+1. Volume and bar count remain unchanged. Notional rises to 3,041 and
+   VWAP becomes 101.36666667. Exact row checks and the digest over the
+   same canonical fields detect the error.
+2. A retry receives a new attempt ID. A replay of identical bytes retains
+   its batch ID. Re-encoding can change the batch ID. The logical ID
+   remains stable if the revision history and transform inputs are unchanged.
+3. No. The stale-input branch must stop before publication and record a
+   visible reason. A final count cannot prove how the result was reached.
+4. At the later of bar end and publication availability, here two minutes
+   after close. A downstream consumer must also respect its own delivery lag.
+5. The inputs are cached and synthetic. The timer covers a batch action,
+   including result transfer, with no exchange network or live queue.
+   Repeated trials help characterize that action on that host.

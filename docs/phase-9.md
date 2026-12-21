@@ -141,8 +141,9 @@ Each entry uses eight timed actions. Time is median [min, max] in seconds.
 Adding the minute spread work across all eight partitions, up from
 three. It also raised shuffle writes from 7,998,092 to 8,502,801 bytes.
 The two-worker medians differ by only 4.4 ms with wide overlapping ranges.
-Neither layout spilled. The Mac disconnected after measurement. Its file
-contains selected observations. Use the Linux files for full raw trials.
+Neither layout spilled. The original [Mac day receipts](results/phase-9-mac-days.json)
+and [all Mac timing trials](results/phase-9-mac-queries.json) were
+recovered during the final audit. The Linux trials remain separate.
 
 ### Worker recovery and SQL
 
