@@ -91,6 +91,75 @@ class Warehouse(unittest.TestCase):
         RESULT["reader_vwap"] = prices
         RESULT["versions"] = 3
 
+    def compare_index(self, pid: str, lo: int, hi: int) -> None:
+        """Alternate plans on one disposable heap, leaving production constraints intact."""
+        db = self.writer
+        db.execute("CREATE TEMP TABLE probe AS TABLE marketlake_scale.minutes")
+        db.execute("ANALYZE probe")
+        self.assertEqual(db.execute("SELECT count(*) FROM probe").fetchone(), (28800,))
+        query = """SELECT minute_bucket, vwap FROM probe
+                   WHERE publication_id=%s AND venue='SIM' AND instrument_id='I1'
+                   AND minute_bucket >= %s AND minute_bucket < %s ORDER BY minute_bucket"""
+        args = (pid, lo, hi)
+        expected = self.reader.execute(
+            query.replace("FROM probe", "FROM marketlake_scale.minutes"), args
+        ).fetchall()
+        self.assertEqual(len(expected), 10)
+
+        def nodes(node):
+            yield node["Node Type"]
+            for child in node.get("Plans", []):
+                yield from nodes(child)
+
+        trials = []
+        plans = {}
+        indexed = False
+        with db.transaction(force_rollback=True):
+            for pair in range(6):
+                for use_index in (bool(pair % 2), not pair % 2):
+                    if use_index != indexed:
+                        db.execute(
+                            "CREATE INDEX probe_range ON probe "
+                            "(publication_id, venue, instrument_id, minute_bucket)"
+                            if use_index
+                            else "DROP INDEX pg_temp.probe_range"
+                        )
+                        indexed = use_index
+                    # Warm and verify the actual ordered result before every measurement.
+                    self.assertEqual(db.execute(query, args, prepare=False).fetchall(), expected)
+                    plan = db.execute(
+                        "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " + query, args, prepare=False
+                    ).fetchone()[0][0]
+                    root = plan["Plan"]
+                    self.assertEqual(root["Actual Rows"], len(expected))
+                    operators = list(nodes(root))
+                    if indexed:
+                        self.assertTrue(any("Index" in op for op in operators), operators)
+                    else:
+                        self.assertIn("Seq Scan", operators)
+                    name = "btree" if indexed else "heap"
+                    plans.setdefault(name, plan)
+                    trials.append(
+                        dict(
+                            path=name,
+                            execution_ms=plan["Execution Time"],
+                            planning_ms=plan["Planning Time"],
+                            operators=operators,
+                            local_hits=root["Local Hit Blocks"],
+                            local_reads=root["Local Read Blocks"],
+                        )
+                    )
+        RESULT["index_study"] = dict(
+            postgres=db.info.server_version,
+            publication=pid,
+            interval=[lo, hi],
+            rows=28800,
+            matched=len(expected),
+            trials=trials,
+            first_plans=plans,
+        )
+        print("MARKETLAKE_INDEX " + json.dumps(RESULT["index_study"], separators=(",", ":")))
+
     def test_scale(self):
         root = SMOKE
         result = publish_postgres(self.writer, "marketlake_scale", root)
@@ -151,6 +220,7 @@ class Warehouse(unittest.TestCase):
         ).fetchone()[0][0]
         self.assertEqual(plan["Plan"]["Actual Rows"], 10)
         RESULT["range_plan"] = plan
+        self.compare_index(pid, rows[0][0], rows[10][0])
         # Simulate external modification in this disposable database only.
         self.writer.execute("UPDATE marketlake_scale.daily SET volume=volume+1")
         with self.assertRaisesRegex(ValueError, "daily differs"):

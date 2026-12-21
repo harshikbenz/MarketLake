@@ -24,6 +24,8 @@
 
 12. Follow [a scheduled day](phase_8.md) and compare a retry with a backfill.
 
+13. Investigate [scale and query plans](phase_9.md). Explain what a measured speedup covers.
+
 ## Technical review path
 
 Start with [gates](../acceptance.md), skim [contracts](../../src/marketlake/contracts.py)

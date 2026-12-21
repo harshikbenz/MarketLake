@@ -151,3 +151,9 @@
    existing rows. It has no need to insert more rows.
 5. No. The maximum tracks a whole feed. Per-instrument checks need expected
    symbols, calendar rules and an explicit treatment of inactive markets.
+
+## Phase 9
+
+1. Divide baseline time by new time. 2 / 0.05 = 40× for the query.
+   A pipeline that also spends 998 ms elsewhere drops from 1,000 ms to
+   998.05 ms, about 1.002× overall. Index maintenance may add more cost.
